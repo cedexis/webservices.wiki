@@ -3,3 +3,12 @@ This wiki guides you through everything there is to know about using Cedexis web
 # Contents
 
 * [[Authentication and authorization]]
+* The Cedexis API
+  * [[Overview]]
+  * [[Provider Calls]] - for managing providers (aka platforms)
+  * [[Application Calls]] - for managing applications
+  * [[User Calls]] - for managing users
+  * [[Feature Calls]] - for toggling features and checking whether features are enabled
+  * [[Report Calls]] - for report metadata like labels for different types of data
+  * [[Report Data Calls]] - for report data
+  * [[Account Management Calls]] - for accounts, channels, supported languages, currencies, countries, and tax rates
