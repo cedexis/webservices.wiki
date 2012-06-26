@@ -48,7 +48,7 @@ The API returns all results as JSON.
 
 Every API response has a similar structure. Each response is a JSON dictionary with, at minimum, the following keys:
 
-```
+```json
 {
     "method": "get",
     "success": true,
@@ -58,19 +58,19 @@ Every API response has a similar structure. Each response is a JSON dictionary w
 
 If your method call fails a number of additional fields will be available and the "success" key will have a value of `false`.  The extra fields facilitate the identification of the source of the problem, whether specific to a particular field or global in scope.  The API will also attempt to send back a representation of the object that was submitted.
 
-```
+```json
 {
-    "method": String - post,
-    "success": Boolean - True if the request was completed as expected,
-    "wsVersion": String - The version of the WS api used
-    "hasGlobalErrors": Boolean - Was there a general error unrelated to the fields provided?,
-    "hasFieldErrors": Boolean - Was there a field error?,
+    "method": "String - post",
+    "success": "Boolean - True if the request was completed as expected",
+    "wsVersion": "String - The version of the WS api used",
+    "hasGlobalErrors": "Boolean - Was there a general error unrelated to the fields provided?",
+    "hasFieldErrors": "Boolean - Was there a field error?",
     "errors": [
         {
-            "code": String - A error string code,
-            "message": String - A readable error message,
-            "rejectedValue": String - the value that was rejected if a field error,
-            "field": String - The name of the field rejected if a field error
+            "code": "String - A error string code",
+            "message": "String - A readable error message",
+            "rejectedValue": "String - the value that was rejected if a field error",
+            "field": "String - The name of the field rejected if a field error"
         },
         …
     ]
