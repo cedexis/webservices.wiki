@@ -1,5 +1,7 @@
 ## Overview
 
+Note that "providers" are referred to as "platforms" in the Cedexis portal UI.
+
 * [List providers](#list)
 * [Create a provider](#create)
 * [Load a provider](#load)
