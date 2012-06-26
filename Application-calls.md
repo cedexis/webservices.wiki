@@ -1,13 +1,13 @@
 ## Overview
 
-* [Method and encoding details](#encoding)
+* [Create and update method and encoding note](#encoding)
 * [List applications](#list)
 * [Create an application](#create)
 * [Load an application](#load)
 * [Update an application](#update)
 * [Delete an application](#delete)
 
-## <a id="encoding"></a>Method and encoding details
+## <a id="encoding"></a>Create and update method and encoding note
 
 The PHP code that defines an application has the potential to be quite long so creation and update of application entities must utilize `multipart-mime` encoding of the request body instead of `application-x-www-form-urlencoded`.  However, the Cedexis web service cannot accept `multipart-mime` encoded requests when the request method is PUT, so instead of PUTting to `/application/<id>.json`, you must POST to it instead. In this instance you should NOT use the `_method=PUT` workaround since the server will interpret that as a PUT, but it is expecting POST when updating applications.
 
