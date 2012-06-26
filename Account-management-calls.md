@@ -125,7 +125,7 @@ Returns the list of channels.
 }
 ```
 
-## <a id="locale"></a>Supported Languages - /admin/language.json (GET)
+## <a id="locale"></a>Supported locales - /admin/language.json (GET)
 
 Returns a list of supported locales.
 
@@ -157,7 +157,7 @@ Returns a list of supported currencies.
 }
 ```
 
-## Supported Tax Rates - /admin/taxrate.json (GET)
+## Supported tax rates - /admin/taxrate.json (GET)
 
 Returns a list of supported tax rates.
 
@@ -181,7 +181,7 @@ Returns a list of supported tax rates.
 }
 ```
 
-## <a id="country"></a>Supported Countries - /admin/country.json (GET)
+## <a id="country"></a>Supported countries - /admin/country.json (GET)
 
 Returns a list of supported countries.
 
