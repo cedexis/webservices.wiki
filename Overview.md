@@ -40,6 +40,8 @@ The URL for requesting report data follows and more details are available in [[R
 /report/data.json
 ```
 
+All times returned from the API are UTC. 
+
 **Note:** public charts are not documented at the moment, please ask Cedexis for assistance if you wish to query for public charts as seen on /dashboard/public/home.html.
 
 # Response Structure
