@@ -7,6 +7,8 @@
 * [Provider - the list of providers which can be reported on](#provider)
 * [Application - the list of applications which can be reported on](#application)
 * [Probetype - the list of probe types available to report on](#probetype)
+* [Chart - the list of available queries by category](#chart)
+
 
 ## <a id="market"></a>Market - /report/market.json (GET)
 
