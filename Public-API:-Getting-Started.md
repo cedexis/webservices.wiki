@@ -30,5 +30,7 @@ curl -d 'client_id=<your_client_id>' -d 'client_secret=<your_client_secret>' \
 
 Now that you've successfully used the Public API from the command line, you'll probably want to try from your favorite programming language next.  
 
-TODO: point to live docs
-TODO: point to example client code
+
+* TODO: point to live docs
+* TODO: point to example client code
+* TODO: list overview of all endpoints (what each endpoint is)
