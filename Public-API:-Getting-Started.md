@@ -9,7 +9,7 @@ This short guide will walk you through creating an OAuth2 API Client, using that
 ```
 curl -d 'client_id=<your_client_id>' -d 'client_secret=<your_client_secret>' \
      -d 'grant_type=client_credentials' \
-     https://portal.cedexis.com/publicapi/oauth/token"
+     https://portal.cedexis.com/api/oauth/token"
 ```
 1. You'll receive a response like this:
 ```json
@@ -20,10 +20,10 @@ curl -d 'client_id=<your_client_id>' -d 'client_secret=<your_client_secret>' \
 ```
 1. Take the `access_token` value from the response and add it as an HTTP Authorization header to make an API request:
 ```
-    curl -H 'Authorization: Bearer <access_token_value>' https://portal.cedexis.com/publicapi/v1/system/ping
-    curl -H 'Authorization: Bearer <access_token_value>' https://portal.cedexis.com/publicapi/v1/applications.json
-    curl -H 'Authorization: Bearer <access_token_value>' https://portal.cedexis.com/publicapi/v1/platforms.json
-    curl -H 'Authorization: Bearer <access_token_value>' https://portal.cedexis.com/publicapi/v1/countries.json
+    curl -H 'Authorization: Bearer <access_token_value>' https://portal.cedexis.com/api/v1/system/ping
+    curl -H 'Authorization: Bearer <access_token_value>' https://portal.cedexis.com/api/v1/applications.json
+    curl -H 'Authorization: Bearer <access_token_value>' https://portal.cedexis.com/api/v1/platforms.json
+    curl -H 'Authorization: Bearer <access_token_value>' https://portal.cedexis.com/api/v1/countries.json
 ```
 
 # What to Try Next
