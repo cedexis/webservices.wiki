@@ -20,9 +20,9 @@ There are a couple of steps to getting started with these web services.
  
 ## Authenticate using OAuth
  
-You've got a `client_id` and `client_secret`.  The final pieces of the OAuth API jigsaw puzzle are to:
- 
-Note: these examples just use curl from the command line to make API requests.
+Note: the following examples use curl from the command line to make API requests.
+
+You've got a `client_id` and `client_secret`.  The final pieces of the OAuth API jigsaw puzzle are to: 
  
 1. Request an `access_token` using your `client_id` and `client_secret`
 ```
