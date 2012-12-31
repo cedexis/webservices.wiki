@@ -1,7 +1,7 @@
 # Overview
 This wiki guides you through everything there is to know about using the Cedexis API.
 
-* [Getting Started](01_gettingstarted) - a quick overview of the Cedexis API
+* [Getting Started](Cedexis API: Getting Started) - a quick overview of the Cedexis API
 * [Access Control](02_accesscontrol) - how to set up access to the API for your program
 * [Accessing Dimension Data](03_dimensions) - How to access Platforms, Applications, etc.
 * [Accessing Fact Data](04_facts) - How to access measurement data
