@@ -25,4 +25,4 @@ The following is a complete list of all of the fact data endpoints, grouped by c
 
 <a name="nextsteps"></a>
 # Next Steps
-Now that you have a general understanding of the [[Dimension Data|Accessing Dimension Data]] and fact data available from the API, you can learn more about the various endpoints by learning how to use the [[Live Docs|v2 Live Docs]].
+Now that you have a general understanding of the [[Dimension Data|v2 Accessing Dimension Data]] and fact data available from the API, you can learn more about the various endpoints by learning how to use the [[Live Docs|v2 Live Docs]].
