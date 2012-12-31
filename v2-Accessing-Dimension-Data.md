@@ -1,7 +1,7 @@
 *Dimension data* represents the various *dimensions* of your Cedexis data.  Examples of dimension data include your Openmix applications, your configured platforms, geographic data like continents/subcontinents/countries/networks, measurement types like the various probe types, page load components, and user agents.  Think of dimension data as all of the data *except* the actual measurements (that data is [[Fact Data|v2 Accessing Fact Data]]).
 
 ## Endpoints
-The following is a complete list of all of the dimension data endpoints, grouped by concept. 
+The following is a complete list of all of the dimension data endpoints, grouped by concept.
 
 * [Openmix](#openmix)
 * [Radar](#radar)
@@ -11,7 +11,7 @@ The following is a complete list of all of the dimension data endpoints, grouped
 
 *Note: HTTP verbs precede the endpoint URIs to indicate the HTTP request method associated.  Currently only `GET` is supported.*
 
-*Note: all endpoints listed below are relative to* `/api/v1`.  For example, to use the `/platforms.json` endpoint, the complete URI would be `https://portal.cedexis.com/api/v1/platforms.json`
+*Note: all endpoints listed below are relative to* `/api/v2`.  For example, to use the `/platforms.json` endpoint, the complete URI would be `https://portal.cedexis.com/api/v2/platforms.json`
 
 <a name="openmix"></a>
 # Openmix
