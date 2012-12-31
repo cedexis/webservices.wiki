@@ -35,12 +35,12 @@ curl https://portal.cedexis.com/publicapi/oauth/token \
    -d 'client_id=YOUR_CLIENT_ID' \
    -d 'client_secret=YOUR_CLIENT_SECRET' \
    -d 'grant_type=client_credentials'
-```  
+```
 
 ##### Save the `access_token`
 You should receive a JSON response similar to the following:
 
-```
+```json
 {
     "value": "6c0d7e8e-2ed8-4827-bd4f-5d5077fd8866",
     "expiration": null,
@@ -66,7 +66,7 @@ curl https://portal.cedexis.com/publicapi/v1/system.json/ping \
 
 You should see a response containing the current server time:
 
-```
+```json
 {
   "datetime": "Fri Dec 28 15:22:58 UTC 2012"
 }
