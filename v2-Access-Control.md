@@ -12,7 +12,7 @@ The Cedexis API supports OAuth 2.0's [Client Credentials Flow](http://tools.ietf
 
 <a name="create"></a>
 # Create an API Client
-Creating an API client allows to you access the Cedexis API.  You'll create the client by logging into the Cedexis Portal and creating a client by providing a `client_id`.  Your client will be created, along with a `client_secret` that only you know.  You'll use those values later when requesting an access token from the API. 
+Creating an API client allows to you access the Cedexis API.  You'll create the client by logging into the Cedexis Portal and creating a client by providing a `client_id`.  Your client will be created, along with a `client_secret` that only you know.  You'll use those values later when requesting an access token from the API.
 
 1. Log into the [Cedexis Portal](https://portal.cedexis.com/)
 1. Navigate to *Admin -> Cedexis API (beta) -> [OAuth 2.0 configuration](https://portal.cedexis.com/oauth2/entry.html)*
@@ -26,7 +26,7 @@ Creating an API client allows to you access the Cedexis API.  You'll create the 
 # Request an Access Token
 Now that you've got a `client_id` and `client_secret`, you can request an `access_token`.  An `access_token` is essentially a long-lived token that will allow your client to call API methods.  Access tokens issued by the API are long lived, so just request one and save it to use for future API calls.  Once you get an `access_token`, you will include it in all future API requests.
 
- 
+
 ##### Request an `access_token`
 Use your `client_id` and `client_secret`:
 
@@ -60,7 +60,7 @@ Make special note of the `value` field - it contains the `access_token` (you can
 You can use the `access_token` to make API requests:
 
 ```
-curl https://portal.cedexis.com/publicapi/v1/system.json/ping \
+curl https://portal.cedexis.com/publicapi/v2/system.json/ping \
    -H 'Authorization: Bearer YOUR_ACCESS_TOKEN'
 ```
 
@@ -74,9 +74,9 @@ You should see a response containing the current server time:
 
 Here are a few other endpoints that you can quickly try out:
 
-* `https://portal.cedexis.com/api/v1/applications.json`
-* `https://portal.cedexis.com/api/v1/platforms.json`
-* `https://portal.cedexis.com/api/v1/subcontinents.json`
+* `https://portal.cedexis.com/api/v2/applications.json`
+* `https://portal.cedexis.com/api/v2/platforms.json`
+* `https://portal.cedexis.com/api/v2/subcontinents.json`
 
 <a name="nextsteps"></a>
 # Next Steps
