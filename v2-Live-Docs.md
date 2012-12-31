@@ -12,7 +12,7 @@ The Live Docs currently operate against your **production data**.  We currently 
 # Open the Live Docs
 1. Log into the [Cedexis Portal](https://portal.cedexis.com/)
 1. Navigate to *Admin -> Cedexis API (beta) -> [Live Docs](https://portal.cedexis.com/publicapiui/entry.html)*
-   * Note: if you don't see the *Cedexis API (beta)* link please [contact us](01_gettingstarted#requestaccess) to request access
+   * Note: if you don't see the *Cedexis API (beta)* link please [[contact us|v2 Getting Started#wiki-requestaccess]] to request access
 
 <a name="explore"></a>
 # Explore
