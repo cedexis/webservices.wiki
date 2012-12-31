@@ -4,10 +4,10 @@ The Cedexis API allows you to access your Cedexis data programmatically.  You ca
 
 There are two versions of the Cedexis API: 
 
-* The **deprecated version**, which is available at `https://portal.cedexis.com/cedexis_ws`
-* The **new version**, which is available at `https://portal.cedexis.com/api`
+* **Version 1**, the **deprecated version**, which is available at `https://portal.cedexis.com/cedexis_ws`
+* **Version 2**, the **new version**, which is available at `https://portal.cedexis.com/api`
 
-**This guide focuses solely on the new version of the API.**  The new version was rewritten from the ground up to be easier to set up and use.  It is currently limited to read only methods for accessing your Cedexis data.  We will be adding full C(reate) R(ead) U(pdate) D(elete) capabilities in the future. 
+**This guide focuses solely on version 2 of the API.**  v2 was rewritten from the ground up to be easier to set up and use.  It is currently limited to read only methods for accessing your Cedexis data.  We will be adding full C(reate) R(ead) U(pdate) D(elete) capabilities in the future. 
 
 ## Steps
 1. [Sign up for a Cedexis Account](#signup)
@@ -20,8 +20,8 @@ If you haven't done so already, sign up for a [Cedexis account](https://portal.c
 
 <a name="requestaccess"></a>
 # Request API Access
-The new version of the Cedexis API is currently in beta and access is disabled by default.  You'll need to contact us explicitly to get access to it.  To request access, send an email to <dev@cedexis.com> entitled "New API Beta Access" that includes the email address associated with your Cedexis Portal account.
+v2 of the Cedexis API is currently in beta and access is disabled by default.  You'll need to contact us explicitly to get access to it.  To request access, send an email to <dev@cedexis.com> entitled "v2 API Beta Access" that includes the email address associated with your Cedexis Portal account.
 
 <a name="nextsteps"></a>
 # Next Steps
-Once we enable your API access, you can proceed to [[v2 Access Control]] to learn how to write a program that can securely access the API. 
+Once we enable your API access, you can proceed to [[Access Control|v2 Access Control]] to learn how your program can securely access the API. 
