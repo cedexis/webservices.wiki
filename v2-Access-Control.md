@@ -80,4 +80,4 @@ Here are a few other endpoints that you can quickly try out:
 
 <a name="nextsteps"></a>
 # Next Steps
-Now that you've successfully authenticated with the API, you can proceed to [[v2 Accessing Dimension Data]] to learn how to access data like platforms, applications, etc.
+Now that you've successfully authenticated with the API, you can proceed to [[Accessing Dimension Data|v2 Accessing Dimension Data]] to learn how to access data like platforms, applications, etc.
