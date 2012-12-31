@@ -1,7 +1,7 @@
 *Fact data* represents the various *facts* Cedexis collects.  Examples of fact data include Openmix decisions, Radar performance data, and page load time data.  Fact data is complementary to [[Dimension Data|v2 Accessing Dimension Data]].
 
 ## Endpoints
-The following is a complete list of all of the fact data endpoints, grouped by concept. 
+The following is a complete list of all of the fact data endpoints, grouped by concept.
 
 * [Openmix](#openmix)
 * [Radar](#radar)
@@ -9,7 +9,7 @@ The following is a complete list of all of the fact data endpoints, grouped by c
 
 *Note: HTTP verbs precede the endpoint URIs to indicate the HTTP request method associated.  Only `GET` is supported.*
 
-*Note: all endpoints listed below are relative to* `/api/v1`.  For example, to use the `/openmixfacts.json` endpoint, the complete URI would be `https://portal.cedexis.com/api/v1/openmixfacts.json`
+*Note: all endpoints listed below are relative to* `/api/v2`.  For example, to use the `/openmixfacts.json` endpoint, the complete URI would be `https://portal.cedexis.com/api/v2/openmixfacts.json`
 
 <a name="openmix"></a>
 # Openmix
