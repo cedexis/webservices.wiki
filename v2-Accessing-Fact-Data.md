@@ -86,7 +86,7 @@ Example:
 ```
 
 ## Complete Fact Data Example
-Here's a complete example of the JSON response data when querying any facts:
+Here's a complete example of the JSON response data when querying any facts (this example only contains one `payload` array element - in real life, the `payload` array would usually be much larger):
 
 ```json
 {
