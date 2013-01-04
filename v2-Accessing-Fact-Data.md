@@ -32,13 +32,13 @@ All fact data adheres to the same general format.  Fact data responses contain t
 1. [`columns`](#columns)
 1. [`payload`](#payload)
 
-<a href="id_mappings"></a>
+<a name="id_mappings"></a>
 ##### id_mappings
 The `id_mappings` element contains convenience data to make it easy to map id's to names.  For example, if the fact data response contains country ids, `id_mappings` will contain country id-to-name mappings so that you don't have to look them up in a separate API request.
 
 Example:
 
-<a href="columns"></a>
+<a name="columns"></a>
 ##### columns
 The `columns` element lists the column types in the order that they appear in the `payload` element. 
 
@@ -46,7 +46,7 @@ Note that, since `columns` is an unordered map, the order of the `dimensions` an
 
 Example:
 
-<a href="payload"></a>
+<a name="payload"></a>
 ##### payload
 The `payload` contains the fact data.  The columns can be mapped using the value of `columns.dimensions` and `columns.facts`.  Each result row is held in an array (`payload` is a 2 dimensional array).
 
