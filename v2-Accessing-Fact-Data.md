@@ -11,7 +11,7 @@ All fact data conforms to the same format.  Fact data responses contain three hi
 1. [`payload`](#payload)
 
 <a name="id_mappings"></a>
-##### id_mappings
+##### `id_mappings`
 The `id_mappings` element contains convenience data to make it easy to map id's to names.  For example, if the fact data response contains platform, probe type, and country ids, `id_mappings` will contain complementary platform, probe type, and country id-to-name mappings so that you don't have to look them up in separate API requests.
 
 Example:
@@ -35,7 +35,7 @@ Example:
 ```
 
 <a name="columns"></a>
-##### columns
+##### `columns`
 The `columns` element lists the column types in the order that they appear in the `payload` element. 
 
 Note that, since `columns` is an unordered map, the order of the `dimensions` and `facts` fields are not guaranteed to be consistent.  However, the `payload` arrays (see below) **always** order the columns as `dimensions` first, `facts` second. 
@@ -60,7 +60,7 @@ Example:
 ```
 
 <a name="payload"></a>
-##### payload
+##### `payload`
 The `payload` contains the fact data.  The meaning of each array element can be determined the mappings from the `columns.dimensions` and `columns.facts` elements.  Each result row is held in an array (`payload` is a 2 dimensional array).
 
 Note that timestamps are represented by the number of seconds since "the epoch", namely January 1, 1970, 00:00:00 GMT.  In the example below, the timestamp is `1351027997` (aka Tue Oct 23 22:33:17 GMT 2012).  
