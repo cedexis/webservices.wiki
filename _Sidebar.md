@@ -13,6 +13,7 @@
 * [[Contribute Clients or Examples]]
 
 ### API v2 *(beta)*
+* [[Overview|v2 Overview]]
 * [[Getting Started|v2 Getting Started]]
 * [[Access Control|v2 Access Control]]
 * [[Accessing Dimension Data|v2 Accessing Dimension Data]]
