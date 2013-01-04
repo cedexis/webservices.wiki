@@ -12,7 +12,7 @@ All fact data conforms to the same format.  Fact data responses contain three hi
 
 <a name="id_mappings"></a>
 ##### id_mappings
-The `id_mappings` element contains convenience data to make it easy to map id's to names.  For example, if the fact data response contains country ids, `id_mappings` will contain country id-to-name mappings so that you don't have to look them up in a separate API request.
+The `id_mappings` element contains convenience data to make it easy to map id's to names.  For example, if the fact data response contains platform, probe type, and country ids, `id_mappings` will contain complementary platform, probe type, and country id-to-name mappings so that you don't have to look them up in separate API requests.
 
 Example:
 
@@ -23,9 +23,8 @@ Example:
         "1891": "cnc",
         "1889": "default"
     },
-    "measurementTypeId": {
-        "0": "HTTP Response Time",
-        "1": "HTTP Connect Time"
+    "probeTypeId": {
+        "0": "HTTP Response Time"
     },
     "countryId": {
         "103": "Iceland",
@@ -47,7 +46,7 @@ Example:
 "columns": {
     "dimensions": [
         "platformId",
-        "measurementTypeId",
+        "probeTypeId",
         "countryId",
         "time"
     ],
@@ -62,7 +61,7 @@ Example:
 
 <a name="payload"></a>
 ##### payload
-The `payload` contains the fact data.  The columns can be mapped using the value of `columns.dimensions` and `columns.facts`.  Each result row is held in an array (`payload` is a 2 dimensional array).
+The `payload` contains the fact data.  The meaning of each array element can be determined the mappings from the `columns.dimensions` and `columns.facts` elements.  Each result row is held in an array (`payload` is a 2 dimensional array).
 
 Note that timestamps are represented by the number of seconds since "the epoch", namely January 1, 1970, 00:00:00 GMT.  In the example below, the timestamp is `1351027997` (aka Tue Oct 23 22:33:17 GMT 2012).  
 
@@ -97,9 +96,8 @@ Here's a complete example of the JSON response data when querying any facts:
             "1891": "cnc",
             "1889": "default"
         },
-        "measurementTypeId": {
-            "0": "HTTP Response Time",
-            "1": "HTTP Connect Time"
+        "probeTypeId": {
+            "0": "HTTP Response Time"
         },
         "countryId": {
             "103": "Iceland",
@@ -110,7 +108,7 @@ Here's a complete example of the JSON response data when querying any facts:
     "columns": {
         "dimensions": [
             "platformId",
-            "measurementTypeId",
+            "probeTypeId",
             "countryId",
             "time"
         ],
