@@ -6,6 +6,7 @@ The following is a complete list of all of the fact data endpoints, grouped by c
 * [Openmix](#openmix)
 * [Radar](#radar)
 * [Page Load](#pageload)
+* [Fact Data Format](#format)
 
 *Note: HTTP verbs precede the endpoint URIs to indicate the HTTP request method associated.  Only `GET` is supported.*
 
@@ -22,6 +23,37 @@ The following is a complete list of all of the fact data endpoints, grouped by c
 <a name="pageload"></a>
 # Page Load
 `GET /pageloadfacts.json` - returns page load data TODO add more detail
+
+<a name="format"></a>
+# Fact Data Format
+All fact data adheres to the same general format.  Fact data responses contain three high level elements: 
+
+1. [`id_mappings`](#id_mappings)
+1. [`columns`](#columns)
+1. [`payload`](#payload)
+
+<a href="id_mappings"></a>
+##### id_mappings
+The `id_mappings` element contains convenience data to make it easy to map id's to names.  For example, if the fact data response contains country ids, `id_mappings` will contain country id-to-name mappings so that you don't have to look them up in a separate API request.
+
+Example:
+
+<a href="columns"></a>
+##### columns
+The `columns` element lists the column types in the order that they appear in the `payload` element. 
+
+Note that, since `columns` is an unordered map, the order of the `dimensions` and `facts` fields are not guaranteed to be consistent.  However, the `payload` arrays (see below) **always** order the columns as `dimensions` first, `facts` second. 
+
+Example:
+
+<a href="payload"></a>
+##### payload
+The `payload` contains the fact data.  The columns can be mapped using the value of `columns.dimensions` and `columns.facts`.  Each result row is held in an array (`payload` is a 2 dimensional array).
+
+Example:
+
+## Complete Fact Data Example
+Here's a complete example of the JSON response data when querying any facts:
 
 <a name="nextsteps"></a>
 # Next Steps
