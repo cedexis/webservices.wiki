@@ -4,7 +4,7 @@ This wiki guides you through everything there is to know about using the Cedexis
 1. [[Access Control|v2 Access Control]] - how to set up access to the API for your program
 1. [[Accessing Dimension Data|v2 Accessing Dimension Data]] - How to access Platforms, Applications, etc.
 1. [[Accessing Fact Data|v2 Accessing Fact Data]] - How to access measurement data
-1. [[Live Docs|v2 Live Docs]]- Interact w/the API in your browser
+1. [[Live Docs|v2 Live Docs]] - Interact w/the API in your browser
 1. [[Next Steps|v2 Next Steps]] - Where to go from here
 
 # Questions?
