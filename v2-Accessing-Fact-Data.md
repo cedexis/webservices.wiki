@@ -1,32 +1,10 @@
 *Fact data* represents the various *facts* Cedexis collects.  Examples of fact data include Openmix decisions, Radar performance data, and page load time data.  Fact data is complementary to [[Dimension Data|v2 Accessing Dimension Data]].
 
-## Endpoints
-The following is a complete list of all of the fact data endpoints, grouped by concept.
-
-* [Openmix](#openmix)
-* [Radar](#radar)
-* [Page Load](#pageload)
-* [Fact Data Format](#format)
-
-*Note: HTTP verbs precede the endpoint URIs to indicate the HTTP request method associated.  Only `GET` is supported.*
-
-*Note: all endpoints listed below are relative to* `/api/v2`.  For example, to use the `/openmixfacts.json` endpoint, the complete URI would be `https://portal.cedexis.com/api/v2/openmixfacts.json`
-
-<a name="openmix"></a>
-# Openmix
-`GET /openmixfacts.json` - returns Openmix decision data TODO add more detail
-
-<a name="radar"></a>
-# Radar
-`GET /radarfacts.json` - returns Radar measurement data TODO add more detail
-
-<a name="pageload"></a>
-# Page Load
-`GET /pageloadfacts.json` - returns page load data TODO add more detail
+On this page you'll learn about the [fact data format](#format) and the [various fact data endpoints](#endpoints) that are available.
 
 <a name="format"></a>
-# Fact Data Format
-All fact data adheres to the same general format.  Fact data responses contain three high level elements: 
+## Fact Data Format
+All fact data conforms to the same format.  Fact data responses contain three high level elements: 
 
 1. [`id_mappings`](#id_mappings)
 1. [`columns`](#columns)
@@ -157,6 +135,29 @@ Here's a complete example of the JSON response data when querying any facts:
     ]
 }
 ```
+<a name="endpoints"></a>
+## Endpoints
+The following is a complete list of all of the fact data endpoints.
+
+* [Openmix](#openmix)
+* [Radar](#radar)
+* [Page Load](#pageload)
+
+*Note: HTTP verbs precede the endpoint URIs to indicate the HTTP request method associated.  Only `GET` is supported.*
+
+*Note: all endpoints listed below are relative to* `/api/v2`.  For example, to use the `/openmixfacts.json` endpoint, the complete URI would be `https://portal.cedexis.com/api/v2/openmixfacts.json`
+
+<a name="openmix"></a>
+# Openmix
+`GET /openmixfacts.json` - returns Openmix decision data TODO add more detail
+
+<a name="radar"></a>
+# Radar
+`GET /radarfacts.json` - returns Radar measurement data TODO add more detail
+
+<a name="pageload"></a>
+# Page Load
+`GET /pageloadfacts.json` - returns page load data TODO add more detail
 
 <a name="nextsteps"></a>
 # Next Steps
