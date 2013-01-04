@@ -1,5 +1,5 @@
 ## <font color="green">Navigation</font>
-API v1
+### API v1
 * [[Authentication and authorization]]
 * [[Overview]]
 * [[Provider Calls]]
@@ -12,10 +12,10 @@ API v1
 * [[OAuth Management]]
 * [[Contribute Clients or Examples]]
 
-API v2 *(beta)*
-1. [[Getting Started|v2 Getting Started]]
-1. [[Access Control|v2 Access Control]]
-1. [[Accessing Dimension Data|v2 Accessing Dimension Data]]
-1. [[Accessing Fact Data|v2 Accessing Fact Data]]
-1. [[Live Docs|v2 Live Docs]]
-1. [[Next Steps|v2 Next Steps]]
+### API v2 *(beta)*
+* [[Getting Started|v2 Getting Started]]
+* [[Access Control|v2 Access Control]]
+* [[Accessing Dimension Data|v2 Accessing Dimension Data]]
+* [[Accessing Fact Data|v2 Accessing Fact Data]]
+* [[Live Docs|v2 Live Docs]]
+* [[Next Steps|v2 Next Steps]]
