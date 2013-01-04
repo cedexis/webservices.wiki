@@ -38,6 +38,25 @@ The `id_mappings` element contains convenience data to make it easy to map id's 
 
 Example:
 
+```json
+"idMappings": {
+    "platformId": {
+        "2213": "chinanetcenter",
+        "1891": "cnc",
+        "1889": "default"
+    },
+    "measurementTypeId": {
+        "0": "HTTP Response Time",
+        "1": "HTTP Connect Time"
+    },
+    "countryId": {
+        "103": "Iceland",
+        "152": "New Caledonia",
+        "118": "Kazakhstan"
+    }
+}
+```
+
 <a name="columns"></a>
 ##### columns
 The `columns` element lists the column types in the order that they appear in the `payload` element. 
@@ -46,14 +65,98 @@ Note that, since `columns` is an unordered map, the order of the `dimensions` an
 
 Example:
 
+```json
+"columns": {
+    "dimensions": [
+        "platformId",
+        "measurementTypeId",
+        "countryId",
+        "time"
+    ],
+    "facts": [
+        "count",
+        "percentile5",
+        "percentile50",
+        "percentile95"
+    ]
+}
+```
+
 <a name="payload"></a>
 ##### payload
 The `payload` contains the fact data.  The columns can be mapped using the value of `columns.dimensions` and `columns.facts`.  Each result row is held in an array (`payload` is a 2 dimensional array).
 
+Note that timestamps are represented by the number of seconds since "the epoch", namely January 1, 1970, 00:00:00 GMT.  In the example below, the timestamp is `1351027997` (aka Tue Oct 23 22:33:17 GMT 2012).  
+
 Example:
+
+```json
+"payload": [
+    [
+        2213,
+        0,
+        103,
+        1351027997,
+        931,
+        5,
+        50,
+        95
+    ],
+    [
+        ...
+    ]
+]
+```
 
 ## Complete Fact Data Example
 Here's a complete example of the JSON response data when querying any facts:
+
+```json
+{
+    "idMappings": {
+        "platformId": {
+            "2213": "chinanetcenter",
+            "1891": "cnc",
+            "1889": "default"
+        },
+        "measurementTypeId": {
+            "0": "HTTP Response Time",
+            "1": "HTTP Connect Time"
+        },
+        "countryId": {
+            "103": "Iceland",
+            "152": "New Caledonia",
+            "118": "Kazakhstan"
+        }
+    },
+    "columns": {
+        "dimensions": [
+            "platformId",
+            "measurementTypeId",
+            "countryId",
+            "time"
+        ],
+        "facts": [
+            "count",
+            "percentile5",
+            "percentile50",
+            "percentile95"
+        ]
+    },
+    "payload": [
+        [
+            2213,
+            0,
+            103,
+            1351027997,
+            931,
+            5,
+            50,
+            95
+        ]
+    ]
+}
+```
 
 <a name="nextsteps"></a>
 # Next Steps
