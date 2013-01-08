@@ -48,7 +48,7 @@ Example:
         "platformId",
         "probeTypeId",
         "countryId",
-        "time"
+        "timestamp"
     ],
     "facts": [
         "count",
@@ -110,7 +110,7 @@ Here's a complete example of the JSON response data when querying any facts (thi
             "platformId",
             "probeTypeId",
             "countryId",
-            "time"
+            "timestamp"
         ],
         "facts": [
             "count",
