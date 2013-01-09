@@ -19,4 +19,5 @@
 * [[Dimension Data|v2 Accessing Dimension Data]]
 * [[Fact Data|v2 Accessing Fact Data]]
 * [[Live Docs|v2 Live Docs]]
+* [[API Metadata|v2 API Metadata]]
 * [[Next Steps|v2 Next Steps]]
