@@ -53,6 +53,8 @@ For a given dimension endpoint (say, `/networks.json`), `GET`ing the root of the
 
 Example: `GET /applications.json?q=foo` would only return applications containing "foo" in their name or other text.
 
+*Note: not all endpoints support this functionality.  Consult the [[Live Docs|v2 Live Docs]] to learn which endpoints support searching.*
+
 <a name="nextsteps"></a>
 # Next Steps
 Now that you have a general understanding of the dimension data available from the API, you can proceed to [[Accessing Fact Data|v2 Accessing Fact Data]] to learn how to access all of the measurement data available from the API.
