@@ -49,7 +49,7 @@ The API supports some conventions to make working with the dimensional endpoints
 
 <a name="searching"></a>
 ## Searching
-For a given dimension endpoint (say, /networks.json), `GET`ing the root of the endpoint and passing a parameter named `q` will result in a simple search.  Only data the matches the search string that you provide will be returned.
+For a given dimension endpoint (say, `/networks.json`), `GET`ing the root of the endpoint and passing a parameter named `q` will result in a simple search.  Only data the matches the search string that you provide will be returned.
 
 Example: `GET /applications.json?q=foo` would only return applications containing "foo" in their name or other text.
 
