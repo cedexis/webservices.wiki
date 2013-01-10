@@ -41,6 +41,18 @@ The following is a complete list of all of the dimension data endpoints, grouped
 * `GET /system.json/ping` - pings the API (metadata method)
 * `GET /system.json/version` - returns the API version (metadata method)
 
+<a name="conventions"></a>
+# Conventions
+The API supports some conventions to make working with the dimensional endpoints easier.
+
+* [Searching](#searching)
+
+<a name="searching"></a>
+## Searching
+For a given dimension endpoint (say, /networks.json), `GET`ing the root of the endpoint and passing a parameter named `q` will result in a simple search.  Only data the matches the search string that you provide will be returned.
+
+Example: `GET /applications.json?q=foo` would only return applications containing "foo" in their name or other text.
+
 <a name="nextsteps"></a>
 # Next Steps
 Now that you have a general understanding of the dimension data available from the API, you can proceed to [[Accessing Fact Data|v2 Accessing Fact Data]] to learn how to access all of the measurement data available from the API.
