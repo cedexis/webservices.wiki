@@ -4,7 +4,7 @@ On this page you'll learn about the [fact data format](#format) and the [various
 
 <a name="format"></a>
 ## Fact Data Format
-All fact data conforms to the same format.  Fact data responses contain three high level elements: 
+All fact data conforms to the same format.  Fact data responses contain two high level elements: 
 
 1. [`columns`](#columns)
 1. [`facts`](#facts)
