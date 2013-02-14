@@ -1,11 +1,13 @@
-The Cedexis API allows you to send purge requests assuming you have already setup your Fusion Services in the [Portal](https://portal.cedexis.com/fusion/services.html) and have linked them to [Global Purge](https://portal.cedexis.com/fusion/purge.html).
+The Cedexis API allows you to send purge requests programmatically so that you can script your purges. In order to use the API you will need to setup your Fusion Services in the [Portal](https://portal.cedexis.com/fusion/services.html) and have attached them in [Global Purge](https://portal.cedexis.com/fusion/purge.html).
 
-The following functionalities are exposed via REST services:
+The following functionality is exposed via REST services:
 
 * [List connected platforms](#list_connected_platforms)
 * [Invoke a purge](#invoke_a_purge)
 * [Query the status of a purge](#purge_status)
 * [Get the log of recent purges](#purges_log)
+
+Please note that the terms `platform` and `provider` are synonymous. For details on how to retrieve your platform/provider IDs, see [[REST API for platforms/providers|Provider-calls]].
 
 <a name="list_connected_platforms"></a>
 ## List connected platforms
