@@ -11,7 +11,8 @@ The following functionalities are exposed via REST services:
 ## List connected platforms
 
 ```
-curl -H 'Authorization: Bearer <token>' https://portal.cedexis.com/api/v2/fusion/purge.json/list
+curl -H 'Authorization: Bearer <token>' \
+	https://portal.cedexis.com/api/v2/fusion/purge.json/list
 ```
 ```json
 [
@@ -30,7 +31,11 @@ curl -H 'Authorization: Bearer <token>' https://portal.cedexis.com/api/v2/fusion
 ## Invoke a purge
 
 ```
-curl -H 'Authorization: Bearer <token>' -H "Content-type: application/json" -X POST -d '{"uris":["/my_file.js"]}' https://portal.cedexis.com/api/v2/fusion/purge.json
+curl -H 'Authorization: Bearer <token>' -H \
+	'Content-type: application/json' \
+	-X POST \
+	-d '{"uris":["/my_file.js"]}' \
+	https://portal.cedexis.com/api/v2/fusion/purge.json
 ```
 ```json
 {
@@ -48,10 +53,14 @@ curl -H 'Authorization: Bearer <token>' -H "Content-type: application/json" -X P
 }
 ```
 
-If you only wish to purge one CDN, you can indicate its platform id:
+If you only wish to purge one CDN, you can indicate it in the variable `platformIds`:
 
 ```
-curl -H 'Authorization: Bearer <token>' -H "Content-type: application/json" -X POST -d '{"uris":["/my_file.js"],"platformIds":[2047]}' https://portal.cedexis.com/api/v2/fusion/purge.json
+curl -H 'Authorization: Bearer <token>' \
+	-H 'Content-type: application/json' \
+	-X POST \
+	-d '{"uris":["/my_file.js"],"platformIds":[2047]}' \
+	https://portal.cedexis.com/api/v2/fusion/purge.json
 ```
 ```json
 {
@@ -72,7 +81,8 @@ curl -H 'Authorization: Bearer <token>' -H "Content-type: application/json" -X P
 ## Query the status of a purge
 
 ```
-curl -H 'Authorization: Bearer <token>' https://portal.cedexis.com/api/v2/fusion/purge.json/status/1038
+curl -H 'Authorization: Bearer <token>' \
+	https://portal.cedexis.com/api/v2/fusion/purge.json/status/1038
 ```
 ```json
 {
@@ -94,7 +104,8 @@ curl -H 'Authorization: Bearer <token>' https://portal.cedexis.com/api/v2/fusion
 ## Get the log of recent purges
 
 ```
-curl -H 'Authorization: Bearer <token>' https://portal.cedexis.com/api/v2/fusion/purge.json/log
+curl -H 'Authorization: Bearer <token>' \
+	https://portal.cedexis.com/api/v2/fusion/purge.json/log
 ```
 ```json
 [
