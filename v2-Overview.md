@@ -8,5 +8,11 @@ This wiki guides you through everything there is to know about using the Cedexis
 1. [[API Metadata|v2 API Metadata]] - How to interpret API metadata
 1. [[Next Steps|v2 Next Steps]] - Where to go from here
 
+# New in v2
+The v2 Cedexis API includes lots of improvements.  Here are a few:
+
+* [[Easier OAuth 2.0 set up|v2 Access Control]]
+* [[Live Docs|v2 Live Docs]] - interact with the API directly from your browser
+
 # Questions?
 We're happy to help - just email us at dev@cedexis.com.  We look forward to hearing from you!
