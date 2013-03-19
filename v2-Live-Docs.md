@@ -16,6 +16,8 @@ The Live Docs currently operate against your **production data**.  We currently 
 
 <a name="explore"></a>
 # Explore
+[[livedocs.png]]
+
 When you open the Live Docs page, you'll see a list titled **API Endpoints**.  These are the endpoints that were discussed in [[Accessing Dimension Data|v2 Accessing Dimension Data]] and [[Accessing Fact Data|v2 Accessing Fact Data#wiki-endpoints]] .  
 
 Clicking on a specific endpoint will show you:
