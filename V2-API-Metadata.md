@@ -12,10 +12,10 @@ Different HTTP verbs (`GET`, `POST`, etc.) enable different interactions with th
 
 *Note: currently the only HTTP verb supported by the API is `GET`.*
 
-* ~~`POST` - create~~ (not yet supported)
+* `POST` - create
 * `GET` - read
-* ~~`PUT` - update~~ (not yet supported)
-* ~~`DELETE` - delete~~ (not yet supported)
+* `PUT` - update
+* `DELETE` - delete
 
 <a name="statuscodes"></a>
 # HTTP Status Codes
