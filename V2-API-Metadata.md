@@ -56,8 +56,8 @@ The error response will also contain zero or more detailed entries in the `error
 
 * `developerMessage` - A plain English message that a developer can use to debug the problem
 * `userMessage` - (optional) A message that can be shown to the end user
-* `errorCode` - An internal system error code that you should include if talking with Cedexis support about the error
 * `field` - (optional) The field that the error relates to
+* `errorCode` - An internal system error code that you should include if talking with Cedexis support about the error
 * `moreInfo` - (optional) A link to a page with more information regarding the error, or any other helpful information
 
 None of the error detail fields mentioned above are guaranteed to have values set, so your application should account for this accordingly.
