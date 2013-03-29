@@ -43,6 +43,7 @@ Here's what a typical API error response looks like:
       "developerMessage": "the parameter 'foo' is required",
       "userMessage": "Please enter a value for 'foo'",
       "errorCode": "APIERR_702535",
+      "field": "foo",
       "moreInfo": "http://kb.cedexis.com/.…"
     }
   ]
@@ -54,9 +55,10 @@ The error response contains an `httpStatus` code that matches the HTTP status co
 The error response will also contain zero or more detailed entries in the `errorDetails` array (the above example includes only one entry) - one for each error detected.  Each entry in `errorDetails` contains the following fields:
 
 * `developerMessage` - A plain English message that a developer can use to debug the problem
-* `userMessage` - A message that can be shown to the end user
+* `userMessage` - (optional) A message that can be shown to the end user
 * `errorCode` - An internal system error code that you should include if talking with Cedexis support about the error
-* `moreInfo` - A link to a page with more information regarding the error, or any other helpful information
+* `field` - (optional) The field that the error relates to
+* `moreInfo` - (optional) A link to a page with more information regarding the error, or any other helpful information
 
 None of the error detail fields mentioned above are guaranteed to have values set, so your application should account for this accordingly.
 
