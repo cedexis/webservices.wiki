@@ -10,8 +10,6 @@ The metadata available can be split into three groups:
 # HTTP Verbs
 Different HTTP verbs (`GET`, `POST`, etc.) enable different interactions with the API.  
 
-*Note: currently the only HTTP verb supported by the API is `GET`.*
-
 * `POST` - create
 * `GET` - read
 * `PUT` - update
