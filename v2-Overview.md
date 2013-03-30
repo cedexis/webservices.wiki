@@ -5,11 +5,12 @@ This wiki guides you through everything there is to know about using the Cedexis
 1. [[Accessing Dimension Data|v2 Accessing Dimension Data]] - How to access Platforms, Applications, etc.
 1. [[Accessing Fact Data|v2 Accessing Fact Data]] - How to access measurement data
 1. [[Live Docs|v2 Live Docs]] - Interact w/the API in your browser
+1. [[Samples|v2 Samples]] - Sample code to get started with
 1. [[API Metadata|v2 API Metadata]] - How to interpret API metadata
 1. [[Next Steps|v2 Next Steps]] - Where to go from here
 
 # New in v2
-The v2 Cedexis API includes lots of improvements.  Here are a few:
+The v2 Cedexis API includes several improvements.  Here are a few:
 
 * [[Easier OAuth 2.0 set up|v2 Access Control]]
 * [[Live Docs|v2 Live Docs]] - interact with the API directly from your browser
