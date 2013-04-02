@@ -1,5 +1,5 @@
 ## Prerequisites
-* Make sure you've set up OAuth 2.0 [[Access Control|v2 Access Control]]
+* Set up OAuth 2.0 [[Access Control|v2 Access Control]]
 
 ## Running the Client
 1. Clone this repository:
