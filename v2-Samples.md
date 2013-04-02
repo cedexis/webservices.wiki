@@ -1,4 +1,4 @@
-We provide a sample API client that you can use as an example to build your own API client.  The client includes a command line interface (see [Running the Client](#running)) and [the source code](#source).
+We provide a sample API client that you can use as an example to build your own API client.  The client includes a [command line interface](#running)) and [the source code](#source).
 
 ## Steps
 1. [Prerequisites](#prereqs)
