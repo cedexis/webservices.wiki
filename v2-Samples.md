@@ -81,7 +81,7 @@ List Probe Types...
 The sample client is written in [Groovy](http://groovy.codehaus.org/) and is built/run using [Gradle](http://www.gradle.org/).
 
 ## Source Code
-First, cd into the `apiclient` project directory:
+First, `cd` into the `apiclient` project directory:
 ```
 cd webservices/samples/v2/apiclient
 ```
