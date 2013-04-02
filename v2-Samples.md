@@ -1,7 +1,15 @@
+We provide a sample API client that you can use as an example to build your own API client.  The client includes a command line interface (see [Running the Client](#running)) and the source code (see )
+
+## Steps
+1. [Running the Client](#running)
+1. [Client Source Code](#source)
+
+<a name="running"></a>
+# Running the Client
 ## Prerequisites
 * Set up OAuth 2.0 [[Access Control|v2 Access Control]]
 
-## Running the Client
+## Running
 1. Clone this repository:
 ```
 git clone git@github.com:cedexis/webservices.git
@@ -57,3 +65,5 @@ List Probe Types...
 ...
 ...
 ```
+<a name="source"></a>
+# Client Source Code
