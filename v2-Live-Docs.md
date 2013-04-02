@@ -32,4 +32,4 @@ You can actually execute the endpoints by clicking the *Try it out!* button on a
 
 <a name="nextsteps"></a>
 # Next Steps
-Now that you have an overview of the dimension and fact data available from the Cedexis API, you should read about the [[API Metadata|v2 API Metadata]] to learn how to use the API efficiently.
+Now that you have an overview of the dimension and fact data available from the Cedexis API, you should read about the [[API Metadata|v2 API Metadata]] to learn how to use the API efficiently.  Also have a look at the [[Sample Client|v2 Samples]].
