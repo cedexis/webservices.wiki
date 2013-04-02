@@ -1,7 +1,8 @@
-To run the sample API client:
-make suer you have set up auth
+## Prerequisites
+* Make sure you've set up OAuth 2.0 [[Access Control|v2 Access Control]]
 
-1. Use git to clone this repository:
+## Running the Client
+1. Clone this repository:
 ```
 git clone git@github.com:cedexis/webservices.git
 ```
