@@ -87,5 +87,5 @@ cd webservices/samples/v2/apiclient
 ```
 
 * The most interesting code is located in:
-** `src/main/groovy/com/cedexis/api/v2/sampleclient`
-** `src/test/groovy/com/cedexis/api/v2/sampleclient`
+ * `src/main/groovy/com/cedexis/api/v2/sampleclient`
+ * `src/test/groovy/com/cedexis/api/v2/sampleclient`
