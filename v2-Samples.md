@@ -1,8 +1,22 @@
 We provide a sample API client that you can use as an example to build your own API client.  The client includes a command line interface (see [Running the Client](#running)) and the source code (see )
 
 ## Steps
+1. [Prerequisites](#prereqs)
 1. [Running the Client](#running)
 1. [Client Source Code](#source)
+
+<a name="prereqs"></a>
+# Prerequisites
+* Set up OAuth 2.0 [[Access Control|v2 Access Control]]
+* Install the latest Groovy ([alternate install](http://groovy.codehaus.org/Installing+Groovy)):
+```
+curl -s get.gvmtool.net | bash
+...
+gvm install groovy
+...
+groovy -version
+Groovy Version: 2.1.2 JVM: 1.7.0_17 Vendor: Oracle Corporation OS: Mac OS X
+```
 
 <a name="running"></a>
 # Running the Client
@@ -65,5 +79,17 @@ List Probe Types...
 ...
 ...
 ```
+
 <a name="source"></a>
 # Client Source Code
+The sample client is written in [Groovy](http://groovy.codehaus.org/) and is built/run using [Gradle](http://www.gradle.org/).
+
+## Source Code
+First, cd into the `apiclient` project directory:
+```
+cd webservices/samples/v2/apiclient
+```
+
+* The most interesting code is located in:
+** `src/main/groovy/com/cedexis/api/v2/sampleclient`
+** `src/test/groovy/com/cedexis/api/v2/sampleclient`
