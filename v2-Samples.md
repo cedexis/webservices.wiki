@@ -20,9 +20,6 @@ Groovy Version: 2.1.2 JVM: 1.7.0_17 Vendor: Oracle Corporation OS: Mac OS X
 
 <a name="running"></a>
 # Running the Client
-## Prerequisites
-* Set up OAuth 2.0 [[Access Control|v2 Access Control]]
-
 ## Running
 1. Clone this repository:
 ```
