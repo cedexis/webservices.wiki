@@ -20,7 +20,6 @@ Groovy Version: 2.1.2 JVM: 1.7.0_17 Vendor: Oracle Corporation OS: Mac OS X
 
 <a name="running"></a>
 # Running the Client
-## Running
 1. Clone this repository:
 ```
 git clone git@github.com:cedexis/webservices.git
