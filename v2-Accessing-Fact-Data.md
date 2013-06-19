@@ -1,6 +1,6 @@
 *Fact data* represents the various *facts* Cedexis collects.  Examples of fact data include Openmix decisions, Radar performance data, and page load time data.  Fact data is complementary to [[Dimension Data|v2 Accessing Dimension Data]].
 
-On this page you'll learn about the [fact data format](#format) and the [various fact data endpoints](#endpoints) that are available.
+On this page you'll learn about the [fact data format](#format), the [various fact data endpoints](#endpoints) that are available, and [request options](#requestoptions).
 
 <a name="format"></a>
 ## Fact Data Format
@@ -116,6 +116,14 @@ The following is a complete list of all of the fact data endpoints.
 <a name="pageload"></a>
 # Page Load
 `GET /pageloadfacts.json` - returns page load data TODO add more detail
+
+<a name="requestoptions"></a>
+# Request Options
+The following options can be specified:
+
+* `meta.dateTimeFormat` - determine the date/time format used when returning results.  Valid values:
+    * `simple` - returns date/time formats as `DD/MM/YY HH24:MI`
+    * `unix` - returns date/time formats in the Unix format (seconds since Unix epoch)
 
 <a name="nextsteps"></a>
 # Next Steps
