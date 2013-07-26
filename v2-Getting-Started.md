@@ -9,7 +9,9 @@ This documentation covers Version 2 of the API, which was released in 2013.
 If you haven't done so already, you'll need to sign up for a [Cedexis account](https://portal.cedexis.com/public/signup.html) to get access to the API.  
 
 # API URL
-The API is available at `https://portal.cedexis.com/api/v2/...`
+The API is available at:
+
+### `https://portal.cedexis.com/api/v2/...`
 
 # Areas of the API
 The API is divided into the following functional areas:
