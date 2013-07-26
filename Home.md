@@ -2,7 +2,7 @@ This wiki guides you through everything there is to know about using the Cedexis
 
 # Contents
 
-* [[Introduction|v2 Introduction]] - a overview of the Cedexis API
+* [[Overview|v2 Overview]] - an overview of the Cedexis API
 * [[Access Control|v2 Access Control]] - how to set up access to the API for your program using OAuth 2.0
 * Functional areas of the API:
     * [[Configuration|v2 Configuration Endpoints]] - Radar, Openmix, Sonar, Fusion, and Alerts configuration is performed through this area.
