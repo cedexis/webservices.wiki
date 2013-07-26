@@ -1,6 +1,6 @@
 ## <font color="green">Navigation</font>
 
-### API v2
+### v2 API
 * [[Home|Home]]
 * [[Getting Started|v2 Getting Started]]
 * [[Access Control|v2 Access Control]]

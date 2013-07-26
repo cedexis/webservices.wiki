@@ -124,7 +124,3 @@ The following options can be specified:
 * `meta.dateTimeFormat` - determine the date/time format used when returning results.  Valid values:
     * `simple` - returns date/time formats as `DD/MM/YY HH24:MI`
     * `unix` - returns date/time formats in the Unix format (seconds since Unix epoch)
-
-<a name="nextsteps"></a>
-# Next Steps
-Now that you have a general understanding of the [[Dimension Data|v2 Accessing Dimension Data]] and fact data available from the API, you can learn more about the various endpoints by learning how to use the [[Live Docs|v2 Live Docs]].

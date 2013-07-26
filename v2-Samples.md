@@ -62,7 +62,7 @@ uri: https://portal.cedexis.com/api, client_id: your_client_id, client_secret: 5
 8 : List Probe Types
 9 : List User Agents
 10 : List Statistics
-11 : Search Providers
+11 : Search Platforms
 12 : Search Networks
 13 : List Referrers
 14 : Add Referrer
