@@ -42,7 +42,7 @@ curl -d 'client_id=YOUR_CLIENT_ID' -d 'client_secret=YOUR_CLIENT_SECRET' -d 'gra
     You'll use this access token to make your API requests in the next step.
 3. This is it.  The moment you've been waiting for.  Making an API request.
 ```
-curl --insecure https://portal.cedexis.com/portalapi/v2/reporting/applications/dns.json -H 'Authorization: Bearer YOUR_ACCESS_TOKEN'
+curl --insecure https://portal.cedexis.com/api/v2/reporting/applications/dns.json -H 'Authorization: Bearer YOUR_ACCESS_TOKEN'
 ```
 
     You should see a response containing a list of Openmix applications from your account:
