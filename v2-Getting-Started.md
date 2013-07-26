@@ -52,22 +52,14 @@ Clicking on a specific endpoint will show you:
 * Any required parameters along with descriptions
 * The response structure
 
-Even better, you'll be able to invoke the endpoint directly from the Live Docs just by clicking (**careful, remember that this is production data**).  
+Even better, you'll be able to invoke the endpoint directly from the Live Docs just by clicking.  **Careful, remember that this is production data**.  
 
 The Live Docs are a very valuable resource when programming against the Cedexis API as they contain the most complete endpoint documentation available.  
 
 **Please remember that you are interacting with production data.**
 
-# Conventions
-The Cedexis API relies on a few conventions to make using it easier.  Understanding these conventions will help you use the API more efficiently.    
-
-* [API Versions](#versions)
-* [HTTP Verbs](#verbs)
-* [HTTP Status Codes](#statuscodes)
-* [Error Responses](#errors)
-
 <a name="versions"></a>
-## API Versions
+# API Versions
 All API requests include a version in the URL.  Here's an example:
 
 * `https://portal.cedexis.com/api/v2/reporting/platforms.json`
@@ -75,7 +67,7 @@ All API requests include a version in the URL.  Here's an example:
 The `v2` in the URL indicates that version 2 of the API should be used.  This is currently the only valid version and must always be included in all API requests.
 
 <a name="verbs"></a>
-## HTTP Verbs
+# HTTP Verbs
 Different HTTP verbs (`GET`, `POST`, etc.) are used for different interactions with the API.  Most of the time the required verbs for a particular operation will be included in documentation, but it's helpful to have a general understanding of how the verbs are used.
 
 * `POST` - create new resources (Openmix applications, users, etc.)
@@ -84,7 +76,7 @@ Different HTTP verbs (`GET`, `POST`, etc.) are used for different interactions w
 * `DELETE` - delete resources (users, platforms, etc.)
 
 <a name="statuscodes"></a>
-## HTTP Status Codes
+# HTTP Status Codes
 [HTTP status codes](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html) are an important piece of metadata offered by the API and can be used to determine the outcome of an API request.  By inspecting the status code, which is included as an HTTP header, you can determine if there was a problem with the request, and what the type of problem was (authorization, resource not found, etc.).
 
 All API responses are classified using one of the following response types:
@@ -109,7 +101,7 @@ This class of response codes indicates that an internal server issue occurred (e
 1. `503` - `Service Unavailable` - the server is overloaded and can't process the request
 
 <a name="errors"></a>
-## Error Responses
+# Error Responses
 When an error occurs, the API will attempt to provide you with as much detail as possible regarding what went wrong.
 
 Here's what a typical API error response looks like:
@@ -166,7 +158,7 @@ Example:
   "httpStatus": 503,
   "errorDetails": [
     {
-      "developerMessage": "Rate limit exceeded. 151 requests in last 15 minutes. Try again later.",
+      "developerMessage": "Rate limit exceeded. 227 requests in last 15 minutes. Try again later.",
       "userMessage": "Please enter a value for 'foo'",
       "errorCode": "APIERR_F91345",
       "field": null,
