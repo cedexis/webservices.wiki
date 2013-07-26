@@ -87,7 +87,7 @@ Example:
 
 <a name="meta"></a>
 ##### `meta`
-The `meta` element contains various meta data about the request.  Although this information may be useful for debugging, its format and contents are subject to change.   
+The `meta` element contains various meta data about the request.  **Although this information may be useful for debugging, its format and contents are subject to change.**   
 
 Example:
 
