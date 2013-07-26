@@ -1,153 +1,96 @@
-This getting started guide introduces you to the Cedexis API and walks through the steps required to access it.
+Thank you for participating in the pre-release of version 2.0 of the Cedexis web services API. We're eager for your feedback on the new API. Please send your comments and questions to [dev@cedexis.com](mailto:dev@cedexis.com).
 
-The Cedexis API allows you to access your Cedexis data programmatically.  You can use the Cedexis API to add or edit new Openmix applications, query Radar and Page Load Time measurement data, and more.   
+# Overview
 
-This documentation covers Version 2 of the API, which was released in 2013.  
+There are a couple of steps to getting started with the API.
 
-# API URL
-The API is available at:
+1. Set up authentication
+2. Explore the API with the interactive documentation
 
-### `https://portal.cedexis.com/api/v2/...`
+# Set up authentication
 
-<a name="livedocs"></a>
-# Live Docs
-The Live Docs are an interactive way to learn about and use the Cedexis API.  The Live Docs run in a browser window and are accessible by logging into the Cedexis Portal.  The Live Docs list all available endpoints, grouped by functional area, including full documentation for every endpoint (allowable parameter values, tips, etc.).  
+## Configure an OAuth 2.0 API client
 
-### Important Note about the Live Docs
-<font color="red">The Live Docs operate against your **production data**.</font>  We don't provide a dev environment to test your API client code.  This means you must **be careful** when using the Live Docs because you will be operating on **live production data**.
+1. Log into the [Cedexis portal](https://portal.cedexis.com/)
+2. Navigate to `Admin -> Cedexis API (beta) -> [OAuth 2.0 configuration](https://portal.cedexis.com/oauth2/entry.html)`
+3. Add a new OAuth client by entering a short but descriptive client id in the `client_id` field and clicking `Add New Client`.
+4. When your new client is created, make note of both the `client_id` and `client_secret` as these are the credentials you'll use to access the API.
+ 
+## Authenticate using OAuth
+ 
+Note: the following examples use `curl` from the command line to make API requests.
 
-<a name="accesslivedocs"></a>
-### Accessing the Live Docs
-1. Log into the [Cedexis Portal](https://portal.cedexis.com/)
-1. Navigate to *Admin -> [Cedexis API (beta)](https://portal.cedexis.com/apiresources.html)*
-
-You'll see links to the Live Docs grouped by functional area.  Click on one of the areas to start exploring the Live Docs.
-
-
-<a name="explore"></a>
-### Exploring the API
-[[livedocs.png]]
-
-When you open the Live Docs for a functional area, you'll see a list titled **API Endpoints**.  These are the endpoints available in the functional area you selected.  
-
-Clicking on a specific endpoint will show you:
-
-* The relative and absolute endpoint URI
-* Any required parameters along with descriptions
-* The response structure
-
-Even better, you'll be able to invoke the endpoint directly from the Live Docs just by clicking.  **Careful, remember that this is production data**.  
-
-The Live Docs are a very valuable resource when programming against the Cedexis API as they contain the most complete endpoint documentation available.  
-
-**Please remember that you are interacting with production data.**
-
-<a name="versions"></a>
-# API Versions
-All API requests include a version in the URL.  Here's an example:
-
-* `https://portal.cedexis.com/api/v2/reporting/platforms.json`
-
-The `v2` in the URL indicates that version 2 of the API should be used.  This is currently the only valid version and must always be included in all API requests.
-
-<a name="verbs"></a>
-# HTTP Verbs
-Different HTTP verbs (`GET`, `POST`, etc.) are used for different interactions with the API.  Most of the time the required verbs for a particular operation will be included in documentation, but it's helpful to have a general understanding of how the verbs are used.
-
-* `POST` - create new resources (Openmix applications, users, etc.)
-* `GET` - read resources (platforms, Radar performance data, etc.)
-* `PUT` - update existing resources (referers, Openmix applications, etc.)
-* `DELETE` - delete resources (users, platforms, etc.)
-
-<a name="statuscodes"></a>
-# HTTP Status Codes
-[HTTP status codes](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html) are an important piece of metadata offered by the API and can be used to determine the outcome of an API request.  By inspecting the status code, which is included as an HTTP header, you can determine if there was a problem with the request, and what the type of problem was (authorization, resource not found, etc.).
-
-All API responses are classified using one of the following response types:
-
-### Successful 2xx
-This class of response codes indicates success.
-
-1. `200` - `OK` - success, no errors were encountered
-1. `201` - `Created` - success, 
-
-### Client Error 4xx
-This class of response codes indicates that your client has made a mistake, for example, a 404 code indicates that the specified resource wasn't found.  These types of errors are typically recoverable (e.g. try the request again with the correct URL).
-
-1. `400` - `Bad Request` - general error status code indicating that your client did something wrong
-1. `401` - `Unauthorized` - your client is not authorized to access the resource
-1. `404` - `Not Found` - the requested resource was not found
-
-### Server Error 5xx
-This class of response codes indicates that an internal server issue occurred (e.g. the server was not able to connect to a back end database).  
-
-1. `500` - `Internal Server Error` - an internal server error occurred 
-1. `503` - `Service Unavailable` - the server is overloaded and can't process the request
-
-<a name="errors"></a>
-# Error Responses
-When an error occurs, the API will attempt to provide you with as much detail as possible regarding what went wrong.
-
-Here's what a typical API error response looks like:
-
+You've got a `client_id` and `client_secret`.  The final pieces of the OAuth API jigsaw puzzle are to: 
+ 
+1. Request an `access_token` using your `client_id` and `client_secret`
+```
+curl -d 'client_id=YOUR_CLIENT_ID' -d 'client_secret=YOUR_CLIENT_SECRET' -d 'grant_type=client_credentials' --insecure https://portal.cedexis.com/api/oauth/token
+```
+2. Assuming the stars are in alignment, you'll get back a small JSON encoded response that contains your `access_token` (the `value` field):
 ```json
 {
-  "httpStatus": 500,
-  "errorDetails": [
-    {
-      "developerMessage": "the parameter 'foo' is required",
-      "userMessage": "Please enter a value for 'foo'",
-      "errorCode": "APIERR_702535",
-      "field": "foo",
-      "moreInfo": "http://kb.cedexis.com/.…"
-    }
-  ]
+    "value": "6c0d7e8e-2ed8-4827-bd4f-5d5077fd8866",
+    "expiration": null,
+    "tokenType": "bearer",
+    "refreshToken": null,
+    "scope": [],
+    "additionalInformation": {},
+    "expired": false,
+    "expiresIn": 0
 }
 ```
+    You'll use this access token to make your API requests in the next step.
+3. This is it.  The moment you've been waiting for.  Making an API request.
+```
+curl --insecure https://portal.cedexis.com/portalapi/v2/reporting/applications/dns.json -H 'Authorization: Bearer YOUR_ACCESS_TOKEN'
+```
 
-The error response contains an `httpStatus` code that matches the HTTP status code from the HTTP header - it's just included in the response for convenience.  
-
-The error response will also contain zero or more detailed error descriptions in the `errorDetails` array (the above example includes only one entry) - one for each error detected.  Each entry in `errorDetails` contains the following fields:
-
-* `developerMessage` - A plain English message that a developer can use to debug the problem
-* `userMessage` - A message that can be shown to the end user
-* `field` - The field that the error relates to
-* `errorCode` - An internal system error code that you should include if talking with Cedexis support about the error
-* `moreInfo` - A link to a page with more information regarding the error, or any other helpful information
-
-None of the error detail fields mentioned above are guaranteed to have values set, so your application should account for this accordingly.
-
-<a name="ratelimiting"></a>
-# Rate Limiting
-In an effort to keep the API usable and performant for all users, a rate limiting algorithm is applied to ensure that no single user can overwhelm the system.  In practice, this means you can only request some resources a certain number of times before the server responds with an error.
-
-### What Is Rate Limited?
-Rate limiting is only applied to a subset of the reporting endpoints (Radar, page load time, and Openmix reporting queries).  There is no rate limiting applied to the rest of the API.  For example, issuing an API request to create an Openmix application is not rate limited.   
-
-Rate limiting applies to the following endpoints:
-
-* `/v2/reporting/radar.json`
-* `/v2/reporting/pageload.json`
-* `/v2/reporting/openmix.json`
-
-These three endpoints represent particularly server intensive operations, so they're rate limited.  
-
-### Exceeding the Rate Limit
-If you exceed the rate limit for a particular period (currently a 15 minute interval), any request to rate limited resources will return an error response (see [Error Responses](#errors), above) until the interval roles over.  The status code will be `503` (`Service Unavailable`).
-
-Example:
-
+    You should see a response containing a list of Openmix applications from your account:
 ```json
-{
-  "httpStatus": 503,
-  "errorDetails": [
-    {
-      "developerMessage": "Rate limit exceeded. 227 requests in last 15 minutes. Try again later.",
-      "userMessage": "Please enter a value for 'foo'",
-      "errorCode": "APIERR_F91345",
-      "field": null,
-      "moreInfo": "http://kb.cedexis.com/.…"
-    }
-  ]
+[  
+    {  
+        "id": 10,   
+        "name": "static routing",
+        "description": "simple static routing"  
+    },   
+    {  
+        "id": 11,   
+        "name": "rtt",
+        "description": "simple RTT app"  
+    },   
+    {  
+        "id": 12,   
+        "name": "rr",
+        "description": "simple round robin app"  
+    }  
+]
+```
+
+You did it! 
+ 
+# Interactive docs
+ 
+1. Log into the [Cedexis portal](https://portal.cedexis.com/)
+2. Navigate to `Admin -> [Cedexis API (beta)](https://portal.cedexis.com/apiresources.html)`
+3. Click on of the links in the Live Docs section to explore the API.
+ 
+You can use this list of endpoints to access the API from the command line.  For example, one of the endpoints listed is `/platforms`.  So why not try a command line API call to that endpoint?
+```
+curl --insecure https://portal.cedexis.com/api/v2/reporting/platforms.json -H 'Authorization: Bearer YOUR_ACCESS_TOKEN'  
+```
+
+Response:
+```json
+[{
+    "id": 4392,
+    "name": "Amazon EC2 - Asia NE (Tokyo) 1A",
+    "aliasedCommunityPlatformId": 291,
+    "aliasedCommunityPlatformName": "Amazon EC2 - Asia NE (Tokyo) 1A"
+}, {
+    "id": 2817,
+    "name": "Akamai",
+    "aliasedCommunityPlatformId": 85,
+    "aliasedCommunityPlatformName": "Akamai"
 }
+] 
 ```

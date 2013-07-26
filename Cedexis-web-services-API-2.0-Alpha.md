@@ -1,7 +1,5 @@
 Thank you for participating in the pre-release of version 2.0 of the Cedexis web services API. We're eager for your feedback on the new API. Please send your comments and questions to [dev@cedexis.com](mailto:dev@cedexis.com).
 
-You'll need to request access to this version of the web services API for the alpha.
-
 # Overview
 
 There are a couple of steps to getting started with these web services.
@@ -14,13 +12,13 @@ There are a couple of steps to getting started with these web services.
 ## Configure an OAuth 2.0 API client
 
 1. Log into the [Cedexis portal](https://portal.cedexis.com/)
-2. Navigate to `Admin -> Cedexis API (beta) -> OAuth 2.0 configuration` (if you don't see the `Cedexis API (beta)` link please contact us for access)
+2. Navigate to `Admin -> Cedexis API (beta) -> [OAuth 2.0 configuration](https://portal.cedexis.com/oauth2/entry.html)`
 3. Add a new OAuth client by entering a short but descriptive client id in the `client_id` field and clicking `Add New Client`.
-4. When your new client is created, make note of both the `client_id` and `client_secret` as these are the credentials you'll use to access the API (don't worry, that part's coming soon!).
+4. When your new client is created, make note of both the `client_id` and `client_secret` as these are the credentials you'll use to access the API.
  
 ## Authenticate using OAuth
  
-Note: the following examples use curl from the command line to make API requests.
+Note: the following examples use `curl` from the command line to make API requests.
 
 You've got a `client_id` and `client_secret`.  The final pieces of the OAuth API jigsaw puzzle are to: 
  
