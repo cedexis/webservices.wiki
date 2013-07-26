@@ -13,18 +13,6 @@ The API is available at:
 
 ### `https://portal.cedexis.com/api/v2/...`
 
-# Areas of the API
-The API is divided into the following functional areas:
-
-* **Configuration** (`/v2/config/...`) - Radar, Openmix, Sonar, Fusion, and Alerts configuration is performed through this area.
-* **Reporting** (`/v2/reporting/...`) - Used for querying reporting data for both ad hoc and on demand reports.
-* **Actions** (`/v2/actions/...`) - Actions such as Fusion Purge are invoked through this API. The status of each action is also available through this API.
-* **Meta** (`/v2/meta/...`) - UI and system-specific meta information such as L10N strings.
-
-Notice that each area has a base URL associated with it.  For example, if you want to access reporting functionality, you'll know to look somewhere under `/v2/reporting/...`
-
-The [Live Docs](#livedocs) are split out by functional area as well, which makes it easier to find the methods you're interested in.
-
 <a name="livedocs"></a>
 # Live Docs
 The Live Docs are an interactive way to learn about and use the Cedexis API.  The Live Docs run in a browser window and are accessible by logging into the Cedexis Portal.  The Live Docs list all available endpoints, grouped by functional area, including full documentation for every endpoint (allowable parameter values, tips, etc.).  
