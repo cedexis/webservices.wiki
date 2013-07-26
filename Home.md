@@ -13,4 +13,4 @@ This wiki guides you through everything there is to know about using the Cedexis
 * [[Contribute Clients or Examples]] - contribute clients, samples, and docs
 
 # Questions?
-We're happy to help - just email us at dev@cedexis.com.  We look forward to hearing from you!
+We're happy to help - just email us at [dev@cedexis.com[(mailto:dev@cedexis.com)].  We look forward to hearing from you!
