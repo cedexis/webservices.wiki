@@ -1,7 +1,7 @@
 ## <font color="green">Navigation</font>
 
 ### API v2
-* [[Overview|Home]]
+* [[Home|Home]]
 * [[Getting Started|v2 Getting Started]]
 * [[Access Control|v2 Access Control]]
 * [[Dimension Data|v2 Accessing Dimension Data]]
