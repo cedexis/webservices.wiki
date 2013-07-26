@@ -7,7 +7,7 @@ The following functionality is exposed via REST services:
 * [Query the status of a purge](#purge_status)
 * [Get the log of recent purges](#purges_log)
 
-Please note that the terms `platform` and `provider` are synonymous. For details on how to retrieve your platform/provider IDs, see [[REST API for platforms/providers|Provider-calls]].
+Please note that the terms `platform` and `provider` are synonymous. 
 
 <a name="list_connected_platforms"></a>
 ## List connected platforms
