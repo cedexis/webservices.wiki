@@ -1,16 +1,4 @@
 ## <font color="green">Navigation</font>
-### API v1
-* [[Authentication and authorization]]
-* [[Overview]]
-* [[Provider Calls]]
-* [[Application Calls]]
-* [[User Calls]]
-* [[Feature Calls]]
-* [[Report Calls]]
-* [[Report Data Calls]]
-* [[Account Management Calls]]
-* [[OAuth Management]]
-* [[Contribute Clients or Examples]]
 
 ### API v2 *(beta)*
 * [[Overview|v2 Overview]]

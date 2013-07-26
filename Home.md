@@ -1,16 +1,14 @@
-This wiki guides you through everything there is to know about using Cedexis web services. In it you'll find out about authentication and authorization as well as the details for the web services API.
+This wiki guides you through everything there is to know about using the Cedexis API.
 
 # Contents
 
-* [[Authentication and authorization]]
-* The Cedexis API
-  * [[Overview]]
-  * [[Provider Calls]] - for managing providers (aka platforms)
-  * [[Application Calls]] - for managing applications
-  * [[User Calls]] - for managing users
-  * [[Feature Calls]] - for toggling features and checking whether features are enabled
-  * [[Report Calls]] - for report metadata like labels for different types of data
-  * [[Report Data Calls]] - for report data
-  * [[Account Management Calls]] - for accounts, channels, supported languages, currencies, countries, and tax rates
-  * [[OAuth Management]] - for details on OAuth-related calls
-* [[Contribute Clients or Examples]] - contribute clients, samples, and documentation
+* [[Getting Started|v2 Getting Started]] - a quick overview of the Cedexis API
+* [[Access Control|v2 Access Control]] - how to set up access to the API for your program
+* [[Live Docs|v2 Live Docs]] - Interact w/the API in your browser
+* [[Accessing Dimension Data|v2 Accessing Dimension Data]] - How to access Platforms, Applications, etc.
+* [[Accessing Fact Data|v2 Accessing Fact Data]] - How to access measurement data
+* [[Samples|v2 Samples]] - Sample code to get started with
+* [[Contribute Clients or Examples]] - contribute clients, samples, and docs
+
+# Questions?
+We're happy to help - just email us at dev@cedexis.com.  We look forward to hearing from you!
