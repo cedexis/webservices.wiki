@@ -17,11 +17,11 @@ The following base URLs allow you to query Radar, page load time, and Openmix re
 * `/v2/reporting/pageload.json`
 * `/v2/reporting/openmix.json`
 
-Each of these URLs has several endpoints that for querying specific data sets.  For example:
+Each of these URLs has several endpoints for querying specific data sets.  For example:
 
 `https://portal.cedexis.com/api/v2/reporting/radar.json/performance_by_provider`
 
-Remember, the [Live Docs](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting) contain a complete listing of the reporting endpoints.  
+The [Live Docs](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting) contain a complete listing of the reporting endpoints.  
 
 ## Fact Data
 Data from all of the above URLs is returned in the same format: as *fact data*.
