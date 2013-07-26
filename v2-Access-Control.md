@@ -2,7 +2,7 @@ Access to the Cedexis API is controlled using the OAuth 2.0 protocol.
 
 The Cedexis API supports OAuth 2.0's [Client Credentials Flow](http://tools.ietf.org/html/draft-ietf-oauth-v2-31#section-1.3.4) for authorization.  Using the Client Credentials Flow, you'll first manually create an API client in the Cedexis Portal, then you'll use the client's id and secret to request an access token, and finally you'll pass the access token along with all of your API requests.
 
-*Note: The following examples are presented in [curl](http://curl.haxx.se/).  Feel free to adapt these examples to your favorite programming language.*
+*Note:* The following examples are presented in [curl](http://curl.haxx.se/).  Feel free to adapt these examples to your favorite programming language.
 
 ## Steps
 1. [Sign Up](#signup)
