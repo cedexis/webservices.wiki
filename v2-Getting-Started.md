@@ -23,8 +23,9 @@ The API is divided into the following functional areas:
 
 Notice that each area has a base URL associated with it.  For example, if you want to access reporting functionality, you'll know to look somewhere under `/v2/reporting/...`
 
-The [[Live Docs|v2 Live Docs]] are split out by functional area as well, which makes it easier to find the methods you're interested in.
+The [Live Docs](#livedocs) are split out by functional area as well, which makes it easier to find the methods you're interested in.
 
+<a name="livedocs"></a>
 # Live Docs
 The Live Docs are an interactive way to learn about and use the Cedexis API.  The Live Docs run in a browser window and are accessible by logging into the Cedexis Portal.  The Live Docs list all available endpoints, grouped by functional area, including full documentation for every endpoint (allowable parameter values, tips, etc.).  
 
