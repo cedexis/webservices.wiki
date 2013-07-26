@@ -1,4 +1,4 @@
-This getting started guide introduces you to the Cedexis API and walks through the steps required to access it.
+This overview introduces you to the Cedexis API.
 
 The Cedexis API allows you to access your Cedexis data programmatically.  You can use the Cedexis API to add or edit new Openmix applications, query Radar and Page Load Time measurement data, and more.   
 
