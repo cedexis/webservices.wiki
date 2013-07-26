@@ -85,69 +85,43 @@ Example:
     ],...
 ```
 
-*Note:* timestamps are represented as `yyyy-MM-ddThh:mm:ssZ` (e.g. `2013-07-24T21:13:34Z`, where `Z` indicates zero timezone offset, or GMT).  You can optionally change this to a [Unix epoch format](http://en.wikipedia.org/wiki/Unix_time) (e.g. `1374700414`) by passing `meta.timestamp=unix` when calling a reporting endpoint.              
+<a name="meta"></a>
+##### `meta`
+The `meta` element contains various meta data about the request.  Although this information may be useful for debugging, its format and contents are subject to change.   
 
-## Complete Fact Data Example
-Here's a complete example of the JSON response data when querying any facts (this example only contains one `facts` array element - in real life, the `facts` array would usually be much larger):
+Example:
 
 ```json
-{
-    "columns": {
+  "meta": {
+    "columnCount": 5,
+    "queryName": "radarPerformanceByProvider_ChartData",
+    "columns": [
+      {
         "dimensions": [
-            "platformId",
-            "probeTypeId",
-            "countryId",
-            "timestamp"
+          "providerId",
+          "providerName"
+        ],
+        "facts": []
+      },
+      {
+        "dimensions": [
+          "time",
+          "probeTypeId"
         ],
         "facts": [
-            "count",
-            "percentile5",
-            "percentile50",
-            "percentile95"
+          "measurements"
         ]
-    },
-    "facts": [
-        [
-            2213,
-            0,
-            103,
-            1351027997,
-            931,
-            5,
-            50,
-            95
-        ]
-    ]
-}
+      }
+    ],
+    "rowCount": 61,
+    "queryTime": "1.024 s"
+  }
 ```
-<a name="endpoints"></a>
-## Endpoints
-The following is a complete list of all of the fact data endpoints.
-
-* [Openmix](#openmix)
-* [Radar](#radar)
-* [Page Load](#pageload)
-
-*Note: HTTP verbs precede the endpoint URIs to indicate the HTTP request method associated.  Only `GET` is supported.*
-
-*Note: all endpoints listed below are relative to* `/api/v2`.  For example, to use the `/openmixfacts.json` endpoint, the complete URI would be `https://portal.cedexis.com/api/v2/openmixfacts.json`
-
-<a name="openmix"></a>
-# Openmix
-`GET /openmixfacts.json` - returns Openmix decision data TODO add more detail
-
-<a name="radar"></a>
-# Radar
-`GET /radarfacts.json` - returns Radar measurement data TODO add more detail
-
-<a name="pageload"></a>
-# Page Load
-`GET /pageloadfacts.json` - returns page load data TODO add more detail
 
 <a name="requestoptions"></a>
-# Request Options
-The following options can be specified:
+## Request Options
+The following options can be specified when running reporting queries:
 
-* `meta.dateTimeFormat` - determine the date/time format used when returning results.  Valid values:
-    * `simple` - returns date/time formats as `DD/MM/YY HH24:MI`
-    * `unix` - returns date/time formats in the Unix format (seconds since Unix epoch)
+* `meta.timestamp` - determines the date/time format used when returning results.  Options:
+    * `ISO8601` (default) - returns date/time formats using [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601), like `yyyy-MM-ddThh:mm:ssZ` (e.g. `2013-07-24T21:13:34Z`, where `Z` indicates zero timezone offset, or GMT)
+    * `unix` - returns date/time formats in the [Unix epoch format](http://en.wikipedia.org/wiki/Unix_time) (e.g. `1374700414`)
