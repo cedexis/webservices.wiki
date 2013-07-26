@@ -44,7 +44,7 @@ You'll see links to the Live Docs grouped by functional area.  Click on one of t
 ### Exploring the API
 [[livedocs.png]]
 
-When you open the Live Docs for a functional area, you'll see a list titled **API Endpoints**.  These are the endpoints available in the functional area you selected.  You'll be able to see full documentation when you click on any endpoint.  Even better, you'll be able to invoke the endpoint directly from the Live Docs.  
+When you open the Live Docs for a functional area, you'll see a list titled **API Endpoints**.  These are the endpoints available in the functional area you selected.  
 
 Clicking on a specific endpoint will show you:
 
