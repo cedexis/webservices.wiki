@@ -8,7 +8,7 @@ We provide a sample API client that you can use as an example to build your own 
 <a name="prereqs"></a>
 # Prerequisites
 * Set up OAuth 2.0 [[Access Control|v2 Access Control]]
-* Install the latest Groovy ([alternate install](http://groovy.codehaus.org/Installing+Groovy)):
+* Install the latest version of Groovy ([alternate install](http://groovy.codehaus.org/Installing+Groovy)):
 ```
 curl -s get.gvmtool.net | bash
 ...
