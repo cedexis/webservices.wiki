@@ -91,6 +91,5 @@ Response:
     "name": "Akamai",
     "aliasedCommunityPlatformId": 85,
     "aliasedCommunityPlatformName": "Akamai"
-}
-] 
+}] 
 ```
