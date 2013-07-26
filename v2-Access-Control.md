@@ -13,7 +13,7 @@ The Cedexis API supports OAuth 2.0's [Client Credentials Flow](http://tools.ietf
 
 <a name="signup"></a>
 # Sign Up
-If you haven't done so already, you'll need to sign up for a [Cedexis account](https://portal.cedexis.com/public/signup.html) to get access to the API.  
+If you haven't done so already, the first step in getting API access is to sign up for a [Cedexis account](https://portal.cedexis.com/public/signup.html).  You can proceed to the next step once you're able to log into the [Cedexis Portal](https://portal.cedexis.com).
 
 <a name="create"></a>
 # Create an API Client
@@ -65,7 +65,7 @@ Make special note of the `value` field - it contains the `access_token` (you can
 You can use the `access_token` to make API requests:
 
 ```
-curl https://portal.cedexis.com/api/v2/system.json/ping \
+curl https://portal.cedexis.com/api/v2/meta/system.json/ping \
    -H 'Authorization: Bearer YOUR_ACCESS_TOKEN'
 ```
 
@@ -73,16 +73,12 @@ You should see a response containing the current server time:
 
 ```json
 {
-  "datetime": "Fri Dec 28 15:22:58 UTC 2012"
+  "ping": "pong"
 }
 ```
 
 Here are a few other endpoints that you can quickly try out:
 
-* `https://portal.cedexis.com/api/v2/applications.json`
-* `https://portal.cedexis.com/api/v2/providers.json`
-* `https://portal.cedexis.com/api/v2/subcontinents.json`
-
-<a name="nextsteps"></a>
-# Next Steps
-Now that you've successfully authenticated with the API, you can proceed to [[Accessing Dimension Data|v2 Accessing Dimension Data]] to learn how to access data like platforms, applications, etc.
+* `https://portal.cedexis.com/api/v2/reporting/applications.json`
+* `https://portal.cedexis.com/api/v2/reporting/providers.json`
+* `https://portal.cedexis.com/api/v2/reporting/subcontinents.json`
