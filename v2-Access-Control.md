@@ -5,10 +5,15 @@ The Cedexis API supports OAuth 2.0's [Client Credentials Flow](http://tools.ietf
 *Note: The following examples are presented in [curl](http://curl.haxx.se/).  Feel free to adapt these examples to your favorite programming language.*
 
 ## Steps
+1. [Sign Up](#signup)
 1. [Create an API Client](#create)
 1. [Request an Access Token](#request)
 1. [Access the API](#access)
 1. [Next Steps](#nextsteps)
+
+<a name="signup"></a>
+# Sign Up
+If you haven't done so already, you'll need to sign up for a [Cedexis account](https://portal.cedexis.com/public/signup.html) to get access to the API.  
 
 <a name="create"></a>
 # Create an API Client

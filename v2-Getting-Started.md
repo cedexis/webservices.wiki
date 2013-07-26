@@ -4,10 +4,6 @@ The Cedexis API allows you to access your Cedexis data programmatically.  You ca
 
 This documentation covers Version 2 of the API, which was released in 2013.  
 
-<a name="signup"></a>
-# Sign Up
-If you haven't done so already, you'll need to sign up for a [Cedexis account](https://portal.cedexis.com/public/signup.html) to get access to the API.  
-
 # API URL
 The API is available at:
 
