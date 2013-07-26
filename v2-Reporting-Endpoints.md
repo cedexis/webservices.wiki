@@ -28,7 +28,7 @@ Data from all of the above URLs is returned in the same format: as *fact data*.
 
 *Fact data* represents the various *facts* Cedexis collects.  Examples of fact data include Openmix decisions, Radar performance data, and page load time data.  
 
-On this page you'll learn about the [fact data format](#format), which you'll need to understand when parsing the results of reporting queries.  
+On this page you'll learn about the fact data format, which you'll need to understand when parsing the results of reporting queries.  
 
 <a name="format"></a>
 ## Fact Data Format
