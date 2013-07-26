@@ -12,7 +12,7 @@ There are a couple of steps to getting started with the API.
 ## Configure an OAuth 2.0 API client
 
 1. Log into the [Cedexis portal](https://portal.cedexis.com/)
-2. Navigate to `Admin -> Cedexis API (beta) -> [OAuth 2.0 configuration](https://portal.cedexis.com/oauth2/entry.html)`
+2. Navigate to `Admin -> Cedexis API (beta) -> [OAuth 2.0 configuration]`
 3. Add a new OAuth client by entering a short but descriptive client id in the `client_id` field and clicking `Add New Client`.
 4. When your new client is created, make note of both the `client_id` and `client_secret` as these are the credentials you'll use to access the API.
  
