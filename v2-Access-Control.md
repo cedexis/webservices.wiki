@@ -21,7 +21,6 @@ Creating an API client allows to you access the Cedexis API.  You'll create the 
 
 1. Log into the [Cedexis Portal](https://portal.cedexis.com/)
 1. Navigate to *Admin -> Cedexis API (beta) -> [OAuth 2.0 configuration](https://portal.cedexis.com/oauth2/entry.html)*
-   * Note: if you don't see the *Cedexis API (beta)* link please [[contact us|v2 Getting Started#wiki-requestaccess]] to request access
 1. Add a new OAuth client by entering a short but descriptive client id in the `client_id` field and clicking *Add New Client*.
 1. When your new client is created, make note of both the `client_id` and `client_secret` as these are the credentials you'll use to access the API
 
