@@ -2,6 +2,7 @@
 
 ### v2 API
 * [[Home|Home]]
+* [[Introduction|v2 Introduction]]
 * [[Getting Started|v2 Getting Started]]
 * [[Access Control|v2 Access Control]]
 * [[Dimension Data|v2 Accessing Dimension Data]]
