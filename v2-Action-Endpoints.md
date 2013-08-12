@@ -16,8 +16,9 @@ The Cedexis API allows you to send purge requests programmatically so that you c
 The following actions are available for Fusion Purge:
 
 * [Invoke a purge](#invoke_a_purge)
-* [Query the status of a purge](#purge_status)
 * [Get the log of recent purges](#purges_log)
+* [Query the status of a purge](#purge_status)
+
 
 <a name="invoke_a_purge"></a>
 ### Invoke a purge
@@ -69,29 +70,6 @@ curl -H 'Authorization: Bearer <token>' \
 }
 ```
 
-<a name="purge_status"></a>
-### Query the status of a purge
-
-```
-curl -H 'Authorization: Bearer <token>' \
-	https://portal.cedexis.com/api/v2/actions/fusion/purge.json/1038
-```
-```json
-{
-  "status" : "in_progress",
-  "platforms" : [
-    2049,
-    2047
-  ],
-  "id" : 1038,
-  "purgeDate" : 1360865547177,
-  "name" : "/my_file.js",
-  "purgedUris" : [
-    "/my_file.js"
-  ]
-}
-```
-
 <a name="purges_log"></a>
 ### Get the log of recent purges
 
@@ -127,4 +105,27 @@ curl -H 'Authorization: Bearer <token>' \
     ]
   }
 ]
+```
+
+<a name="purge_status"></a>
+### Query the status of a purge
+
+```
+curl -H 'Authorization: Bearer <token>' \
+	https://portal.cedexis.com/api/v2/actions/fusion/purge.json/1038
+```
+```json
+{
+  "status" : "in_progress",
+  "platforms" : [
+    2049,
+    2047
+  ],
+  "id" : 1038,
+  "purgeDate" : 1360865547177,
+  "name" : "/my_file.js",
+  "purgedUris" : [
+    "/my_file.js"
+  ]
+}
 ```
