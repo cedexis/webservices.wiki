@@ -1,43 +1,33 @@
+Fusion Purge and other actions are performed through the actions endpoints.
+
+## Base URL
+The base URL for the actions endpoints is:
+
+### `https://portal.cedexis.com/api/v2/actions`
+
+## Live Docs
+Full method level documentation for the actions endpoints can be found in the Live Docs.
+
+### [Live Docs](https://portal.cedexis.com/publicapiui/entry.html?areaPath=actions)
+
+## Fusion Purge
 The Cedexis API allows you to send purge requests programmatically so that you can script your purges. In order to use the API you will need to setup your Fusion Services in the [Portal](https://portal.cedexis.com/fusion/services.html) and have attached them in [Global Purge](https://portal.cedexis.com/fusion/purge.html).
 
-The following functionality is exposed via REST services:
+The following actions are available for Fusion Purge:
 
-* [List connected platforms](#list_connected_platforms)
 * [Invoke a purge](#invoke_a_purge)
 * [Query the status of a purge](#purge_status)
 * [Get the log of recent purges](#purges_log)
 
-Please note that the terms `platform` and `provider` are synonymous. 
-
-<a name="list_connected_platforms"></a>
-## List connected platforms
-
-```
-curl -H 'Authorization: Bearer <token>' \
-	https://portal.cedexis.com/api/v2/fusion/purge.json/list
-```
-```json
-[
-  {
-    "id" : 2049,
-    "name" : "Level3"
-  },
-  {
-    "id" : 2047,
-    "name" : "Akamai"
-  }
-]
-```
-
 <a name="invoke_a_purge"></a>
-## Invoke a purge
+### Invoke a purge
 
 ```
 curl -H 'Authorization: Bearer <token>' -H \
 	'Content-type: application/json' \
 	-X POST \
 	-d '{"uris":["/my_file.js"]}' \
-	https://portal.cedexis.com/api/v2/fusion/purge.json
+	https://portal.cedexis.com/api/v2/actions/fusion/purge.json
 ```
 ```json
 {
@@ -62,7 +52,7 @@ curl -H 'Authorization: Bearer <token>' \
 	-H 'Content-type: application/json' \
 	-X POST \
 	-d '{"uris":["/my_file.js"],"platformIds":[2047]}' \
-	https://portal.cedexis.com/api/v2/fusion/purge.json
+	https://portal.cedexis.com/api/v2/actions/fusion/purge.json
 ```
 ```json
 {
@@ -80,11 +70,11 @@ curl -H 'Authorization: Bearer <token>' \
 ```
 
 <a name="purge_status"></a>
-## Query the status of a purge
+### Query the status of a purge
 
 ```
 curl -H 'Authorization: Bearer <token>' \
-	https://portal.cedexis.com/api/v2/fusion/purge.json/status/1038
+	https://portal.cedexis.com/api/v2/actions/fusion/purge.json/1038
 ```
 ```json
 {
@@ -103,11 +93,11 @@ curl -H 'Authorization: Bearer <token>' \
 ```
 
 <a name="purges_log"></a>
-## Get the log of recent purges
+### Get the log of recent purges
 
 ```
 curl -H 'Authorization: Bearer <token>' \
-	https://portal.cedexis.com/api/v2/fusion/purge.json/log
+	https://portal.cedexis.com/api/v2/actions/fusion/purge.json
 ```
 ```json
 [
