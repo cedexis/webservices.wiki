@@ -50,6 +50,22 @@ All API requests include a version in the URL.  Here's an example:
 
 The `v2` in the URL indicates that version 2 of the API should be used.  This is currently the only valid version and must always be included in all API requests.
 
+<a name="formats"></a>
+# Data Formats
+### Timestamps
+All timestamps are formatted using the following [ISO 8601](http://www.w3.org/TR/NOTE-datetime) format:
+
+**Complete date plus hours, minutes and seconds:**
+
+`YYYY-MM-DDThh:mm:ssTZD`
+
+All of the following examples are equivalent:
+* `1997-07-16T19:20:30+01:00`
+* `1997-07-16T18:20:30+00:00`
+* `1997-07-16T18:20:30Z`
+
+Additionally, all timestamps output from the API are always relative to UTC (+00:00).  
+
 <a name="verbs"></a>
 # HTTP Verbs
 Different HTTP verbs (`GET`, `POST`, etc.) are used for different interactions with the API.  Most of the time the required verbs for a particular operation will be included in documentation, but it's helpful to have a general understanding of how the verbs are used.
