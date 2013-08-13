@@ -7,8 +7,8 @@
 * [[Access Control|v2 Access Control]]
 * Areas:
     * [[Configuration|v2 Configuration Endpoints]]
+    * [[Actions|v2 Action Endpoints]]
     * [[Reporting|v2 Reporting Endpoints]]
     * [[Meta|v2 Meta Endpoints]]
-    * [[Fusion Purge|v2 Fusion Purge]]
 * [[Samples|v2 Samples]]
 * [[Contribute|Contribute Clients or Examples]]
