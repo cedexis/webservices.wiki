@@ -84,8 +84,9 @@ All API responses are classified using one of the following response types:
 ### Successful 2xx
 This class of response codes indicates success.
 
-1. `200` - `OK` - success, no errors were encountered
-1. `201` - `Created` - success, 
+1. `200` - `OK` - success, and a resource is included in the response
+1. `201` - `Created` - success, and the created resource is included in the response
+1. `204` - `No Content` - success, however no other content is contained in the response
 
 ### Client Error 4xx
 This class of response codes indicates that your client has made a mistake, for example, a 404 code indicates that the specified resource wasn't found.  These types of errors are typically recoverable (e.g. try the request again with the correct URL).
