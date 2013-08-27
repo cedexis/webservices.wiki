@@ -23,11 +23,13 @@ Each of these URLs has several endpoints for querying specific data sets.  For e
 
 The [Live Docs](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting) contain a complete listing of the reporting endpoints.  
 
+<a name="adhoc"></a>
 # Ad-hoc Reporting Endpoints
 While the static reporting endpoints are useful for getting started, you may find that you need more flexibility than they provide.  
 
 Documentation coming soon…
 
+<a name="adhoc-results"></a>
 ## The `results` Parameter 
 Documentation coming soon…
 
