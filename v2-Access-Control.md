@@ -84,4 +84,4 @@ Here are a few other endpoints that you can quickly try out:
 
 <a name="expiration"></a>
 # Access Token Expiration
-There currently isn't an explicit expiration policy for access tokens.  Therefore, it's recommended that you wrap your API code in an error handling block (like a try/catch) and watch for a `401 Unauthorized` HTTP status code.  You can then request a new access token and resend your original API request.
+There currently isn't an explicit expiration policy for access tokens.  Therefore, it's recommended that you wrap your API code in an error handling block (like a try/catch) and watch for a `401 Unauthorized` HTTP status code.  You can then request a new access token and resend your original API request.  
