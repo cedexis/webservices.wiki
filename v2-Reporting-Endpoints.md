@@ -10,7 +10,7 @@ Full method level documentation for the reporting endpoints can be found in the 
 
 ### [Live Docs](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting)
 
-# Static Reporting Queries
+# Static Reporting Endpoints
 The following base URLs allow you to query Radar, page load time, and Openmix reporting endpoints, respectively, using "pre-canned" queries.  These endpoints are best for getting started quickly, given that their syntax is the most straightforward.  However, they offer limited flexibility in building reporting queries.   
 
 * `/v2/reporting/radar.json`
@@ -23,12 +23,15 @@ Each of these URLs has several endpoints for querying specific data sets.  For e
 
 The [Live Docs](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting) contain a complete listing of the reporting endpoints.  
 
-# Ad-hoc Reporting Queries
+# Ad-hoc Reporting Endpoints
 While the static reporting endpoints are useful for getting started, you may find that you need more flexibility than they provide.  
 
 Documentation coming soon…
 
-## Fact Data
+## The `results` Parameter 
+Documentation coming soon…
+
+# Fact Data
 Data from all of the above URLs is returned in the same format: as *fact data*.
 
 *Fact data* represents the various *facts* Cedexis collects.  Examples of fact data include Openmix decisions, Radar performance data, and page load time data.  
@@ -122,11 +125,9 @@ Example:
     "queryTime": "1.024 s"
   }
 ```
-
-## Dynamic Reporting Endpoints
  
 <a name="requestoptions"></a>
-## Request Options
+# Request Options
 The following options can be specified when running reporting queries:
 
 * `meta.timestamp` - determines the date/time format used when returning results.  Options:
