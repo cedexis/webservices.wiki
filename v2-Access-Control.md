@@ -9,7 +9,7 @@ The Cedexis API supports OAuth 2.0's [Client Credentials Flow](http://tools.ietf
 1. [Create an API Client](#create)
 1. [Request an Access Token](#request)
 1. [Access the API](#access)
-1. [Next Steps](#nextsteps)
+1. [Access Token Expiration](#expiration)
 
 <a name="signup"></a>
 # Sign Up
@@ -81,3 +81,7 @@ Here are a few other endpoints that you can quickly try out:
 * `https://portal.cedexis.com/api/v2/reporting/applications.json`
 * `https://portal.cedexis.com/api/v2/reporting/platforms.json`
 * `https://portal.cedexis.com/api/v2/reporting/subcontinents.json`
+
+<a name="expiration"></a>
+# Access Token Expiration
+There currently isn't an explicit expiration policy for access tokens.  Therefore, it's recommended that you wrap your API code in an error handling block (like a try/catch) and watch for a `401 Unauthorized` HTTP status code.  You can then request a new access token and resend your original API request.
