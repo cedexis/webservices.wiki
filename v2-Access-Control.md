@@ -72,7 +72,7 @@ You should see a response containing the current server time:
 
 ```json
 {
-  "ping": "pong"
+  "result":"pong"
 }
 ```
 
