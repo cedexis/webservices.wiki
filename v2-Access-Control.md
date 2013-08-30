@@ -78,7 +78,7 @@ You should see a response containing the current server time:
 
 Here are a few other endpoints that you can quickly try out:
 
-* `https://portal.cedexis.com/api/v2/reporting/applications.json`
+* ` https://portal.cedexis.com/api/v2/reporting/applications/dns.json`
 * `https://portal.cedexis.com/api/v2/reporting/platforms.json`
 * `https://portal.cedexis.com/api/v2/reporting/subcontinents.json`
 
