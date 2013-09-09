@@ -35,7 +35,7 @@ Now that you've got a `client_id` and `client_secret`, you can request an `acces
 Use your `client_id` and `client_secret`:
 
 ```
-curl https://portal.cedexis.com/api/oauth/token \
+curl https://api.cedexis.com/api/oauth/token \
    -d 'client_id=YOUR_CLIENT_ID' \
    -d 'client_secret=YOUR_CLIENT_SECRET' \
    -d 'grant_type=client_credentials'
@@ -64,7 +64,7 @@ Make special note of the `value` field - it contains the `access_token` (you can
 You can use the `access_token` to make API requests:
 
 ```
-curl https://portal.cedexis.com/api/v2/meta/system.json/ping \
+curl https://api.cedexis.com/api/v2/meta/system.json/ping \
    -H 'Authorization: Bearer YOUR_ACCESS_TOKEN'
 ```
 
@@ -78,9 +78,9 @@ You should see a response containing the current server time:
 
 Here are a few other endpoints that you can quickly try out:
 
-* ` https://portal.cedexis.com/api/v2/reporting/applications/dns.json`
-* `https://portal.cedexis.com/api/v2/reporting/platforms.json`
-* `https://portal.cedexis.com/api/v2/reporting/subcontinents.json`
+* `https://api.cedexis.com/api/v2/reporting/applications/dns.json`
+* `https://api.cedexis.com/api/v2/reporting/platforms.json`
+* `https://api.cedexis.com/api/v2/reporting/subcontinents.json`
 
 <a name="expiration"></a>
 # Access Token Expiration

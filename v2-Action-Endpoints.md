@@ -3,7 +3,7 @@ Fusion Purge and other actions are performed through the actions endpoints.
 ## Base URL
 The base URL for the actions endpoints is:
 
-### `https://portal.cedexis.com/api/v2/actions`
+### `https://api.cedexis.com/api/v2/actions`
 
 ## Live Docs
 Full method level documentation for the actions endpoints can be found in the Live Docs.
@@ -28,7 +28,7 @@ curl -H 'Authorization: Bearer <token>' -H \
 	'Content-type: application/json' \
 	-X POST \
 	-d '{"uris":["/my_file.js"]}' \
-	https://portal.cedexis.com/api/v2/actions/fusion/purge.json
+	https://api.cedexis.com/api/v2/actions/fusion/purge.json
 ```
 ```json
 {
@@ -53,7 +53,7 @@ curl -H 'Authorization: Bearer <token>' \
 	-H 'Content-type: application/json' \
 	-X POST \
 	-d '{"uris":["/my_file.js"],"platformIds":[2047]}' \
-	https://portal.cedexis.com/api/v2/actions/fusion/purge.json
+	https://api.cedexis.com/api/v2/actions/fusion/purge.json
 ```
 ```json
 {
@@ -75,7 +75,7 @@ curl -H 'Authorization: Bearer <token>' \
 
 ```
 curl -H 'Authorization: Bearer <token>' \
-	https://portal.cedexis.com/api/v2/actions/fusion/purge.json
+	https://api.cedexis.com/api/v2/actions/fusion/purge.json
 ```
 ```json
 [
@@ -112,7 +112,7 @@ curl -H 'Authorization: Bearer <token>' \
 
 ```
 curl -H 'Authorization: Bearer <token>' \
-	https://portal.cedexis.com/api/v2/actions/fusion/purge.json/1038
+	https://api.cedexis.com/api/v2/actions/fusion/purge.json/1038
 ```
 ```json
 {

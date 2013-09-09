@@ -27,7 +27,7 @@ You've got a `client_id` and `client_secret`.  The final pieces of the OAuth API
 curl -d 'client_id=YOUR_CLIENT_ID' \
      -d 'client_secret=YOUR_CLIENT_SECRET' \
      -d 'grant_type=client_credentials' \
-     https://portal.cedexis.com/api/oauth/token
+     https://api.cedexis.com/api/oauth/token
 ```
 2. Assuming the stars are in alignment, you'll get back a small JSON encoded response that contains your `access_token` (the `value` field):
 ```json
@@ -45,7 +45,7 @@ curl -d 'client_id=YOUR_CLIENT_ID' \
     You'll use this access token to make your API requests in the next step.
 3. This is it.  The moment you've been waiting for.  Making an API request.
 ```
-curl https://portal.cedexis.com/api/v2/reporting/applications/dns.json \ 
+curl https://api.cedexis.com/api/v2/reporting/applications/dns.json \ 
     -H 'Authorization: Bearer YOUR_ACCESS_TOKEN'
 ```
 
@@ -80,7 +80,7 @@ You did it!
  
 You can use this list of endpoints to access the API from the command line.  For example, one of the endpoints listed is `/platforms`.  So why not try a command line API call to that endpoint?
 ```
-curl https://portal.cedexis.com/api/v2/reporting/platforms.json \
+curl https://api.cedexis.com/api/v2/reporting/platforms.json \
     -H 'Authorization: Bearer YOUR_ACCESS_TOKEN'  
 ```
 

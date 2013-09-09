@@ -47,7 +47,7 @@ BUILD SUCCESSFUL
 ```
 
 ```
-uri: https://portal.cedexis.com/api, client_id: your_client_id, client_secret: 5fh4j9...
+uri: https://api.cedexis.com/api, client_id: your_client_id, client_secret: 5fh4j9...
 --------------------------------------------------
 ---------------Command - Choose One---------------
 --------------------------------------------------

@@ -3,7 +3,7 @@ The reporting endpoints are used for querying reporting data for both ad hoc and
 ## Base URL
 The base URL for the reporting endpoints is:
 
-### `https://portal.cedexis.com/api/v2/reporting`
+### `https://api.cedexis.com/api/v2/reporting`
 
 ## Live Docs
 Full method level documentation for the reporting endpoints can be found in the Live Docs.
@@ -21,7 +21,7 @@ Use the following URLs to query Radar, page load time (PLT), and Openmix data:
 These endpoints all accept several parameters, all of which are documented in the Live Docs.  However, this guide gives special attention to the `results` parameter.  Additionally, the format of the response is detailed below as well. 
 
 <a name="adhoc-results"></a>
-## The `results` Parameter 
+## The `results` Parameter
 The `results` parameter is the most dynamic part of the reporting query you'll create.  You'll use the `results` parameter to specify the values you want back, how results are grouped and sorted, and more.  `results` is made up of 1 or more **groupings**.
 
 Overview:
@@ -136,7 +136,7 @@ Here are some examples that hopefully help ground the concepts...
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
-    "https://portal.cedexis.com/api/v2/reporting/radar.json?
+    "https://api.cedexis.com/api/v2/reporting/radar.json?
       probeTypeIds=0&measurementSource=community&timeRange=last_60_minutes&
       results=countryId[limit:5;sort:measurements+desc],networkId[limit:10;sort:measurements+desc],percentile_50"
 ```
@@ -145,7 +145,7 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
-    "https://portal.cedexis.com/api/v2/reporting/radar.json?
+    "https://api.cedexis.com/api/v2/reporting/radar.json?
       probeTypeIds=1&countryIds=223&networkIds=7922&measurementSource=community&timeRange=last_7_days&
       results=platformId[limit:25;sort:availability+desc],availability"
 ```
@@ -154,7 +154,7 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
-    "https://portal.cedexis.com/api/v2/reporting/radar.json?
+    "https://api.cedexis.com/api/v2/reporting/radar.json?
       platformIds=287&probeTypeIds=14&countryIds=70&measurementSource=community&timeRange=last_24_hours&
       results=platformId,time,mean,percentile_25,percentile_50,percentile_75,std_dev"
 ```

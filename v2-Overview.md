@@ -7,7 +7,7 @@ This documentation covers Version 2 of the API, which was released in 2013.
 # API URL
 The API is available at:
 
-### `https://portal.cedexis.com/api/v2/...`
+### `https://api.cedexis.com/api/v2/...`
 
 <a name="livedocs"></a>
 # Live Docs
@@ -46,7 +46,7 @@ The Live Docs are a very valuable resource when programming against the Cedexis 
 # API Versions
 All API requests include a version in the URL.  Here's an example:
 
-* `https://portal.cedexis.com/api/v2/reporting/platforms.json`
+* `https://api.cedexis.com/api/v2/reporting/platforms.json`
 
 The `v2` in the URL indicates that version 2 of the API should be used.  This is currently the only valid version and must always be included in all API requests.
 
