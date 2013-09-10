@@ -160,10 +160,10 @@ Example:
   "errorDetails": [
     {
       "developerMessage": "Rate limit exceeded. 227 requests in last 15 minutes. Try again later.",
-      "userMessage": "Please enter a value for 'foo'",
+      "userMessage": null,
       "errorCode": "APIERR_F91345",
       "field": null,
-      "moreInfo": "http://kb.cedexis.com/.…"
+      "moreInfo": "https://github.com/cedexis/webservices/wiki/..."
     }
   ]
 }
