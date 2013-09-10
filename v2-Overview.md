@@ -163,7 +163,7 @@ Example:
       "userMessage": null,
       "errorCode": "APIERR_F91345",
       "field": null,
-      "moreInfo": "https://github.com/cedexis/webservices/wiki/..."
+      "moreInfo": "https://github.com/cedexis/webservices/wiki/v2-Overview#rate-limiting"
     }
   ]
 }
