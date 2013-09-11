@@ -40,7 +40,7 @@ grouping1,grouping2,...
 Where a single *grouping* is defined as:
 
 ```
-dimension[options],fact1,fact2…,factN
+dimension[options],fact1,fact2...,factN
 ```
 
 #### Dimensions
