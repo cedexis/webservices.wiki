@@ -1,7 +1,7 @@
 The reporting endpoints are used for querying reporting data for both ad hoc and on demand reports.
 
 ## Base URL
-The base URL for the configuration endpoints is:
+The base URL for the reporting endpoints is:
 
 ### `https://portal.cedexis.com/api/v2/reporting`
 
@@ -12,7 +12,7 @@ Full method level documentation for the reporting endpoints can be found in the 
 
 <a name="adhoc"></a>
 # Reporting Endpoints
-Use the following URLs to query Radar, page load time, and Openmix data:
+Use the following URLs to query Radar, page load time (PLT), and Openmix data:
 
 * [`/v2/reporting/radar.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/radar)
 * [`/v2/reporting/plt.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/plt)
@@ -22,13 +22,13 @@ These endpoints all accept several parameters, all of which are documented in th
 
 <a name="adhoc-results"></a>
 ## The `results` Parameter 
-As opposed to the other parameters mentioned above, the `results` parameter is the most dynamic part of the query you'll create.  You'll use `results` to specify the values you want back, how results are grouped and sorted, and more.  `results` is made up of 1 or more **groupings**.
+The `results` parameter is the most dynamic part of the reporting query you'll create.  You'll use the `results` parameter to specify the values you want back, how results are grouped and sorted, and more.  `results` is made up of 1 or more **groupings**.
 
 Overview:
 
-* **Grouping**: a single **dimension** with various **options**, followed by 0 or more **facts** (like SQL's "group by")
 * **Dimension**: a column, such as `countryId`, `platformId`, `time`, etc.
 * **Fact**: a calculated value, such as `mean`, `percentile_50`, `availability`, etc.
+* **Grouping**: a single **dimension** with various **options**, followed by 0 or more **facts** (like SQL's "group by")
 
 #### Groupings
 The `results` parameter contains a comma delimited list of **up to 3** groupings:
@@ -54,8 +54,8 @@ dimension[options],fact1,fact2…,factN
 * `probeTypeId`: a probe type ID from [`/v2/reporting/probetypes.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/probetypes)
 * `platformId`: a platform ID from [`/v2/reporting/platforms.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/platforms)
 * `browserFamilyId`: a browser family ID from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
-* `browserVersionId`: a browser family ID from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
-* `osId`: a browser family ID from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
+* `browserVersionId`: a browser version ID from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
+* `osId`: an OS ID from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
 * `refererUri`: the URI of the referer
 
 Example: group by country, then network
@@ -67,7 +67,7 @@ results=countryId,networkId
                     dimension2
 ```
 
-##### Dimension/Endpoint Compatibility
+##### Dimension/Endpoint Compatibility Reference
 Endpoint       | `countryId` | `networkId` | `time` | `platformId` | `probeTypeId` | `browserFamilyId` | `browserVersionId` | `osId` | `refererUri` |  `applicationId`
 ---            | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---:
 `radar.json`   | ✓ | ✓ | ✓ | ✓ | ✓ | | | | | | 
@@ -92,15 +92,15 @@ results=countryId[limit:5;sort:measurements desc],networkId[limit:10;sort:measur
 ```
 
 #### Facts
-…and `factN` (optional) is one of (from `/v2/reporting/statistics.json`):
+…and `factN` (optional) is one or more of (from [`/v2/reporting/statistics.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/statistics)):
 
 * `measurements`: measurement count
 * `mean`: simple mean
 * `std_dev`: standard deviation
 * `availability`: probe success rate
-* `percentile_10`, `percentile_25`, `percentile_50`, `percentile_75`, `percentile_95`: *n*th percentile
+* `percentile_10`, `percentile_25`, `percentile_50`, `percentile_75`, `percentile_95`: Nth percentile
 
-Example: lower quartile and median by country, and mean by network
+Example: lower quartile and median by country, then mean by network
 
 ```
 results=countryId,percentile_25,percentile_50,networkId,mean
@@ -121,7 +121,7 @@ Endpoint       | `measurements` | `mean` | `std_dev` | `availability` | `percent
 `plt.json`     | ✓ | ✓ | ✓ |  | ✓ 
 `openmix.json` | ✓ | | | | 
 
-*\* only when `measurementSource` == `private`*
+* \* only when `measurementSource` == `private`*
 
 ### PUTting\* It All Together
 *(\* RESTful web services pun intended)*
@@ -159,10 +159,10 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
       results=providerId,time,mean,percentile_25,percentile_50,percentile_75,std_dev
 ```
 
-## Fact Data
+## Response Format
 Data from all of the above URLs is returned in the same format: as *fact data*.
 
-*Fact data* represents the various *facts* Cedexis collects.  Examples of fact data include Openmix decisions, Radar performance data, and page load time data.  
+*Fact data* represents the various *facts* Cedexis collects, grouped by *dimensions*.  Examples of fact data include Openmix measurement counts, Radar mean response time, and PLT standard deviation.  
 
 On this page you'll learn about the fact data format, which you'll need to understand when parsing the results of reporting queries.  
 
