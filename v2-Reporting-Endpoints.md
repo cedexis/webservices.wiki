@@ -164,11 +164,9 @@ Data from all of the above URLs is returned in the same format: as *fact data*.
 
 *Fact data* represents the various *facts* Cedexis collects, grouped by *dimensions*.  Examples of fact data include Openmix measurement counts, Radar mean response time, and PLT standard deviation.  
 
-On this page you'll learn about the fact data format, which you'll need to understand when parsing the results of reporting queries.  
-
 <a name="format"></a>
 ### Fact Data Format
-All fact data conforms to the same format.  Fact data responses contain the following elements: 
+All fact data conforms to the same format.  Fact data responses contain the following top level elements: 
 
 1. [`columns`](#columns)
 1. [`facts`](#facts)
@@ -182,8 +180,7 @@ Example:
 
 ```json
   "columns": [
-    "providerId",
-    "providerName",
+    "platformId",
     "time",
     "probeTypeId",
     "measurements"
@@ -200,21 +197,18 @@ Example:
   "facts": [
     [
       287,
-      "Akamai (R)",
       "2013-07-26T12:51:00Z",
       0,
       1135
     ],
     [
       287,
-      "Akamai (R)",
       "2013-07-26T12:52:00Z",
       0,
       1103
     ],
     [
       287,
-      "Akamai (R)",
       "2013-07-26T12:53:00Z",
       0,
       1095
@@ -235,7 +229,6 @@ Example:
       {
         "dimensions": [
           "providerId",
-          "providerName"
         ],
         "facts": []
       },
