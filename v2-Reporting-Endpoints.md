@@ -141,13 +141,13 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
       results=countryId[limit:5;sort:measurements+desc],networkId[limit:10;sort:measurements+desc],percentile_50"
 ```
 
-2) Top 25 most available platforms accessed via Comcast (`networkIds=7922`) in the USA (`countryIds=223`)in the past 7 days (`timeRange=last_7_days`). Availability is calculated usingHTTP connect time (`probeTypeId=1`):
+2) Top 25 most available platforms accessed via Comcast (`networkIds=7922`) in the USA (`countryIds=223`)in the past 7 days (`timeRange=last_7_days`). Availability is calculated using HTTP connect time (`probeTypeId=1`):
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
     "https://portal.cedexis.com/api/v2/reporting/radar.json?
       probeTypeIds=1&countryIds=223&networkIds=7922&measurementSource=community&timeRange=last_7_days&
-      results=providerId[limit:25;sort:availability+desc],availability""
+      results=providerId[limit:25;sort:availability+desc],availability"
 ```
 
 3) Mean, median, upper and lower quartile and standard deviation for Akamai (R) (`platformIds=287`) HTTP throughput (`probeTypeIds=1`) in France (`countryIds=70`) for each of the past 24 hours (`timeRange=last_24_hours`):
