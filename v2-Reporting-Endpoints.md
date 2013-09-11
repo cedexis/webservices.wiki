@@ -132,7 +132,7 @@ Here are some examples that hopefully help ground the concepts...
 
 *Note: if you want to paste these into your browser to run them instead of using the command line: a) ensure you are logged into the portal and b) replace `/api/` with `/portalapi/` in the URLs below.*
 
-1) Median (`percentile_50`) HTTP response time (`probeTypeId=0`) for the top 10 networks in the top 5 countries measured by the Radar community (`measurementSource=community`)in the last 60 minutes:
+1) Median (`percentile_50`) HTTP response time (`probeTypeIds=0`) for the top 10 networks in the top 5 countries measured by the Radar community (`measurementSource=community`) in the last 60 minutes (`timeRange=last_60_minutes`):
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
@@ -141,7 +141,7 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
       results=countryId[limit:5;sort:measurements+desc],networkId[limit:10;sort:measurements+desc],percentile_50"
 ```
 
-2) Top 25 most available platforms accessed via Comcast in the USA in the past 7 days. Availability is calculated using probeTypeId 1 (HTTP connect time):
+2) Top 25 most available platforms accessed via Comcast (`networkIds=7922`) in the USA (`countryIds=223`)in the past 7 days (`timeRange=last_7_days`). Availability is calculated usingHTTP connect time (`probeTypeId=1`):
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
@@ -150,7 +150,7 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
       results=providerId[limit:25;sort:availability+desc],availability""
 ```
 
-3) Mean, median, upper and lower quartile and standard deviation for Akamai (R) HTTP throughput in France for each of the past 24 hours:
+3) Mean, median, upper and lower quartile and standard deviation for Akamai (R) (`platformIds=287`) HTTP throughput (`probeTypeIds=1`) in France (`countryIds=70`) for each of the past 24 hours (`timeRange=last_24_hours`):
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
