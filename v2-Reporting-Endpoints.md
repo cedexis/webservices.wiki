@@ -121,7 +121,7 @@ Endpoint       | `measurements` | `mean` | `std_dev` | `availability` | `percent
 `plt.json`     | ✓ | ✓ | ✓ |  | ✓ 
 `openmix.json` | ✓ | | | | 
 
-* \* only when `measurementSource` == `private`*
+ \* *only when `measurementSource` == `private`*
 
 ### PUTting\* It All Together
 *(\* RESTful web services pun intended)*
