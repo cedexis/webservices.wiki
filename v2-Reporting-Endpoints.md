@@ -130,9 +130,9 @@ Here are some examples that hopefully help ground the concepts...
 
 *Note: in the examples below, the URLs are broken onto multiple lines for readability.*
 
-*Note: if you want to paste these into your browser to run them instead of using the command line: a) ensure you are logged into the portal and b) replace the `/api/` with `/portalapi/` in the URLs below.*
+*Note: if you want to paste these into your browser to run them instead of using the command line: a) ensure you are logged into the portal and b) replace `/api/` with `/portalapi/` in the URLs below.*
 
-1) Median (50th percentile) HTTP response time for the top 10 networks in the top 5 countries measured by the Radar community in the last 60 minutes:
+1) Median (`percentile_50`) HTTP response time (`probeTypeId=0`) for the top 10 networks in the top 5 countries measured by the Radar community (`measurementSource=community`)in the last 60 minutes:
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
@@ -147,16 +147,16 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
     "https://portal.cedexis.com/api/v2/reporting/radar.json?
       probeTypeIds=1&countryIds=223&networkIds=7922&measurementSource=community&timeRange=last_7_days&
-      results=providerId[limit:25;sort:availability+desc],availability
+      results=providerId[limit:25;sort:availability+desc],availability""
 ```
 
 3) Mean, median, upper and lower quartile and standard deviation for Akamai (R) HTTP throughput in France for each of the past 24 hours:
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
-    https://portal.cedexis.com/api/v2/reporting/radar.json?
+    "https://portal.cedexis.com/api/v2/reporting/radar.json?
       platformIds=287&probeTypeIds=14&countryIds=70&measurementSource=community&timeRange=last_24_hours&
-      results=providerId,time,mean,percentile_25,percentile_50,percentile_75,std_dev
+      results=providerId,time,mean,percentile_25,percentile_50,percentile_75,std_dev"
 ```
 
 ## Response Format
