@@ -10,30 +10,156 @@ Full method level documentation for the reporting endpoints can be found in the 
 
 ### [Live Docs](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting)
 
-# Static Reporting Endpoints
-The following base URLs allow you to query Radar, page load time, and Openmix reporting endpoints, respectively, using "pre-canned" queries.  These endpoints are best for getting started quickly, given that their syntax is the most straightforward.  However, they offer limited flexibility in building reporting queries.   
-
-* `/v2/reporting/radar.json`
-* `/v2/reporting/pageload.json`
-* `/v2/reporting/openmix.json`
-
-Each of these URLs has several endpoints for querying specific data sets.  For example:
-
-`https://portal.cedexis.com/api/v2/reporting/radar.json/performance_by_provider`
-
-The [Live Docs](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting) contain a complete listing of the reporting endpoints.  
-
 <a name="adhoc"></a>
-# Ad-hoc Reporting Endpoints
-While the static reporting endpoints are useful for getting started, you may find that you need more flexibility than they provide.  
+# Reporting Endpoints
+Use the following URLs to query Radar, page load time, and Openmix data:
 
-Documentation coming soon…
+* [`/v2/reporting/radar.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/radar)
+* [`/v2/reporting/plt.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/plt)
+* [`/v2/reporting/openmix.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/openmix)
+
+These endpoints all accept several parameters, all of which are documented in the Live Docs.  However, this guide gives special attention to the `results` parameter.  Additionally, the format of the response is detailed below as well. 
 
 <a name="adhoc-results"></a>
 ## The `results` Parameter 
-Documentation coming soon…
+As opposed to the other parameters mentioned above, the `results` parameter is the most dynamic part of the query you'll create.  You'll use `results` to specify the values you want back, how results are grouped and sorted, and more.  `results` is made up of 1 or more **groupings**.
 
-# Fact Data
+Overview:
+
+* **Grouping**: a single **dimension** with various **options**, followed by 0 or more **facts** (like SQL's "group by")
+* **Dimension**: a column, such as `countryId`, `platformId`, `time`, etc.
+* **Fact**: a calculated value, such as `mean`, `percentile_50`, `availability`, etc.
+
+#### Groupings
+The `results` parameter contains a comma delimited list of **up to 3** groupings:
+
+```
+grouping1,grouping2,...
+```
+
+Where a single *grouping* is defined as:
+
+```
+dimension[options],fact1,fact2…,factN
+```
+
+#### Dimensions
+
+…and `dimension` is one of:
+
+* `countryId`: a country ID from [`/v2/reporting/countries.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/countries)
+* `networkId`: a network ID from [`/v2/reporting/networks.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/networks)
+* `time`: the time of the measurement (ISO8601 format)
+* `applicationId`: an Openmix application ID from [`/v2/reporting/applications/dns.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/dns)
+* `probeTypeId`: a probe type ID from [`/v2/reporting/probetypes.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/probetypes)
+* `platformId`: a platform ID from [`/v2/reporting/platforms.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/platforms)
+* `browserFamilyId`: a browser family ID from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
+* `browserVersionId`: a browser family ID from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
+* `osId`: a browser family ID from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
+* `refererUri`: the URI of the referer
+
+Example: group by country, then network
+
+```
+results=countryId,networkId
+          |          |
+         dimension1  |
+                    dimension2
+```
+
+##### Dimension/Endpoint Compatibility
+Endpoint       | `countryId` | `networkId` | `time` | `platformId` | `probeTypeId` | `browserFamilyId` | `browserVersionId` | `osId` | `refererUri` |  `applicationId`
+---            | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---:
+`radar.json`   | ✓ | ✓ | ✓ | ✓ | ✓ | | | | | | 
+`plt.json`     | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
+`openmix.json` | ✓ | ✓ | ✓ | ✓ | | | | | | ✓
+
+#### Options
+…and `[options]` (optional) is a semicolon delimited list of properties for a given grouping.  `[options]` can be any combination of:
+
+* `limit`: the maximum number of results to return for the grouping
+* `offset`: the number of results to skip in this grouping (using this in combination with `limit` allows for easy pagination)
+* `sort`: a `fact` (see below) and a sort order (`asc` or `desc`), separated by a space (e.g. `measurements desc`), to sort the grouping by
+* `rowCount`: if true, indicates that the row count for each subset of this grouping should be returned in the `meta` portion of the response
+
+Example: top 10 networks in the top 5 countries
+
+```
+results=countryId[limit:5;sort:measurements desc],networkId[limit:10;sort:measurements desc]
+         |                |                          |                   |
+        dimension1        |                      dimension2              |
+                   dimension1 options                             dimension2 options
+```
+
+#### Facts
+…and `factN` (optional) is one of (from `/v2/reporting/statistics.json`):
+
+* `measurements`: measurement count
+* `mean`: simple mean
+* `std_dev`: standard deviation
+* `availability`: probe success rate
+* `percentile_10`, `percentile_25`, `percentile_50`, `percentile_75`, `percentile_95`: *n*th percentile
+
+Example: lower quartile and median by country, and mean by network
+
+```
+results=countryId,percentile_25,percentile_50,networkId,mean
+         |                |               |       |        |
+        dimension1        |               |    dimension2  |
+                1st fact for dimension 1  |          1st fact for dimension 2
+                                          | 
+                                 2nd fact for dimension 1
+```
+
+It's worth noting that, apart from measurement counts, no meaningful statistics can be retrieved without limiting the probe type ids. The easiest way to accomplish this is to provide a single value to the `probeTypeIds` parameter.
+
+##### Fact/Endpoint Compatibility Reference
+
+Endpoint       | `measurements` | `mean` | `std_dev` | `availability` | `percentile_N`
+---            | :---: | :---: | :---: | :---: | :---: 
+`radar.json`   | ✓\* | ✓ | ✓ | ✓ | ✓
+`plt.json`     | ✓ | ✓ | ✓ |  | ✓ 
+`openmix.json` | ✓ | | | | 
+
+*\* only when `measurementSource` == `private`*
+
+### PUTting\* It All Together
+*(\* RESTful web services pun intended)*
+
+Here are some examples that hopefully help ground the concepts...
+
+*Note: in the examples below, the URLs are broken onto multiple lines for readability.*
+
+*Note: if you want to paste these into your browser to run them instead of using the command line: a) ensure you are logged into the portal and b) replace the `/api/` with `/portalapi/` in the URLs below.*
+
+1) Median (50th percentile) HTTP response time for the top 10 networks in the top 5 countries measured by the Radar community in the last 60 minutes:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
+    "https://portal.cedexis.com/api/v2/reporting/radar.json?
+      probeTypeIds=0&measurementSource=community&timeRange=last_60_minutes&
+      results=countryId[limit:5;sort:measurements+desc],networkId[limit:10;sort:measurements+desc],percentile_50"
+```
+
+2) Top 25 most available platforms accessed via Comcast in the USA in the past 7 days. Availability is calculated using probeTypeId 1 (HTTP connect time):
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
+    "https://portal.cedexis.com/api/v2/reporting/radar.json?
+      probeTypeIds=1&countryIds=223&networkIds=7922&measurementSource=community&timeRange=last_7_days&
+      results=providerId[limit:25;sort:availability+desc],availability
+```
+
+3) Mean, median, upper and lower quartile and standard deviation for Akamai (R) HTTP throughput in France for each of the past 24 hours:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
+    https://portal.cedexis.com/api/v2/reporting/radar.json?
+      platformIds=287&probeTypeIds=14&countryIds=70&measurementSource=community&timeRange=last_24_hours&
+      results=providerId,time,mean,percentile_25,percentile_50,percentile_75,std_dev
+```
+
+## Fact Data
 Data from all of the above URLs is returned in the same format: as *fact data*.
 
 *Fact data* represents the various *facts* Cedexis collects.  Examples of fact data include Openmix decisions, Radar performance data, and page load time data.  
@@ -41,7 +167,7 @@ Data from all of the above URLs is returned in the same format: as *fact data*.
 On this page you'll learn about the fact data format, which you'll need to understand when parsing the results of reporting queries.  
 
 <a name="format"></a>
-## Fact Data Format
+### Fact Data Format
 All fact data conforms to the same format.  Fact data responses contain the following elements: 
 
 1. [`columns`](#columns)
