@@ -75,7 +75,7 @@ Endpoint       | `countryId` | `networkId` | `time` | `platformId` | `probeTypeI
 `openmix.json` | ✓ | ✓ | ✓ | ✓ | | | | | | ✓
 
 #### Options
-…and `[options]` (optional) is a semicolon delimited list of properties for a given grouping.  `[options]` can be any combination of:
+…and `[options]` (optional) is a bracket enclosed semicolon delimited list of properties for a given grouping.  `[options]` can be any combination of:
 
 * `limit`: the maximum number of results to return for the grouping
 * `offset`: the number of results to skip in this grouping (using this in combination with `limit` allows for easy pagination)
@@ -111,7 +111,7 @@ results=countryId,percentile_25,percentile_50,networkId,mean
                                  2nd fact for dimension 1
 ```
 
-It's worth noting that, apart from measurement counts, no meaningful statistics can be retrieved without limiting the probe type ids. The easiest way to accomplish this is to provide a single value to the `probeTypeIds` parameter.
+It's worth noting that, apart from measurement counts, no meaningful statistics can be retrieved without limiting the probe type IDs (provide only a single value to `probeTypeIds`) or grouping by the probe type ID (include `probeTypeId` in the `results` parameter).
 
 ##### Fact/Endpoint Compatibility Reference
 
