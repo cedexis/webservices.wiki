@@ -147,7 +147,7 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
     "https://portal.cedexis.com/api/v2/reporting/radar.json?
       probeTypeIds=1&countryIds=223&networkIds=7922&measurementSource=community&timeRange=last_7_days&
-      results=providerId[limit:25;sort:availability+desc],availability"
+      results=platformId[limit:25;sort:availability+desc],availability"
 ```
 
 3) Mean, median, upper and lower quartile and standard deviation for Akamai (R) (`platformIds=287`) HTTP throughput (`probeTypeIds=1`) in France (`countryIds=70`) for each of the past 24 hours (`timeRange=last_24_hours`):
@@ -156,7 +156,7 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
     "https://portal.cedexis.com/api/v2/reporting/radar.json?
       platformIds=287&probeTypeIds=14&countryIds=70&measurementSource=community&timeRange=last_24_hours&
-      results=providerId,time,mean,percentile_25,percentile_50,percentile_75,std_dev"
+      results=platformId,time,mean,percentile_25,percentile_50,percentile_75,std_dev"
 ```
 
 ## Response Format
@@ -224,11 +224,11 @@ Example:
 ```json
   "meta": {
     "columnCount": 5,
-    "queryName": "radarPerformanceByProvider_ChartData",
+    "queryName": "radarPerformanceByPlatform_ChartData",
     "columns": [
       {
         "dimensions": [
-          "providerId",
+          "platformId",
         ],
         "facts": []
       },
