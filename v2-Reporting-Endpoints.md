@@ -217,7 +217,7 @@ Example:
 
 <a name="meta"></a>
 ##### `meta`
-The `meta` element contains various meta data about the request.  **Although this information may be useful for debugging, its format and contents are subject to change.  Please do not depend on values in the `meta` element as there is no guarantee that the format/contents will not change unexpectedly and without notice!**   
+The `meta` element contains various meta data about the request.  **Although this information may be useful for debugging, its format and contents are subject to change.  Please do not depend on values in the `meta` element as there is no guarantee that the format/contents will not change unexpectedly and without notice.**   
 
 Example:
 
@@ -249,7 +249,7 @@ Example:
  
 <a name="requestoptions"></a>
 # Request Options
-The following options can be specified when running reporting queries:
+The following options can be specified when making requests to the reporting endpoints:
 
 * `meta.timestamp` - determines the date/time format used when returning results.  Options:
     * `ISO8601` (default) - returns date/time formats using [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601), like `yyyy-MM-ddThh:mm:ssZ` (e.g. `2013-07-24T21:13:34Z`, where `Z` indicates zero timezone offset, or GMT)
