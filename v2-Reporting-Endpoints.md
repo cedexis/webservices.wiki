@@ -111,7 +111,7 @@ results=countryId,percentile_25,percentile_50,networkId,mean
                                  2nd fact for dimension 1
 ```
 
-It's worth noting that, apart from measurement counts, no meaningful statistics can be retrieved without limiting the probe type IDs (by providing only a single value to `probeTypeIds`) or grouping by the probe type ID (include `probeTypeId` in the `results` parameter).  Simply put, it doesn't make sense to look at the 50th percentile more than one probe type at a time, because each probe type is different from the next.
+It's worth noting that, apart from measurement counts, no meaningful statistics can be retrieved without limiting the probe type IDs (by providing only a single value to `probeTypeIds`) or grouping by the probe type ID (include `probeTypeId` in the `results` parameter).  Simply put, it doesn't make sense to look at the 50th percentile for more than one probe type at a time, because each probe type is different from the next.
 
 ##### Fact/Endpoint Compatibility Reference
 
