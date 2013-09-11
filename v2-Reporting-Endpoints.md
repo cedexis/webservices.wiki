@@ -111,7 +111,7 @@ results=countryId,percentile_25,percentile_50,networkId,mean
                                  2nd fact for dimension 1
 ```
 
-It's worth noting that, apart from measurement counts, no meaningful statistics can be retrieved without limiting the probe type IDs (provide only a single value to `probeTypeIds`) or grouping by the probe type ID (include `probeTypeId` in the `results` parameter).
+It's worth noting that, apart from measurement counts, no meaningful statistics can be retrieved without limiting the probe type IDs (by providing only a single value to `probeTypeIds`) or grouping by the probe type ID (include `probeTypeId` in the `results` parameter).  Simply put, it doesn't make sense to look at the 50th percentile more than one probe type at a time, because each probe type is different from the next.
 
 ##### Fact/Endpoint Compatibility Reference
 
@@ -124,7 +124,7 @@ Endpoint       | `measurements` | `mean` | `std_dev` | `availability` | `percent
 \* *only when `measurementSource` == `private`*
 
 ### PUTting\* It All Together
-\* *RESTful web services pun intended*
+\* *RESTful web services pun intended!*
 
 Here are some examples that hopefully help ground the concepts...
 
@@ -246,7 +246,7 @@ Example:
     "queryTime": "1.024 s"
   }
 ```
- 
+
 <a name="requestoptions"></a>
 # Request Options
 The following options can be specified when making requests to the reporting endpoints:
