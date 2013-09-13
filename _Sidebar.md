@@ -10,5 +10,6 @@
     * [[Actions|v2 Action Endpoints]]
     * [[Reporting|v2 Reporting Endpoints]]
     * [[Meta|v2 Meta Endpoints]]
+* [[Changelog|v2 Changelog]]
 * [[Samples|v2 Samples]]
 * [[Contribute|Contribute Clients or Examples]]

@@ -9,7 +9,8 @@ This wiki guides you through everything there is to know about using the Cedexis
     * [[Configuration|v2 Configuration Endpoints]] - Radar, Openmix, Sonar, Fusion, and Alerts configuration is performed through this area.
     * [[Actions|v2 Action Endpoints]] - Fusion Purge and other actions are available in this area.
     * [[Reporting|v2 Reporting Endpoints]] - Used for querying reporting data for both ad hoc and on demand reports.
-    * [[Meta|v2 Meta Endpoints]] - UI and system-specific meta information such as     L10N strings.
+    * [[Meta|v2 Meta Endpoints]] - UI and system-specific meta information such as L10N strings.    
+* [[Changelog|v2 Changelog]] - Changes to the API and migration instructions
 * [[Samples|v2 Samples]] - Sample code to get started with
 * [[Contribute Clients or Examples]] - contribute clients, samples, and docs
 
