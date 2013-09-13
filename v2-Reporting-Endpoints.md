@@ -124,7 +124,7 @@ Endpoint       | `measurements` | `mean` | `std_dev` | `availability` | `percent
 \* *only when `measurementSource` == `private`*
 
 ### PUTting\* It All Together
-\* *RESTful web services pun intended!*
+\* *RESTful web services pun intended*
 
 Here are some examples that hopefully help ground the concepts...
 
