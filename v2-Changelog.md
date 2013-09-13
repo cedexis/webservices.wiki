@@ -1,0 +1,10 @@
+# `v2013.09.10`
+### API URL Changed
+The API URL has changed.  
+
+* Old URL: `https://portal.cedexis.com/api`
+* New URL: `https://api.cedexis.com/api`
+
+Please update your client code to use the new URL.  
+
+The old URL (`https://portal.cedexis.com/api`) will continue to work for the time being, however it will eventually be retired, at which point all calls to the old URL will return a `404` response code along with an informational message directing you to update your client code to the new URL.
