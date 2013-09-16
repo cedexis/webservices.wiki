@@ -43,7 +43,7 @@ Where a single *grouping* is defined as:
 dimension[options],fact1,fact2...,factN
 ```
 
-It's helpful to think of each grouping as similar to SQL's `GROUP BY`.  For example, `countryId,networkId,probeTypeId,mean` is roughly analogous to SQL like `SELECT countryId, networkId, probeTypeId, mean ... GROUP BY countryId, networkId, probeTypeId`.
+It's helpful to think of each grouping as similar to SQL's `GROUP BY`.  For example, `results=countryId,networkId,probeTypeId,mean` is roughly analogous to SQL like `SELECT countryId, networkId, probeTypeId, mean ... GROUP BY countryId, networkId, probeTypeId`.
 
 #### Dimensions
 
