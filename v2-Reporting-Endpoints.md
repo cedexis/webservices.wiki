@@ -28,7 +28,7 @@ Overview:
 
 * **Dimension**: a column, such as `countryId`, `platformId`, `time`, etc.
 * **Fact**: a calculated value, such as `mean`, `percentile_50`, `availability`, etc.
-* **Grouping**: a single **dimension** with various **options**, followed by 0 or more **facts** (like SQL's "group by")
+* **Grouping**: a single **dimension** with various **options**, followed by 0 or more **facts** (like SQL's `GROUP BY`)
 
 #### Groupings
 The `results` parameter contains a comma delimited list of **up to 3** groupings:
@@ -42,6 +42,8 @@ Where a single *grouping* is defined as:
 ```
 dimension[options],fact1,fact2...,factN
 ```
+
+It's helpful to think of each grouping as similar to SQL's `GROUP BY`.  For example, `countryId,networkId,probeTypeId,mean` is roughly analogous to SQL like `SELECT countryId, networkId, probeTypeId, mean ... GROUP BY countryId, networkId, probeTypeId`.
 
 #### Dimensions
 
@@ -139,6 +141,15 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
     "https://api.cedexis.com/api/v2/reporting/radar.json?
       probeTypeIds=0&measurementSource=community&timeRange=last_60_minutes&
       results=countryId[limit:5;sort:measurements+desc],networkId[limit:10;sort:measurements+desc],percentile_50"
+```
+
+*Tip*: Think of the above as roughly equivalent to this SQL:
+
+```sql
+SELECT countryId, networkId, percentile_50
+FROM ...
+WHERE ...
+GROUP BY countryId, networkId
 ```
 
 2) Top 25 most available platforms accessed via Comcast (`networkIds=7922`) in the USA (`countryIds=223`)in the past 7 days (`timeRange=last_7_days`). Availability is calculated using HTTP connect time (`probeTypeId=1`):
@@ -254,3 +265,5 @@ The following options can be specified when making requests to the reporting end
 * `meta.timestamp` - determines the date/time format used when returning results.  Options:
     * `ISO8601` (default) - returns date/time formats using [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601), like `yyyy-MM-ddThh:mm:ssZ` (e.g. `2013-07-24T21:13:34Z`, where `Z` indicates zero timezone offset, or GMT)
     * `unix` - returns date/time formats in the [Unix epoch format](http://en.wikipedia.org/wiki/Unix_time) (e.g. `1374700414`)
+* `meta.filename` - useful when doing CSV endpoint requests.  Specify this attribute to cause the downloaded CSV to be named this.  Example:
+    * `meta.filename=my_results.csv`
