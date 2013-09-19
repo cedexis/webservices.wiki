@@ -267,3 +267,43 @@ The following options can be specified when making requests to the reporting end
     * `unix` - returns date/time formats in the [Unix epoch format](http://en.wikipedia.org/wiki/Unix_time) (e.g. `1374700414`)
 * `meta.filename` - useful when doing CSV endpoint requests.  Specify this attribute to cause the downloaded CSV to be named this.  Example:
     * `meta.filename=my_results.csv`
+
+# Migrating from Deprecated Reporting Endpoints
+During the beta period of the V2 API, there were a plethora of reporting endpoints available.  They have since been deprecated in favor of the [more flexible reporting endpoints](#wiki-adhoc) mentioned above.  However, the full functionality (and more!) of the deprecated endpoints is available in the new endpoints.  
+
+Below is a list of the deprecated endpoints along with the call to the new endpoint needed to get the same results.
+
+All of the parameters from the deprecated endpoints (`countryIds`, `platformIds`, `probeTypeIds`, etc.) are the same, with the exception of the new `timeRange` parameter.  `timeRange` understands many words (like `yesterday`, `last_60_minutes`, `month_to_date`, etc.) and standard formats (ISO8601, Unix epoch).  See the [Live Docs](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting) for more details on `timeRange`.
+
+### Openmix
+
+
+Deprecated Call | New Call
+---            | ---
+`/v2/reporting/openmix.json/decisions_by_country` | `/v2/reporting/openmix.json?results=platformId,time,measurements`
+
+### PLT
+Deprecated Call | New Call
+---            | ---
+`/v2/reporting/plt.json/time_by_country`         | `/v2/reporting/plt.json?results=countryId,time,probeTypeId,[your statistic]`
+`/v2/reporting/plt.json/time_by_country/table`   | `/v2/reporting/plt.json?results=countryId,probeTypeId,[your statistic],measurements`
+`/v2/reporting/plt.json/time_in_a_country`       | `/v2/reporting/plt.json?results=countryId,time,probeTypeId,[your statistic]`
+`/v2/reporting/plt.json/time_in_a_country/table` | `/v2/reporting/plt.json?results=networkId,probeTypeId,[your statistic],measurements`
+`/v2/reporting/plt.json/variance`                | `/v2/reporting/plt.json?results=probeTypeId,percentile_10,percentile_25,percentile_50,percentile_75,percentile_95`
+`/v2/reporting/plt.json/variance/table`          | `/v2/reporting/plt.json?results=probeTypeId,percentile_10,percentile_25,percentile_50,percentile_75,percentile_95,measurements`
+
+### Radar
+Deprecated Call | New Call
+---            | ---
+`/v2/reporting/radar.json/traffic_by_country` | `/v2/reporting/radar.json?results=countryId,time,probeTypeId,measurements`
+`/v2/reporting/radar.json/traffic_by_country/table` | `/v2/reporting/radar.json?results=countryId,probeTypeId,measurements`
+`/v2/reporting/radar.json/traffic_in_a_country` | `/v2/reporting/radar.json?results=platformId,networkId,time,probeTypeId,measurements`
+`/v2/reporting/radar.json/traffic_in_a_country/table` | `/v2/reporting/radar.json?results=networkId,probeTypeId,measurements`
+`/v2/reporting/radar.json/performance_by_platform` | `/v2/reporting/radar.json?results=platformId,time,probeTypeId,[your statistic]`
+`/v2/reporting/radar.json/performance_by_platform/table` | `/v2/reporting/radar.json?results=platformId,probeTypeId,[your statistic]`
+`/v2/reporting/radar.json/variance_by_platform` | `/v2/reporting/radar.json?results=platformId,probeTypeId,percentile_10,percentile_25,percentile_50,percentile_75,percentile_95`
+`/v2/reporting/radar.json/variance_by_platform/table` | `/v2/reporting/radar.json?results=platformId,probeTypeId,percentile_10,percentile_25,percentile_50,percentile_75,percentile_95,measurements,mean,std_dev`
+`/v2/reporting/radar.json/performance_by_country_for_a_platform` | `/v2/reporting/radar.json?results=countryId,time,probeTypeId,[your statistic]`
+`/v2/reporting/radar.json/performance_by_country_for_a_platform/table` | `/v2/reporting/radar.json?results=countryId,probeTypeId,[your statistic]`
+`/v2/reporting/radar.json/variance_by_country_for_a_platform` | `/v2/reporting/radar.json?results=countryId,probeTypeId,percentile_10,percentile_25,percentile_50,percentile_75,percentile_95`
+`/v2/reporting/radar.json/variance_by_country_for_a_platform/table` | `/v2/reporting/radar.json?results=countryId,probeTypeId,percentile_10,percentile_25,percentile_50,percentile_75,percentile_95,measurements,mean,std_dev`
