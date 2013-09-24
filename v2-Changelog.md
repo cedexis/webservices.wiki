@@ -1,3 +1,9 @@
+# `v2013.09.24`
+### New Platforms Reporting Endpoint
+A new platforms endpoint ([Live Docs](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/platforms)) has been added that lists system platforms, such as `*Fallback`, `*Debug`, etc.:
+
+* `/v2/reporting/platforms.json/system`
+
 # `v2013.09.19`
 ### CSV Reporting Results Format
 Reporting endpoints [now support returning CSV data](v2 Reporting Endpoints#wiki-csvresponseformat) (in addition to the existing JSON support).  Just change the file extension in your request from `.json` to `.csv`.  
