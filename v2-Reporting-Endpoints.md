@@ -258,6 +258,26 @@ Example:
   }
 ```
 
+<a name="csvresponseformat"></a>
+### CSV Response Format
+As of `v2013.09.19`, any reporting endpoint that returns fact data also supports a CSV response content type.  Just change the file extension in your request from `.json` to `.csv`:
+
+```
+// returns a JSON response
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
+    "https://api.cedexis.com/api/v2/reporting/radar.json?
+      probeTypeIds=0&timeRange=last_60_minutes&
+      results=countryId,percentile_50"
+
+// returns a CSV response
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
+    "https://api.cedexis.com/api/v2/reporting/radar.csv?
+      probeTypeIds=0&timeRange=last_60_minutes&
+      results=countryId,percentile_50"
+```
+
+Additionally, you can specify the `meta.filename` parameter to alter the name of the CSV file returned (see [Request Options](#wiki-requestoptions) for more).
+
 <a name="requestoptions"></a>
 # Request Options
 The following options can be specified when making requests to the reporting endpoints:
@@ -265,7 +285,7 @@ The following options can be specified when making requests to the reporting end
 * `meta.timestamp` - determines the date/time format used when returning results.  Options:
     * `ISO8601` (default) - returns date/time formats using [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601), like `yyyy-MM-ddThh:mm:ssZ` (e.g. `2013-07-24T21:13:34Z`, where `Z` indicates zero timezone offset, or GMT)
     * `unix` - returns date/time formats in the [Unix epoch format](http://en.wikipedia.org/wiki/Unix_time) (e.g. `1374700414`)
-* `meta.filename` - useful when doing CSV endpoint requests.  Specify this attribute to cause the downloaded CSV to be named this.  Example:
+* `meta.filename` - useful when requesting [CSV results](#wiki-csvresponseformat).  Sets the `Content-Disposition` header of the response.  Example:
     * `meta.filename=my_results.csv`
 
 # Migrating from Deprecated Reporting Endpoints
