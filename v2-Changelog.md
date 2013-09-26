@@ -1,6 +1,6 @@
 # `v2013.09.26`
 ### Reporting Time Ranges are Shifted Automatically
-The `timeRange` passed to the reporting endpoints is now automatically adjusted to account for recent data that may not be fully available yet.  See [Request Options](v2 Reporting Endpoints#wiki-requestoptions) for more.
+The `timeRange` passed to the reporting endpoints is now automatically adjusted to account for recent data that may not be fully available yet.  See the `meta.timeRangeAdjust` parameter in [Request Options](v2 Reporting Endpoints#wiki-requestoptions) for more.
 
 # `v2013.09.24`
 ### New Platforms Reporting Endpoint
