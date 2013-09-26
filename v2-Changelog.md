@@ -1,3 +1,7 @@
+# `v2013.09.26`
+### Reporting Time Ranges are Shifted Automatically
+The `timeRange` passed to the reporting endpoints is now automatically adjusted to account for recent data that may not be fully available yet.  See [Request Options](v2 Reporting Endpoints#wiki-requestoptions) for more.
+
 # `v2013.09.24`
 ### New Platforms Reporting Endpoint
 A new platforms endpoint ([Live Docs](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/platforms)) has been added that lists system platforms, such as `*Fallback`, `*Debug`, etc.:

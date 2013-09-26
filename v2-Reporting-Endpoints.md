@@ -287,6 +287,9 @@ The following options can be specified when making requests to the reporting end
     * `unix` - returns date/time formats in the [Unix epoch format](http://en.wikipedia.org/wiki/Unix_time) (e.g. `1374700414`)
 * `meta.filename` - useful when requesting [CSV results](#wiki-csvresponseformat).  Sets the `Content-Disposition` header of the response.  Example:
     * `meta.filename=my_results.csv`
+* `meta.timeRangeAdjust` - determines how the `timeRange` is adjusted.  The most recent reporting data usually takes a few minutes to become fully available.  Therefore, querying with a `timeRange` of the most recent minutes can return inaccurate results.  The `timeRange` is now automatically shifted to account for this.  Both the start and end times are shifted by default.  This behavior can be overridden with:
+    * `meta.timeRangeAdjust=end` - only adjust the end time, leave the start time as-is
+    * `meta.timeRangeAdjust=none` - does not adjust the time range at all 
 
 # Migrating from Deprecated Reporting Endpoints
 During the beta period of the V2 API, there were a plethora of reporting endpoints available.  They have since been deprecated in favor of the [more flexible reporting endpoints](#wiki-adhoc) mentioned above.  However, the full functionality (and more!) of the deprecated endpoints is available in the new endpoints.  
