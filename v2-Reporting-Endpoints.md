@@ -260,7 +260,7 @@ Example:
 
 <a name="csvresponseformat"></a>
 ### CSV and XLS Response Format
-As of `v2013.09.30`, any reporting endpoint that returns fact data also supports a CSV and XLS response content type.  Just change the file extension in your request from `.json` to `.csv` or `.xls`:
+As of `v2013.10.01`, any reporting endpoint that returns fact data also supports a CSV and XLS response content type.  Just change the file extension in your request from `.json` to `.csv` or `.xls`:
 
 ```
 // returns a JSON response
