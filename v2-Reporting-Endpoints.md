@@ -259,8 +259,8 @@ Example:
 ```
 
 <a name="csvresponseformat"></a>
-### CSV Response Format
-As of `v2013.09.19`, any reporting endpoint that returns fact data also supports a CSV response content type.  Just change the file extension in your request from `.json` to `.csv`:
+### CSV and XLS Response Format
+As of `v2013.09.30`, any reporting endpoint that returns fact data also supports a CSV and XLS response content type.  Just change the file extension in your request from `.json` to `.csv` or `.xls`:
 
 ```
 // returns a JSON response
@@ -274,9 +274,15 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
     "https://api.cedexis.com/api/v2/reporting/radar.csv?
       probeTypeIds=0&timeRange=last_60_minutes&
       results=countryId,percentile_50"
+
+// returns a XLS response
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
+    "https://api.cedexis.com/api/v2/reporting/radar.xls?
+      probeTypeIds=0&timeRange=last_60_minutes&
+      results=countryId,percentile_50"
 ```
 
-Additionally, you can specify the `meta.filename` parameter to alter the name of the CSV file returned (see [Request Options](#wiki-requestoptions) for more).
+Additionally, you can specify the `meta.filename` parameter to alter the name of the file returned (see [Request Options](#wiki-requestoptions) for more).
 
 <a name="requestoptions"></a>
 # Request Options
