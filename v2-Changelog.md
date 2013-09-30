@@ -1,4 +1,4 @@
-# `v2013.09.30`
+# `v2013.10.01`
 ### XLS Reporting Results Format
 Reporting endpoints now support returning XLS data (in addition to the existing JSON and CSV support).  Just change the file extension in your request to `.xls`.  
 
