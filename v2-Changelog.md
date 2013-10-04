@@ -2,6 +2,13 @@
 ### Sonar Reporting Endpoint
 Sonar data is now available through the API.  See [v2 Reporting Endpoints](v2 Reporting Endpoints) for more.
 
+### Names in Reporting Endpoint Results
+Names for platforms, countries, networks, applications, probe types, etc. are now available natively in the reporting endpoints.  Prior to this, the endpoints only returned numeric data (`countryId=70`), but can now return names (`countryName=France`).  
+
+You can get names by updating the `results` parameter, for example, change `results=countryId,networkId,platformId` to `results=countryName,networkName,platformName`.
+
+See [v2 Reporting Endpoints](v2 Reporting Endpoints) for more.  
+
 ### XLS Friendly Date/Time Format
 Use `meta.timestamp=excel` when using the XLS reporting results format to generate MS Excel friendly date/times.  See [Request Options](v2 Reporting Endpoints#wiki-requestoptions) for more.
 

@@ -50,15 +50,15 @@ It's helpful to think of each grouping as similar to SQL's `GROUP BY`.  For exam
 
 …and `dimension` is one of:
 
-* `countryId`: a country ID from [`/v2/reporting/countries.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/countries)
-* `networkId`: a network ID from [`/v2/reporting/networks.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/networks)
+* `countryId`/`countryName`: a country ID or name from [`/v2/reporting/countries.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/countries)
+* `networkId`/`networkName`: a network ID or name from [`/v2/reporting/networks.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/networks)
 * `time`: the time of the measurement (ISO8601 format)
-* `applicationId`: an Openmix application ID from [`/v2/reporting/applications/dns.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/dns)
-* `probeTypeId`: a probe type ID from [`/v2/reporting/probetypes.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/probetypes)
-* `platformId`: a platform ID from [`/v2/reporting/platforms.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/platforms)
-* `browserFamilyId`: a browser family ID from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
-* `browserVersionId`: a browser version ID from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
-* `osId`: an OS ID from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
+* `applicationId`/`applicationName`: an Openmix application ID or name from [`/v2/reporting/applications/dns.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/dns)
+* `probeTypeId`/`probeTypeName`: a probe type ID or name from [`/v2/reporting/probetypes.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/probetypes)
+* `platformId`/`platformName`: a platform ID or name from [`/v2/reporting/platforms.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/platforms)
+* `browserFamilyId`/`browserFamilyName`: a browser family ID or name from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
+* `browserVersionId`/`browserVersionName`: a browser version ID or name from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
+* `osId`/`osName`: an OS ID or name from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
 * `refererUri`: the URI of the referer
 
 Example: group by country, then network
@@ -71,7 +71,7 @@ results=countryId,networkId
 ```
 
 ##### Dimension/Endpoint Compatibility Reference
-Endpoint       | `countryId` | `networkId` | `time` | `platformId` | `probeTypeId` | `browserFamilyId` | `browserVersionId` | `osId` | `refererUri` |  `applicationId`
+Endpoint       | `countryId`/`countryName` | `networkId`/`networkName` | `time` | `platformId`/`platformName` | `probeTypeId`/`probeTypeName` | `browserFamilyId`/`browserFamilyName` | `browserVersionId`/`browserVersionName` | `osId`/`osName` | `refererUri` |  `applicationId`/`applicationName`
 ---            | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---:
 `radar.json`   | ✓ | ✓ | ✓ | ✓ | ✓ | | | | | | 
 `plt.json`     | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
