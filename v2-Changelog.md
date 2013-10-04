@@ -1,4 +1,7 @@
 # `v2013.10.07`
+### Sonar Reporting Endpoint
+Sonar data is now available through the API.  See [v2 Reporting Endpoints](v2 Reporting Endpoints) for more.
+
 ### XLS Friendly Date/Time Format
 Use `meta.timestamp=excel` when using the XLS reporting results format to generate MS Excel friendly date/times.  See [Request Options](v2 Reporting Endpoints#wiki-requestoptions) for more.
 
