@@ -283,8 +283,9 @@ Additionally, you can specify the `meta.filename` parameter to alter the name of
 The following options can be specified when making requests to the reporting endpoints:
 
 * `meta.timestamp` - determines the date/time format used when returning results.  Options:
-    * `ISO8601` (default) - returns date/time formats using [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601), like `yyyy-MM-ddThh:mm:ssZ` (e.g. `2013-07-24T21:13:34Z`, where `Z` indicates zero timezone offset, or GMT)
+    * `iso8601` (default) - returns date/time formats using [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601), like `yyyy-MM-ddThh:mm:ssZ` (e.g. `2013-07-24T21:13:34Z`, where `Z` indicates zero timezone offset, or GMT)
     * `unix` - returns date/time formats in the [Unix epoch format](http://en.wikipedia.org/wiki/Unix_time) (e.g. `1374700414`)
+    * `excel` - returns date/time formats in an Excel friendly format (helpful if exporting directly to Excel using the `.xls` endpoints)
 * `meta.filename` - useful when requesting [CSV results](#wiki-csvresponseformat).  Sets the `Content-Disposition` header of the response.  Example:
     * `meta.filename=my_results.csv`
 * `meta.timeRangeAdjust` - determines how the `timeRange` is adjusted.  The most recent reporting data usually takes a few minutes to become fully available.  Therefore, querying with a `timeRange` of the most recent minutes can return inaccurate results.  The `timeRange` is now automatically shifted to account for this.  Both the start and end times are shifted by default.  This behavior can be overridden with:
