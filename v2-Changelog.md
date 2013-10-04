@@ -1,4 +1,8 @@
-# `v2013.10.01`
+# `v2013.10.07`
+### XLS Friendly Date/Time Format
+Use `meta.timestamp=excel` when using the XLS reporting results format to generate MS Excel friendly date/times.  See [Request Options](v2 Reporting Endpoints#wiki-requestoptions) for more.
+
+# `v2013.10.03`
 ### XLS Reporting Results Format
 Reporting endpoints now support returning XLS data (in addition to the existing JSON and CSV support).  Just change the file extension in your request to `.xls`.  
 
