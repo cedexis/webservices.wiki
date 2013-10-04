@@ -1,6 +1,14 @@
+# `v2013.10.07`
+### XLS Friendly Date/Time Format
+Use `meta.timestamp=excel` when using the XLS reporting results format to generate MS Excel friendly date/times.  See [Request Options](v2 Reporting Endpoints#wiki-requestoptions) for more.
+
+# `v2013.10.03`
+### XLS Reporting Results Format
+Reporting endpoints now support returning XLS data (in addition to the existing JSON and CSV support).  Just change the file extension in your request to `.xls`.  
+
 # `v2013.09.26`
 ### Reporting Time Ranges are Shifted Automatically
-The `timeRange` passed to the reporting endpoints is now automatically adjusted to account for recent data that may not be fully available yet.  See [Request Options](v2 Reporting Endpoints#wiki-requestoptions) for more.
+The `timeRange` passed to the reporting endpoints is now automatically adjusted to account for recent data that may not be fully available yet.  See the `meta.timeRangeAdjust` parameter in [Request Options](v2 Reporting Endpoints#wiki-requestoptions) for more.
 
 # `v2013.09.24`
 ### New Platforms Reporting Endpoint
@@ -22,4 +30,3 @@ The API URL has changed.
 Please update your client code to use the new URL.  
 
 The old URL (`https://portal.cedexis.com/api`) will continue to work for the time being, however it will eventually be retired, at which point all calls to the old URL will return a `404` response code along with an informational message directing you to update your client code to the new URL.
-
