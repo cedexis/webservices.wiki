@@ -1,7 +1,4 @@
-# `v2013.10.07`
-### Sonar Reporting Endpoint
-Sonar data is now available through the API.  See [v2 Reporting Endpoints](v2 Reporting Endpoints) for more.
-
+# `v2013.10.09`
 ### Names in Reporting Endpoint Results
 Names for platforms, countries, networks, applications, probe types, etc. are now available natively in the reporting endpoints.  Prior to this, the endpoints only returned numeric data (`countryId=70`), but can now return names (`countryName=France`).  
 

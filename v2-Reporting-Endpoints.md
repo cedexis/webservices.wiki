@@ -121,7 +121,7 @@ It's worth noting that, apart from measurement counts, no meaningful statistics 
 ##### Fact/Endpoint Compatibility Reference
 
 Endpoint       | `measurements` | `mean` | `std_dev` | `availability` | `percentile_N` | `up`/`down`
----            | :---: | :---: | :---: | :---: | :---: 
+---            | :---: | :---: | :---: | :---: | :---: | :---: 
 `radar.json`   | ✓\* | ✓ | ✓ | ✓ | ✓ |
 `plt.json`     | ✓ | ✓ | ✓ |  | ✓ |
 `openmix.json` | ✓ | | | | |
