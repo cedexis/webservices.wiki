@@ -12,12 +12,11 @@ Full method level documentation for the reporting endpoints can be found in the 
 
 <a name="adhoc"></a>
 # Reporting Endpoints
-Use the following URLs to query Radar, page load time (PLT), Openmix, and Sonar data:
+Use the following URLs to query Radar, page load time (PLT), and Openmix data:
 
 * [`/v2/reporting/radar.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/radar)
 * [`/v2/reporting/plt.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/plt)
 * [`/v2/reporting/openmix.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/openmix)
-* [`/v2/reporting/sonar.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/sonar)
 
 These endpoints all accept several parameters, all of which are documented in the Live Docs.  However, this guide gives special attention to the `results` parameter.  Additionally, the format of the response is detailed below as well. 
 
@@ -76,7 +75,6 @@ Endpoint       | `countryId`/`countryName` | `networkId`/`networkName` | `time` 
 `radar.json`   | ✓ | ✓ | ✓ | ✓ | ✓ | | | | | | 
 `plt.json`     | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
 `openmix.json` | ✓ | ✓ | ✓ | ✓ | | | | | | ✓
-`sonar.json`   |  |  | ✓ | ✓ | | | | | | ✓
 
 #### Options
 …and `[options]` (optional) is a bracket enclosed semicolon delimited list of properties for a given grouping.  `[options]` can be any combination of:
@@ -103,7 +101,6 @@ results=countryId[limit:5;sort:measurements desc],networkId[limit:10;sort:measur
 * `std_dev`: standard deviation
 * `availability`: probe success rate
 * `percentile_10`, `percentile_25`, `percentile_50`, `percentile_75`, `percentile_95`: Nth percentile
-* `up`, `down`: up/down measurement counts (Sonar only)
 
 Example: lower quartile and median by country, then mean by network
 
@@ -125,7 +122,6 @@ Endpoint       | `measurements` | `mean` | `std_dev` | `availability` | `percent
 `radar.json`   | ✓\* | ✓ | ✓ | ✓ | ✓ |
 `plt.json`     | ✓ | ✓ | ✓ |  | ✓ |
 `openmix.json` | ✓ | | | | |
-`sonar.json`   | ✓ | | | ✓ | | ✓ 
 
 \* *only when `measurementSource` == `private`*
 
