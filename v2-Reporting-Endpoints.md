@@ -288,6 +288,28 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
 
 Additionally, you can specify the `meta.filename` parameter to alter the name of the file returned (see [Request Options](#wiki-requestoptions) for more).
 
+<a name="retention"></a>
+# Data Retention Periods
+Reporting data is available in 3 time scales:
+
+Time Scale | Retention Period
+---        | :---: 
+Minute     | 1 hour
+Hour       | 1 day
+Day        | 2 months
+
+In other words, you can query the most recent hour of minute-scale data, the most recent day of hour-scale data, and the most recent 2 months of day-scale data.
+
+The time scale used is a function of the `timeRange` specified.  Examples:
+
+* `timeRange=last_60_minutes` or `timeRange=last_1_hours` - minute-scale
+* `timeRange=last_120_minutes` or `timeRange=last_2_hours` - hour-scale
+* `timeRange=last_24_hours` or `timeRange=last_1_days` - hour-scale
+* `timeRange=last_25_hours` - day-scale
+* `timeRange=last_30_days` - day-scale
+
+The above examples cover relative `timeRange`s, however you can also specify an absolute `timeRange` like `2013-10-12T12:10:00Z/2013-10-12T12:20:00Z`.  Specifying an absolute `timeRange` from 3 days past that only encompasses 10 minutes will use day-scale data, as the hour- and minute-scale data for that `timeRange` will have since expired. 
+
 <a name="requestoptions"></a>
 # Request Options
 The following options can be specified when making requests to the reporting endpoints:
