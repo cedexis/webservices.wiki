@@ -300,8 +300,6 @@ Day        | 2 months
 
 In other words, you can query the most recent hour of minute-scale data, the most recent day of hour-scale data, and the most recent 2 months of day-scale data.
 
-Reporting data is immutable - once it is available, it will not change (there is no need to re-query a given `timeRange` if you already have the results from that `timeRange`).
-
 The time scale used is a function of the `timeRange` specified.  Examples:
 
 * `timeRange=last_60_minutes` or `timeRange=last_1_hours` - minute-scale
@@ -322,7 +320,7 @@ The following options can be specified when making requests to the reporting end
     * `excel` - returns date/time formats in an Excel friendly format (helpful if exporting directly to Excel using the `.xls` endpoints)
 * `meta.filename` - useful when requesting [CSV results](#wiki-csvresponseformat).  Sets the `Content-Disposition` header of the response.  Example:
     * `meta.filename=my_results.csv`
-* `meta.timeRangeAdjust` - determines how the `timeRange` is adjusted.  The most recent reporting data usually takes a few minutes to become fully available.  Therefore, querying with a `timeRange` of the most recent minutes can return inaccurate results.  The `timeRange` is now automatically shifted to account for this.  Both the start and end times are shifted by default.  This behavior can be overridden with:
+* `meta.timeRangeAdjust` - determines how the `timeRange` is adjusted.  It takes a few minutes for the dust to settle when importing fresh data.  That is, requesting the most recent few minutes of data may give you inaccurate results.  Therefore, the `timeRange` is automatically adjusted back (up to a few minutes) to account for this.  Both the start and end times are adjusted by default, and the adjustment only happens if the `timeRange` specified overlaps with the dust settling period.  This behavior can be overridden with:
     * `meta.timeRangeAdjust=end` - only adjust the end time, leave the start time as-is
     * `meta.timeRangeAdjust=none` - does not adjust the time range at all 
 
