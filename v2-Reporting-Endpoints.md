@@ -300,6 +300,8 @@ Day        | 2 months
 
 In other words, you can query the most recent hour of minute-scale data, the most recent day of hour-scale data, and the most recent 2 months of day-scale data.
 
+Reporting data is immutable - once it is available, it will not change (there is no need to re-query a given `timeRange` if you already have the results from that `timeRange`).
+
 The time scale used is a function of the `timeRange` specified.  Examples:
 
 * `timeRange=last_60_minutes` or `timeRange=last_1_hours` - minute-scale
