@@ -98,7 +98,7 @@ results=countryId[limit:5;sort:measurements desc],networkId[limit:10;sort:measur
 #### Facts
 …and `factN` (optional) is one or more of (from [`/v2/reporting/statistics.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/statistics)):
 
-* `measurements`: measurement count
+* `measurements`: measurement count (includes all successes, fails, and timeouts)
 * `mean`: simple mean
 * `std_dev`: standard deviation
 * `availability`: probe success rate
