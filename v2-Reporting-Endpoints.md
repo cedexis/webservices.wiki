@@ -101,7 +101,7 @@ results=countryId[limit:5;sort:measurements desc],networkId[limit:10;sort:measur
 * `measurements`: measurement count (includes all successes, fails, and timeouts)
 * `mean`: simple mean
 * `std_dev`: standard deviation
-* `availability`: probe success rate
+* `availability`: probe success rate (successes / (successes + fails + timeouts))
 * `percentile_10`, `percentile_25`, `percentile_50`, `percentile_75`, `percentile_95`: Nth percentile
 * `up`, `down`: up/down measurement counts (Sonar only)
 
