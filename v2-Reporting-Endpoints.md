@@ -129,6 +129,23 @@ Endpoint       | `measurements` | `mean` | `std_dev` | `availability` | `percent
 
 \* *only when `measurementSource` == `private`*
 
+### The `timeRange` Parameter
+The `timeRange` parameter lets you specify a time range either relatively or absolutely.
+
+Relative `timeRange`s:
+
+* `last_N_[minutes|hours|days|months]` - e.g. `last_30_minutes`, `last_5_days`
+* `[minute|hour|day|month]_to_date` - e.g. `month_to_date`, `hour_to_date`
+* `yesterday`
+* `today`
+
+Absolute `timeRange`s:
+
+* `YYYY-MM-DDThh:mm:ssTZD/YYYY-MM-DDThh:mm:ssTZD` - ISO8601 format, e.g. `2013-01-01T00:00:00Z/2013-01-31T23:59:59Z` (includes all of January, 2013)
+* `ssssssssss/ssssssssss` - Unix epoch format, e.g. `1356998400/1359676800` (includes all of January, 2013)
+
+All times are UTC.
+
 ### PUTting\* It All Together
 \* *RESTful web services pun intended*
 
