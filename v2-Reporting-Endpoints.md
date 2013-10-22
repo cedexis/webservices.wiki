@@ -197,7 +197,7 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
 #### Example: Month to Date Measurement Count
 Calls for Radar, PLT, Openmix, and Sonar are all very similar.  In addition, you have two choices - do you want a quick estimation of the month to date count that does not take into account the most recent hours of the current date, or do you want an up to the minute month to date count?  If the latter, you'll need to sum the results from each of three queries (day, hour, and minute scale).
 
-##### Radar
+##### Radar Month To Date
 Month to date, excluding most recent hours:
 
 ```
@@ -214,7 +214,7 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedex
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/radar.json?measurementSource=private&results=customerId,measurements&timeRange=hour_to_date"
 ```
 
-##### PLT
+##### PLT Month To Date
 Month to date, excluding most recent hours:
 
 ```
@@ -231,7 +231,7 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedex
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/plt.json?results=customerId,measurements&timeRange=hour_to_date"
 ```
 
-##### Openmix
+##### Openmix Month To Date
 Month to date, excluding most recent hours:
 
 ```
@@ -248,7 +248,7 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedex
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/openmix.json?results=customerId,measurements&timeRange=hour_to_date"
 ```
 
-##### Sonar
+##### Sonar Month To Date
 Month to date, excluding most recent hours:
 
 ```
