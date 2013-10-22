@@ -208,7 +208,9 @@ Month to date, including up to the minute results:
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/radar.json?measurementSource=private&results=customerId,measurements&timeRange=month_to_date"
+
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/radar.json?measurementSource=private&results=customerId,measurements&timeRange=day_to_date"
+
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/radar.json?measurementSource=private&results=customerId,measurements&timeRange=hour_to_date"
 ```
 
@@ -223,7 +225,9 @@ Month to date, including up to the minute results:
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/plt.json?results=customerId,measurements&timeRange=month_to_date"
+
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/plt.json?results=customerId,measurements&timeRange=day_to_date"
+
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/plt.json?results=customerId,measurements&timeRange=hour_to_date"
 ```
 
@@ -238,7 +242,9 @@ Month to date, including up to the minute results:
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/openmix.json?results=customerId,measurements&timeRange=month_to_date"
+
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/openmix.json?results=customerId,measurements&timeRange=day_to_date"
+
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/openmix.json?results=customerId,measurements&timeRange=hour_to_date"
 ```
 
@@ -253,7 +259,9 @@ Month to date, including up to the minute results:
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/sonar.json?results=customerId,measurements&timeRange=month_to_date"
+
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/sonar.json?results=customerId,measurements&timeRange=day_to_date"
+
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/sonar.json?results=customerId,measurements&timeRange=hour_to_date"
 ```
 
