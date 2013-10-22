@@ -155,7 +155,8 @@ Here are some examples that hopefully help ground the concepts...
 
 *Note: if you want to paste these into your browser to run them instead of using the command line: a) ensure you are logged into the portal and b) replace `/api/` with `/portalapi/` in the URLs below.*
 
-1) Median (`percentile_50`) HTTP response time (`probeTypeIds=0`) for the top 10 networks in the top 5 countries measured by the Radar community (`measurementSource=community`) in the last 60 minutes (`timeRange=last_60_minutes`):
+#### Example: HTTP Response Time Statistics
+Median (`percentile_50`) HTTP response time (`probeTypeIds=0`) for the top 10 networks in the top 5 countries measured by the Radar community (`measurementSource=community`) in the last 60 minutes (`timeRange=last_60_minutes`):
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
@@ -173,7 +174,8 @@ WHERE ...
 GROUP BY countryId, networkId
 ```
 
-2) Top 25 most available platforms accessed via Comcast (`networkIds=7922`) in the USA (`countryIds=223`)in the past 7 days (`timeRange=last_7_days`). Availability is calculated using HTTP connect time (`probeTypeId=1`):
+#### Example: Top 25 Most Available Platforms
+Top 25 most available platforms accessed via Comcast (`networkIds=7922`) in the USA (`countryIds=223`)in the past 7 days (`timeRange=last_7_days`). Availability is calculated using HTTP connect time (`probeTypeId=1`):
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
@@ -182,13 +184,77 @@ curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
       results=platformId[limit:25;sort:availability+desc],availability"
 ```
 
-3) Mean, median, upper and lower quartile and standard deviation for Akamai (R) (`platformIds=287`) HTTP throughput (`probeTypeIds=1`) in France (`countryIds=70`) for each of the past 24 hours (`timeRange=last_24_hours`):
+#### Example: HTTP Throughput Statistics
+Mean, median, upper and lower quartile and standard deviation for Akamai (R) (`platformIds=287`) HTTP throughput (`probeTypeIds=1`) in France (`countryIds=70`) for each of the past 24 hours (`timeRange=last_24_hours`):
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
     "https://api.cedexis.com/api/v2/reporting/radar.json?
       platformIds=287&probeTypeIds=14&countryIds=70&measurementSource=community&timeRange=last_24_hours&
       results=platformId,time,mean,percentile_25,percentile_50,percentile_75,std_dev"
+```
+
+#### Example: Month to Date Measurement Count
+Calls for Radar, PLT, Openmix, and Sonar are all very similar.  In addition, you have two choices - do you want a quick estimation of the month to date count that does not take into account the most recent hours of the current date, or do you want an up to the minute month to date count?  If the latter, you'll need to sum the results from each of three queries (day, hour, and minute scale).
+
+##### Radar
+Month to date, excluding most recent hours:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/radar.json?measurementSource=private&results=customerId,measurements&timeRange=month_to_date"
+```
+
+Month to date, including up to the minute results:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/radar.json?measurementSource=private&results=customerId,measurements&timeRange=month_to_date"
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/radar.json?measurementSource=private&results=customerId,measurements&timeRange=day_to_date"
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/radar.json?measurementSource=private&results=customerId,measurements&timeRange=hour_to_date"
+```
+
+##### PLT
+Month to date, excluding most recent hours:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/plt.json?timeRange=month_to_date&results=customerId,measurements"
+```
+
+Month to date, including up to the minute results:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/plt.json?results=customerId,measurements&timeRange=month_to_date"
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/plt.json?results=customerId,measurements&timeRange=day_to_date"
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/plt.json?results=customerId,measurements&timeRange=hour_to_date"
+```
+
+##### Openmix
+Month to date, excluding most recent hours:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/openmix.json?timeRange=month_to_date&results=customerId,measurements"
+```
+
+Month to date, including up to the minute results:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/openmix.json?results=customerId,measurements&timeRange=month_to_date"
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/openmix.json?results=customerId,measurements&timeRange=day_to_date"
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/openmix.json?results=customerId,measurements&timeRange=hour_to_date"
+```
+
+##### Sonar
+Month to date, excluding most recent hours:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/sonar.json?timeRange=month_to_date&results=customerId,measurements"
+```
+
+Month to date, including up to the minute results:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/sonar.json?results=customerId,measurements&timeRange=month_to_date"
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/sonar.json?results=customerId,measurements&timeRange=day_to_date"
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/sonar.json?results=customerId,measurements&timeRange=hour_to_date"
 ```
 
 ## Response Format
