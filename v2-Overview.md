@@ -136,21 +136,23 @@ None of the error detail fields mentioned above are guaranteed to have values se
 
 <a name="ratelimiting"></a>
 # Rate Limiting
-In an effort to keep the API usable and performant for all users, a rate limiting algorithm is applied to ensure that no single user can overwhelm the system.  In practice, this means you can only request some resources a certain number of times before the server responds with an error.
+In an effort to keep the API usable and performant for all users, rate limiting is applied to ensure that no single user can overwhelm the system.  In practice, this means you can only request some resources a certain number of times before the server responds with a `503` error.
 
 ### What Is Rate Limited?
-Rate limiting is only applied to a subset of the reporting endpoints (Radar, page load time, and Openmix reporting queries).  There is no rate limiting applied to the rest of the API.  For example, issuing an API request to create an Openmix application is not rate limited.   
+Rate limiting is only applied to a subset of endpoints.  Currently, some of the reporting endpoints (Radar, page load time, Openmixm,  reporting queries) and the Openmix create/update application endpoint are rate limited.     
 
 Rate limiting applies to the following endpoints:
 
-* `/v2/reporting/radar.json`
-* `/v2/reporting/pageload.json`
-* `/v2/reporting/openmix.json`
+* `GET /v2/reporting/radar.json`
+* `GET /v2/reporting/pageload.json`
+* `GET /v2/reporting/openmix.json`
+* `GET /v2/reporting/sonar.json`
+* `PUT|POST /v2/config/applications/dns.json`
 
-These three endpoints represent particularly server intensive operations, so they're rate limited.  
+These endpoints represent particularly server intensive operations, so they're rate limited.  
 
 ### Exceeding the Rate Limit
-If you exceed the rate limit for a particular period (currently a 15 minute interval), any request to rate limited resources will return an error response (see [Error Responses](#errors), above) until the interval roles over.  The status code will be `503` (`Service Unavailable`).
+If you exceed the rate limit during a particular period, any request to rate limited resources will return an error response (see [Error Responses](#errors), above) until the interval roles over.  The status code will be `503` (`Service Unavailable`).
 
 Example:
 
