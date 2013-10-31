@@ -139,7 +139,7 @@ None of the error detail fields mentioned above are guaranteed to have values se
 In an effort to keep the API usable and performant for all users, rate limiting is applied to ensure that no single user can overwhelm the system.  In practice, this means you can only request some resources a certain number of times before the server responds with a `503` error.
 
 ### What Is Rate Limited?
-Rate limiting is only applied to a subset of endpoints.  Currently, some of the reporting endpoints (Radar, page load time, Openmixm,  reporting queries) and the Openmix create/update application endpoint are rate limited.     
+Rate limiting is only applied to certain endpoints.  Currently, some of the reporting endpoints (Radar, page load time, Openmix, and Sonar reporting queries) and the Openmix create/update application endpoint are rate limited.     
 
 Rate limiting applies to the following endpoints:
 
