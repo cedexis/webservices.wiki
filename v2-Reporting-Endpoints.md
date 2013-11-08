@@ -136,7 +136,7 @@ Here's a convenient lookup table to help you determine which `probeTypeId` to us
 
 To calculate this availability: | HTTP | RTMP | SSL | Mobile HTTP | Mobile SSL
 --- | --- | --- | --- | --- | ---
-Use this `probeTypeId`: | `1` | `5` | `11` | `21` | `28`
+Set `probeTypeIds` to: | `1` | `5` | `11` | `21` | `28`
 
 For example, to calculate SSL availability, use `probeTypeIds=11`.
 
