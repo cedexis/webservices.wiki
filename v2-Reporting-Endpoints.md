@@ -129,6 +129,11 @@ Endpoint       | `measurements` | `mean` | `std_dev` | `availability` | `percent
 
 \* *only when `measurementSource` == `private`*
 
+### A Note on `availability`
+In the V2 API, availability is not treated as a probe type (you may remember that the old probe type ID for availability was `3`), but as a fact, just like `measurements`, `mean`, or `percentile_50`.  This means you can get the availability score for a specific probe type (like Connect Time: `probeTypeIds=1`). 
+
+Given that availability is computed **per probe type**, it doesn't make sense to ask for availability grouped by multiple probe types (`probeTypeIds=0,1,4...&results=platformId,availability`).  Instead, ensure the `results` parameter includes either `probeTypeId` or `probeTypeName`, which will give an availability score per probe type: (`probeTypeIds=0,1,4...&&results=platformId,probeTypeId,availability`).
+
 ### The `timeRange` Parameter
 The `timeRange` parameter lets you specify a time range either relatively or absolutely.
 
@@ -175,7 +180,7 @@ GROUP BY countryId, networkId
 ```
 
 #### Example: Top 25 Most Available Platforms
-Top 25 most available platforms accessed via Comcast (`networkIds=7922`) in the USA (`countryIds=223`)in the past 7 days (`timeRange=last_7_days`). Availability is calculated using HTTP connect time (`probeTypeId=1`):
+Top 25 most available platforms accessed via Comcast (`networkIds=7922`) in the USA (`countryIds=223`) in the past 7 days (`timeRange=last_7_days`). Availability is calculated using HTTP connect time (`probeTypeIds=1`):
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
