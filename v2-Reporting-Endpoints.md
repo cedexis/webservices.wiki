@@ -185,8 +185,9 @@ Top 25 most available platforms accessed via Comcast (`networkIds=7922`) in the 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
     "https://api.cedexis.com/api/v2/reporting/radar.json?
-      probeTypeIds=1&countryIds=223&networkIds=7922&measurementSource=community&timeRange=last_7_days&
-      results=platformId[limit:25;sort:availability+desc],availability"
+      probeTypeIds=1&countryIds=223&networkIds=7922&measurementSource=community
+      &timeRange=last_7_days
+      &results=platformId[limit:25;sort:availability+desc],availability"
 ```
 
 #### Example: HTTP Throughput Statistics
@@ -195,8 +196,9 @@ Mean, median, upper and lower quartile and standard deviation for Akamai (R) (`p
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
     "https://api.cedexis.com/api/v2/reporting/radar.json?
-      platformIds=287&probeTypeIds=14&countryIds=70&measurementSource=community&timeRange=last_24_hours&
-      results=platformId,time,mean,percentile_25,percentile_50,percentile_75,std_dev"
+      platformIds=287&probeTypeIds=14&countryIds=70&measurementSource=community
+      &timeRange=last_24_hours
+      &results=platformId,time,mean,percentile_25,percentile_50,percentile_75,std_dev"
 ```
 
 #### Example: Month to Date Measurement Count
