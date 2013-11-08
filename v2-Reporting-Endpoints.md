@@ -135,7 +135,7 @@ In the V2 API, availability is not treated as a probe type (you may remember tha
 Here's a convenient lookup table to help you determine which `probeTypeId` to use to calculate availability:
 
 To calculate this availability: | HTTP | RTMP | SSL | Mobile HTTP | Mobile SSL
---- | --- | ---
+--- | --- | --- | --- | --- | ---
 Use this `probeTypeId`: | `1` | `5` | `11` | `21` | `28`
 
 For example, to calculate SSL availability, use `probeTypeIds=11`.
