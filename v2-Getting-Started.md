@@ -1,4 +1,4 @@
-Thank you for participating in the pre-release of version 2.0 of the Cedexis web services API. We're eager for your feedback on the new API. Please send your comments and questions to [dev@cedexis.com](mailto:dev@cedexis.com).
+Thank you for participating in the pre-release of version 2.0 of the Cedexis web services API. We're eager for your feedback on the new API. Please send your comments and questions to [support@cedexis.com](mailto:support@cedexis.com).
 
 # Overview
 
