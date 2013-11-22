@@ -98,10 +98,10 @@ results=countryId[limit:5;sort:measurements desc],networkId[limit:10;sort:measur
 #### Facts
 …and `factN` (optional) is one or more of (from [`/v2/reporting/statistics.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/statistics)):
 
-* `measurements`: measurement count
+* `measurements`: measurement count (includes all successes, fails, and timeouts)
 * `mean`: simple mean
 * `std_dev`: standard deviation
-* `availability`: probe success rate
+* `availability`: probe success rate (successes / (successes + fails + timeouts))
 * `percentile_10`, `percentile_25`, `percentile_50`, `percentile_75`, `percentile_95`: Nth percentile
 * `up`, `down`: up/down measurement counts (Sonar only)
 
@@ -129,6 +129,36 @@ Endpoint       | `measurements` | `mean` | `std_dev` | `availability` | `percent
 
 \* *only when `measurementSource` == `private`*
 
+### A Note on `availability`
+In the V2 API, availability is not treated as a probe type (you may remember that the old probe type ID for availability was `3`), but as a fact, just like `measurements`, `mean`, or `percentile_50`.  This means you can get the availability score for a specific probe type (like Connect Time: `probeTypeIds=1`). 
+
+Here's a convenient lookup table to help you determine which `probeTypeId` to use to calculate availability:
+
+To calculate this availability: | HTTP | RTMP | SSL | Mobile HTTP | Mobile SSL
+--- | --- | --- | --- | --- | ---
+Set `probeTypeIds` to: | `1` | `5` | `11` | `21` | `28`
+
+For example, to calculate SSL availability, use `probeTypeIds=11`.
+
+Given that availability is computed per probe type, it doesn't make sense to ask for availability grouped by multiple probe types (`probeTypeIds=1,5,11...&results=platformId,availability`).  Instead, ensure the `results` parameter includes either `probeTypeId` or `probeTypeName`, which will give an availability score per probe type: (`probeTypeIds=1,5,11...&results=platformId,probeTypeId,availability`).
+
+### The `timeRange` Parameter
+The `timeRange` parameter lets you specify a time range either relatively or absolutely.
+
+Relative `timeRange`s:
+
+* `last_N_[minutes|hours|days|months]` - e.g. `last_30_minutes`, `last_5_days`
+* `[minute|hour|day|month]_to_date` - e.g. `month_to_date`, `hour_to_date`
+* `yesterday`
+* `today`
+
+Absolute `timeRange`s:
+
+* `YYYY-MM-DDThh:mm:ssTZD/YYYY-MM-DDThh:mm:ssTZD` - ISO8601 format, e.g. `2013-01-01T00:00:00Z/2013-01-31T23:59:59Z` (includes all of January, 2013)
+* `ssssssssss/ssssssssss` - Unix epoch format, e.g. `1356998400/1359676800` (includes all of January, 2013)
+
+All times are UTC.
+
 ### PUTting\* It All Together
 \* *RESTful web services pun intended*
 
@@ -138,7 +168,8 @@ Here are some examples that hopefully help ground the concepts...
 
 *Note: if you want to paste these into your browser to run them instead of using the command line: a) ensure you are logged into the portal and b) replace `/api/` with `/portalapi/` in the URLs below.*
 
-1) Median (`percentile_50`) HTTP response time (`probeTypeIds=0`) for the top 10 networks in the top 5 countries measured by the Radar community (`measurementSource=community`) in the last 60 minutes (`timeRange=last_60_minutes`):
+#### Example: HTTP Response Time Statistics
+Median (`percentile_50`) HTTP response time (`probeTypeIds=0`) for the top 10 networks in the top 5 countries measured by the Radar community (`measurementSource=community`) in the last 60 minutes (`timeRange=last_60_minutes`):
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
@@ -156,22 +187,97 @@ WHERE ...
 GROUP BY countryId, networkId
 ```
 
-2) Top 25 most available platforms accessed via Comcast (`networkIds=7922`) in the USA (`countryIds=223`)in the past 7 days (`timeRange=last_7_days`). Availability is calculated using HTTP connect time (`probeTypeId=1`):
+#### Example: Top 25 Most Available Platforms
+Top 25 most available platforms accessed via Comcast (`networkIds=7922`) in the USA (`countryIds=223`) in the past 7 days (`timeRange=last_7_days`). Availability is calculated using HTTP connect time (`probeTypeIds=1`):
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
     "https://api.cedexis.com/api/v2/reporting/radar.json?
-      probeTypeIds=1&countryIds=223&networkIds=7922&measurementSource=community&timeRange=last_7_days&
-      results=platformId[limit:25;sort:availability+desc],availability"
+      probeTypeIds=1&countryIds=223&networkIds=7922&measurementSource=community
+      &timeRange=last_7_days
+      &results=platformId[limit:25;sort:availability+desc],availability"
 ```
 
-3) Mean, median, upper and lower quartile and standard deviation for Akamai (R) (`platformIds=287`) HTTP throughput (`probeTypeIds=1`) in France (`countryIds=70`) for each of the past 24 hours (`timeRange=last_24_hours`):
+#### Example: HTTP Throughput Statistics
+Mean, median, upper and lower quartile and standard deviation for Akamai (R) (`platformIds=287`) HTTP throughput (`probeTypeIds=1`) in France (`countryIds=70`) for each of the past 24 hours (`timeRange=last_24_hours`):
 
 ```
 curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' \
     "https://api.cedexis.com/api/v2/reporting/radar.json?
-      platformIds=287&probeTypeIds=14&countryIds=70&measurementSource=community&timeRange=last_24_hours&
-      results=platformId,time,mean,percentile_25,percentile_50,percentile_75,std_dev"
+      platformIds=287&probeTypeIds=14&countryIds=70&measurementSource=community
+      &timeRange=last_24_hours
+      &results=platformId,time,mean,percentile_25,percentile_50,percentile_75,std_dev"
+```
+
+#### Example: Month to Date Measurement Count
+Calls for Radar, PLT, Openmix, and Sonar are all very similar.  In addition, you have two choices - do you want a quick estimation of the month to date count that does not take into account the most recent hours of the current date, or do you want an up to the minute month to date count?  If the latter, you'll need to sum the results from each of three queries (day, hour, and minute scale).
+
+##### Radar Month To Date
+Month to date, excluding most recent hours:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/radar.json?measurementSource=private&results=customerId,measurements&timeRange=month_to_date"
+```
+
+Month to date, including up to the minute results:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/radar.json?measurementSource=private&results=customerId,measurements&timeRange=month_to_date"
+
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/radar.json?measurementSource=private&results=customerId,measurements&timeRange=day_to_date"
+
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/radar.json?measurementSource=private&results=customerId,measurements&timeRange=hour_to_date"
+```
+
+##### PLT Month To Date
+Month to date, excluding most recent hours:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/plt.json?timeRange=month_to_date&results=customerId,measurements"
+```
+
+Month to date, including up to the minute results:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/plt.json?results=customerId,measurements&timeRange=month_to_date"
+
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/plt.json?results=customerId,measurements&timeRange=day_to_date"
+
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/plt.json?results=customerId,measurements&timeRange=hour_to_date"
+```
+
+##### Openmix Month To Date
+Month to date, excluding most recent hours:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/openmix.json?timeRange=month_to_date&results=customerId,measurements"
+```
+
+Month to date, including up to the minute results:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/openmix.json?results=customerId,measurements&timeRange=month_to_date"
+
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/openmix.json?results=customerId,measurements&timeRange=day_to_date"
+
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/openmix.json?results=customerId,measurements&timeRange=hour_to_date"
+```
+
+##### Sonar Month To Date
+Month to date, excluding most recent hours:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/sonar.json?timeRange=month_to_date&results=customerId,measurements"
+```
+
+Month to date, including up to the minute results:
+
+```
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/sonar.json?results=customerId,measurements&timeRange=month_to_date"
+
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/sonar.json?results=customerId,measurements&timeRange=day_to_date"
+
+curl --globoff -H 'Authorization: Bearer <YOUR BEARER TOKEN>' "https://api.cedexis.com/api/v2/reporting/sonar.json?results=customerId,measurements&timeRange=hour_to_date"
 ```
 
 ## Response Format
@@ -320,7 +426,7 @@ The following options can be specified when making requests to the reporting end
     * `excel` - returns date/time formats in an Excel friendly format (helpful if exporting directly to Excel using the `.xls` endpoints)
 * `meta.filename` - useful when requesting [CSV results](#wiki-csvresponseformat).  Sets the `Content-Disposition` header of the response.  Example:
     * `meta.filename=my_results.csv`
-* `meta.timeRangeAdjust` - determines how the `timeRange` is adjusted.  The most recent reporting data usually takes a few minutes to become fully available.  Therefore, querying with a `timeRange` of the most recent minutes can return inaccurate results.  The `timeRange` is now automatically shifted to account for this.  Both the start and end times are shifted by default.  This behavior can be overridden with:
+* `meta.timeRangeAdjust` - determines how the `timeRange` is adjusted.  It takes a few minutes for the dust to settle when importing fresh data.  That is, requesting the most recent few minutes of data may give you inaccurate results.  Therefore, the `timeRange` is automatically adjusted back (up to a few minutes) to account for this.  Both the start and end times are adjusted by default, and the adjustment only happens if the `timeRange` specified overlaps with the dust settling period.  This behavior can be overridden with:
     * `meta.timeRangeAdjust=end` - only adjust the end time, leave the start time as-is
     * `meta.timeRangeAdjust=none` - does not adjust the time range at all 
 
