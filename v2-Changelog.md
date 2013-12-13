@@ -1,3 +1,7 @@
+# `v2013.12.11`
+### OAuth 2.0 Access Token Response
+The `access_token` response has been updated to comply with the latest version of the [OAuth 2.0 specification](http://tools.ietf.org/html/draft-ietf-oauth-v2-31#section-4.4.3).  Backwards compatibility with the previous format is maintained.
+
 # `v2013.10.15`
 ### Sonar Reporting Endpoint
 Sonar data is now available through the API.  See [v2 Reporting Endpoints](v2 Reporting Endpoints) for more.
