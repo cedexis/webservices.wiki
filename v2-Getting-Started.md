@@ -29,9 +29,12 @@ curl -d 'client_id=YOUR_CLIENT_ID' \
      -d 'grant_type=client_credentials' \
      https://api.cedexis.com/api/oauth/token
 ```
-2. Assuming the stars are in alignment, you'll get back a small JSON encoded response that contains your `access_token` (the `value` field):
+2. Assuming the stars are in alignment, you'll get back a small JSON encoded response that contains your `access_token`:
 ```json
 {
+    "access_token": "6c0d7e8e-2ed8-4827-bd4f-5d5077fd8866",
+    "token_type": "bearer",
+    "expires_in": 0,
     "value": "6c0d7e8e-2ed8-4827-bd4f-5d5077fd8866",
     "expiration": null,
     "tokenType": "bearer",
