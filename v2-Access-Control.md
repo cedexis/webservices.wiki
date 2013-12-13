@@ -62,7 +62,7 @@ You should receive a JSON response similar to the following that conforms to the
 
 Make special note of the `access_token` field.  In the response above, the `access_token` is `6c0d7e8e-2ed8-4827-bd4f-5d5077fd8866`.
 
-You'll notice that some the values are repeated under different key names - the only parameters you need to pay attention to are the ones mentioned in the specification (`access_token`, `token_type`, and `expires_in`).
+You'll notice that some of the values are repeated under different key names - they can be safely ignored if they are not mentioned in [the specification](http://tools.ietf.org/html/draft-ietf-oauth-v2-31#section-4.4.3).
 
 <a name="access"></a>
 # Access the API
