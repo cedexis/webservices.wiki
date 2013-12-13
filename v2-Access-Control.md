@@ -42,10 +42,13 @@ curl https://api.cedexis.com/api/oauth/token \
 ```
 
 ##### Save the `access_token`
-You should receive a JSON response similar to the following:
+You should receive a JSON response similar to the following that conforms to the OAuth 2.0 [Access Token Response](http://tools.ietf.org/html/draft-ietf-oauth-v2-31#section-4.4.3) format:
 
 ```json
 {
+    "access_token": "6c0d7e8e-2ed8-4827-bd4f-5d5077fd8866",
+    "token_type": "bearer",
+    "expires_in": 0,
     "value": "6c0d7e8e-2ed8-4827-bd4f-5d5077fd8866",
     "expiration": null,
     "tokenType": "bearer",
@@ -57,7 +60,9 @@ You should receive a JSON response similar to the following:
 }
 ```
 
-Make special note of the `value` field - it contains the `access_token` (you can ignore the rest of the response).  In the response above, the `access_token` is `6c0d7e8e-2ed8-4827-bd4f-5d5077fd8866`.
+Make special note of the `access_token` field.  In the response above, the `access_token` is `6c0d7e8e-2ed8-4827-bd4f-5d5077fd8866`.
+
+You'll notice that some the values are repeated under different key names - the only parameters you need to pay attention to are the ones mentioned in the specification (`access_token`, `token_type`, and `expires_in`).
 
 <a name="access"></a>
 # Access the API
