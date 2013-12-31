@@ -1,3 +1,10 @@
+# `v2014.01.02`
+### Radar Session Data
+The countries and networks reporting endpoints can now return Radar session counts by specifying a `measurementType` of `private_session`.  Examples:
+
+* `/v2/reporting/countries.json?measurementType=private_session`
+* `/v2/reporting/networks.json?measurementType=private_session`
+
 # `v2013.12.11`
 ### OAuth 2.0 Access Token Response
 The `access_token` response has been updated to comply with the latest version of the [OAuth 2.0 specification](http://tools.ietf.org/html/draft-ietf-oauth-v2-31#section-4.4.3).  Backwards compatibility with the previous format is maintained.
