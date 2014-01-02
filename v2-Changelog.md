@@ -1,6 +1,6 @@
 # `v2014.01.02`
 ### Radar Session Data
-Radar Session data is now available through the API (`/v2/reporting/session.json`).  See [v2 Reporting Endpoints](v2 Reporting Endpoints) for more.
+Radar session data is now available through the API (`/v2/reporting/session.json`).  See [v2 Reporting Endpoints](v2 Reporting Endpoints) for more.
 
 Additionally, the countries and networks reporting endpoints can now return Radar session counts by specifying a `measurementType` of `private_session`.  Examples:
 
