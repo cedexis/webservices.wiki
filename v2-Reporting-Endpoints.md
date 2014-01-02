@@ -15,6 +15,7 @@ Full method level documentation for the reporting endpoints can be found in the 
 Use the following URLs to query Radar, page load time (PLT), Openmix, and Sonar data:
 
 * [`/v2/reporting/radar.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/radar)
+* [`/v2/reporting/session.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/session)
 * [`/v2/reporting/plt.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/plt)
 * [`/v2/reporting/openmix.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/openmix)
 * [`/v2/reporting/sonar.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/sonar)
@@ -74,6 +75,7 @@ results=countryId,networkId
 Endpoint       | `countryId`/`countryName` | `networkId`/`networkName` | `time` | `platformId`/`platformName` | `probeTypeId`/`probeTypeName` | `browserFamilyId`/`browserFamilyName` | `browserVersionId`/`browserVersionName` | `osId`/`osName` | `refererUri` |  `applicationId`/`applicationName`
 ---            | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---:
 `radar.json`   | ✓ | ✓ | ✓ | ✓ | ✓ | | | | | | 
+`session.json` | ✓ | ✓ | ✓ |  | | | | | | 
 `plt.json`     | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
 `openmix.json` | ✓ | ✓ | ✓ | ✓ | | | | | | ✓
 `sonar.json`   |  |  | ✓ | ✓ | | | | | | 
@@ -123,6 +125,7 @@ It's worth noting that, apart from measurement counts, no meaningful statistics 
 Endpoint       | `measurements` | `mean` | `std_dev` | `availability` | `percentile_N` | `up`/`down`
 ---            | :---: | :---: | :---: | :---: | :---: | :---: 
 `radar.json`   | ✓\* | ✓ | ✓ | ✓ | ✓ |
+`session.json` | ✓ | | |  | | 
 `plt.json`     | ✓ | ✓ | ✓ |  | ✓ |
 `openmix.json` | ✓ | | | | |
 `sonar.json`   | ✓ | | | ✓ | | ✓

@@ -1,6 +1,8 @@
 # `v2014.01.02`
 ### Radar Session Data
-The countries and networks reporting endpoints can now return Radar session counts by specifying a `measurementType` of `private_session`.  Examples:
+Radar Session data is now available through the API (`/v2/reporting/session.json`).  See [v2 Reporting Endpoints](v2 Reporting Endpoints) for more.
+
+Additionally, the countries and networks reporting endpoints can now return Radar session counts by specifying a `measurementType` of `private_session`.  Examples:
 
 * `/v2/reporting/countries.json?measurementType=private_session`
 * `/v2/reporting/networks.json?measurementType=private_session`
