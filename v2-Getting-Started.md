@@ -29,6 +29,7 @@ curl -d 'client_id=YOUR_CLIENT_ID' \
      -d 'grant_type=client_credentials' \
      https://api.cedexis.com/api/oauth/token
 ```
+
 2. Assuming the stars are in alignment, you'll get back a small JSON encoded response that contains your `access_token`:
 ```json
 {
@@ -45,6 +46,7 @@ curl -d 'client_id=YOUR_CLIENT_ID' \
     "expiresIn": 0
 }
 ```
+
     You'll use this access token to make your API requests in the next step.
 3. This is it.  The moment you've been waiting for.  Making an API request.
 ```
