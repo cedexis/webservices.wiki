@@ -32,17 +32,7 @@ curl -H 'Authorization: Bearer <token>' -H \
 ```
 ```json
 {
-  "status" : "in_progress",
-  "platforms" : [
-    2049,
-    2047
-  ],
-  "id" : 1037,
-  "purgeDate" : 1360865547177,
-  "name" : "/my_file.js",
-  "purgedUris" : [
-    "/my_file.js"
-  ]
+  "status": "accepted"
 }
 ```
 
@@ -52,21 +42,12 @@ If you only wish to purge one CDN, you can indicate it in the variable `platform
 curl -H 'Authorization: Bearer <token>' \
 	-H 'Content-type: application/json' \
 	-X POST \
-	-d '{"uris":["/my_file.js"],"platformIds":[2047]}' \
+	-d '{"uris":["/my_file.js"],"platformIds":"11c64b,55c63e"}' \
 	https://api.cedexis.com/api/v2/actions/fusion/purge.json
 ```
 ```json
 {
-  "status" : "in_progress",
-  "platforms" : [
-    2047
-  ],
-  "id" : 1038,
-  "purgeDate" : 1360865547177,
-  "name" : "/my_file.js",
-  "purgedUris" : [
-    "/my_file.js"
-  ]
+  "status": "accepted"
 }
 ```
 
@@ -78,54 +59,19 @@ curl -H 'Authorization: Bearer <token>' \
 	https://api.cedexis.com/api/v2/actions/fusion/purge.json
 ```
 ```json
-[
-  {
-    "status" : "completed",
-    "platforms" : [
-      2047
-    ],
-    "id" : 1038,
-    "purgeDate" : 1360865547177,
-    "name" : "/my_file.js",
-    "purgedUris" : [
-      "/my_file.js"
-    ]
-  },
-  {
-    "status" : "completed",
-    "platforms" : [
-      2047,
-      2049
-    ],
-    "id" : 1037,
-    "purgeDate" : 1360865490126,
-    "name" : "/my_file.js",
-    "purgedUris" : [
-      "/my_file.js"
-    ]
-  }
-]
-```
-
-<a name="purge_status"></a>
-### Query the status of a purge
-
-```
-curl -H 'Authorization: Bearer <token>' \
-	https://api.cedexis.com/api/v2/actions/fusion/purge.json/1038
-```
-```json
 {
-  "status" : "in_progress",
-  "platforms" : [
-    2049,
-    2047
-  ],
-  "id" : 1038,
-  "purgeDate" : 1360865547177,
-  "name" : "/my_file.js",
-  "purgedUris" : [
-    "/my_file.js"
-  ]
+  "1391851230416": {
+    "connector_id": "07a893",
+    "uris": "/test/*",
+    "details": {
+      "1391851230416": "[CDNetworks www.example.com purge complete",
+      "1391851229202": "[CDNetworks www.example.com init: /test/*, pad: www.example.com",
+      "1391851230377": "[CDNetworks www.example.com result: [paths:[/test/*], details:wildcard rest flush (1 items), resultCode:200, pid:310546182, notice:]"
+    },
+    "status": "completed",
+    "service": "CDNetworks",
+    "user_email": "api_call",
+    "identifier": "www.example.com"
+  }
 }
 ```
