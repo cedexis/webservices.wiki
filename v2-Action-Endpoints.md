@@ -15,8 +15,30 @@ The Cedexis API allows you to send purge requests programmatically so that you c
 
 The following actions are available for Fusion Purge:
 
+* [List purge-able Fusion platforms](#list_platforms)
 * [Invoke a purge](#invoke_a_purge)
 * [Get the log of recent purges](#purges_log)
+
+<a name="list_platforms"></a>
+### List purge-able Fusion platforms
+
+```
+curl -H 'Authorization: Bearer <token>' \
+	https://api.cedexis.com/api/v2/config/fusion/purge.json
+```
+
+```json
+{
+  "c40df5": {
+    "service": "Edgecast",
+    "identifier": "***********"
+  },
+  "07a893": {
+    "service": "CDNetworks",
+    "identifier": "*****************"
+  }
+}
+```
 
 <a name="invoke_a_purge"></a>
 ### Invoke a purge
