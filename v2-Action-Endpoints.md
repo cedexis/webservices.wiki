@@ -17,8 +17,6 @@ The following actions are available for Fusion Purge:
 
 * [Invoke a purge](#invoke_a_purge)
 * [Get the log of recent purges](#purges_log)
-* [Query the status of a purge](#purge_status)
-
 
 <a name="invoke_a_purge"></a>
 ### Invoke a purge
