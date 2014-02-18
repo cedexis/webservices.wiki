@@ -62,7 +62,7 @@ If you only wish to purge one CDN, you can indicate it in the variable `platform
 curl -H 'Authorization: Bearer <token>' \
 	-H 'Content-type: application/json' \
 	-X POST \
-	-d '{"uris":["/my_file.js"],"platformIds":"11c64b,55c63e"}' \
+	-d '{"uris":["/my_file.js"],"platformIds":["11c64b","55c63e"]}' \
 	https://api.cedexis.com/api/v2/actions/fusion/purge.json
 ```
 ```json
