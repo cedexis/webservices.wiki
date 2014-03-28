@@ -157,7 +157,7 @@ Relative `timeRange`s:
 
 Absolute `timeRange`s:
 
-* `YYYY-MM-DDThh:mm:ssTZD/YYYY-MM-DDThh:mm:ssTZD` - ISO8601 format, e.g. `2013-01-01T00:00:00Z/2013-01-31T23:59:59Z` (includes all of January, 2013)
+* `YYYY-MM-DDThh:mm:ssZ/YYYY-MM-DDThh:mm:ssZ` - ISO8601 format, e.g. `2013-01-01T00:00:00Z/2013-01-31T23:59:59Z` (includes all of January, 2013)
 * `ssssssssss/ssssssssss` - Unix epoch format, e.g. `1356998400/1359676800` (includes all of January, 2013)
 
 All times are UTC.
