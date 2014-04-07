@@ -104,7 +104,7 @@ results=countryId[limit:5;sort:measurements desc],networkId[limit:10;sort:measur
 * `mean`: simple mean
 * `std_dev`: standard deviation
 * `availability`: probe success rate (successes / (successes + fails + timeouts))
-* `percentile_10`, `percentile_25`, `percentile_50`, `percentile_75`, `percentile_95`: Nth percentile
+* `percentile_10`, `percentile_25`, `percentile_50`, `percentile_75`, `percentile_95`: Nth percentile.  Percentile results are always ordered such that lower percentiles (`percentile_10` being lower than `percentile_95`) represent better/more preferable results.
 * `up`, `down`: up/down measurement counts (Sonar only)
 
 Example: lower quartile and median by country, then mean by network
