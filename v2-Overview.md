@@ -1,6 +1,6 @@
 This overview introduces you to the Cedexis API.
 
-The Cedexis API allows you to access your Cedexis data programmatically.  You can use the Cedexis API to add or edit new Openmix applications, query Radar and Page Load Time measurement data, and more.   
+The Cedexis API allows you to access your Cedexis data programmatically.  You can use the Cedexis API to add or edit new Openmix applications, query Radar and Page Load Time measurement data, and more.
 
 This documentation covers Version 2 of the API, which was released in 2013.  
 
@@ -92,13 +92,14 @@ This class of response codes indicates success.
 This class of response codes indicates that your client has made a mistake, for example, a 404 code indicates that the specified resource wasn't found.  These types of errors are typically recoverable (e.g. try the request again with the correct URL).
 
 1. `400` - `Bad Request` - general error status code indicating that your client did something wrong
-1. `401` - `Unauthorized` - your client is not authorized to access the resource
+1. `401` - `Unauthorized` - the request requires user authentication; try the request again, making sure your OAuth parameters are set correctly
+1. `403` - `Forbidden` - the client does not have the privileges required to access the resource
 1. `404` - `Not Found` - the requested resource was not found
 
 ### Server Error 5xx
 This class of response codes indicates that an internal server issue occurred (e.g. the server was not able to connect to a back end database).  
 
-1. `500` - `Internal Server Error` - an internal server error occurred 
+1. `500` - `Internal Server Error` - an internal server error occurred
 1. `503` - `Service Unavailable` - the server is overloaded and can't process the request
 
 <a name="errors"></a>
@@ -139,7 +140,7 @@ None of the error detail fields mentioned above are guaranteed to have values se
 In an effort to keep the API usable and performant for all users, rate limiting is applied to ensure that no single user can overwhelm the system.  In practice, this means you can only request some resources a certain number of times before the server responds with a `503` error.
 
 ### What Is Rate Limited?
-Rate limiting is only applied to certain endpoints.  Currently, some of the reporting endpoints (Radar, page load time, Openmix, and Sonar reporting queries) and the Openmix create/update application endpoint are rate limited.     
+Rate limiting is only applied to certain endpoints.  Currently, some of the reporting endpoints (Radar, page load time, Openmix, and Sonar reporting queries) and the Openmix create/update application endpoint are rate limited.
 
 Rate limiting applies to the following endpoints:
 
