@@ -14,7 +14,7 @@ Full method level documentation for the configuration endpoints can be found in 
 
 ### Quickstart Applications
 
-Quickstart apps require the `type` field to be one of the following:
+Quickstart apps (`/v2/config/applications/dns.json/quickstart`) require the `type` field to be one of the following:
 
 * `STATIC_ROUTING`
 * `RT_HTTP_PERFORMANCE`
