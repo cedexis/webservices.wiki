@@ -66,6 +66,18 @@ All of the following examples are equivalent:
 
 Additionally, all timestamps output from the API are always relative to UTC (+00:00).  
 
+<a name="options"></a>
+# Options
+### Strict Mode
+By default, the API will silently ignore any properties passed in that are unrecognized.  To cause the API to fail fast if you pass in an invalid property (helpful during development and debugging), pass `meta.strict=true` in the query string.  Example:
+
+`/v2/config/referers.json?meta.strict=true`
+
+### Pretty Print Mode
+By default, the API returns unformatted JSON.  To cause the API to return pretty printed JSON (helpful during development and debugging), pass `meta.pretty=true` in the query string.  Example:
+
+`/v2/config/referers.json?meta.pretty=true`
+
 <a name="verbs"></a>
 # HTTP Verbs
 Different HTTP verbs (`GET`, `POST`, etc.) are used for different interactions with the API.  Most of the time the required verbs for a particular operation will be included in documentation, but it's helpful to have a general understanding of how the verbs are used.

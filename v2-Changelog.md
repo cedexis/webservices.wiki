@@ -1,3 +1,14 @@
+# `v2014.10.02`
+### Strict Mode
+By default, the API will silently ignore any properties passed in that are unrecognized.  To cause the API to fail fast if you pass in an invalid property (helpful during development and debugging), pass `meta.strict=true` in the query string.  Example:
+
+`/v2/config/referers.json?meta.strict=true`
+
+### Pretty Print Mode
+By default, the API returns unformatted JSON.  To cause the API to return pretty printed JSON (helpful during development and debugging), pass `meta.pretty=true` in the query string.  Example:
+
+`/v2/config/referers.json?meta.pretty=true`
+
 # `v2014.01.02`
 ### Radar Session Data
 Radar session data is now available through the API (`/v2/reporting/session.json`).  See [v2 Reporting Endpoints](v2 Reporting Endpoints) for more.
