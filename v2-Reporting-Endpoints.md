@@ -152,6 +152,7 @@ Relative `timeRange`s:
 
 * `last_N_[minutes|hours|days|months]` - e.g. `last_30_minutes`, `last_5_days`
 * `[minute|hour|day|month]_to_date` - e.g. `month_to_date`, `hour_to_date`
+* `N_to_M_[minutes|hours|days|months]_ago` - e.g. `1_to_4_hours_ago`, `7_to_14_days_ago`
 * `yesterday`
 * `today`
 
