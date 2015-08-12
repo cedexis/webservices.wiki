@@ -51,15 +51,18 @@ It's helpful to think of each grouping as similar to SQL's `GROUP BY`.  For exam
 
 …and `dimension` is one of:
 
-* `countryId`/`countryName`: a country ID or name from [`/v2/reporting/countries.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/countries)
-* `networkId`/`networkName`: a network ID or name from [`/v2/reporting/networks.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/networks)
+* `marketId`/`marketName`: a market ID or name from `/v2/reporting/markets.json`
+* `countryId`/`countryName`: a country ID or name from `/v2/reporting/countries.json`
+* `regionId`/`regionName`: a region ID or name from `/v2/reporting/regions.json`
+* `stateId`/`stateName`: a state ID or name from `/v2/reporting/states.json`
+* `networkId`/`networkName`: a network ID or name from `/v2/reporting/networks.json`
 * `time`: the time of the measurement (ISO8601 format)
-* `applicationId`/`applicationName`: an Openmix application ID or name from [`/v2/reporting/applications/dns.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/dns)
-* `probeTypeId`/`probeTypeName`: a probe type ID or name from [`/v2/reporting/probetypes.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/probetypes)
-* `platformId`/`platformName`: a platform ID or name from [`/v2/reporting/platforms.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/platforms)
-* `browserFamilyId`/`browserFamilyName`: a browser family ID or name from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
-* `browserVersionId`/`browserVersionName`: a browser version ID or name from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
-* `osId`/`osName`: an OS ID or name from [`/v2/reporting/useragents.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/useragents)
+* `applicationId`/`applicationName`: an Openmix application ID or name from `/v2/reporting/applications/dns.json`
+* `probeTypeId`/`probeTypeName`: a probe type ID or name from `/v2/reporting/probetypes.json`
+* `platformId`/`platformName`: a platform ID or name from `/v2/reporting/platforms.json`
+* `browserFamilyId`/`browserFamilyName`: a browser family ID or name from `/v2/reporting/useragents.json`
+* `browserVersionId`/`browserVersionName`: a browser version ID or name from `/v2/reporting/useragents.json`
+* `osId`/`osName`: an OS ID or name from `/v2/reporting/useragents.json`
 * `refererUri`: the URI of the referer
 
 Example: group by country, then network
