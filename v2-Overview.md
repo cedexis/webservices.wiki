@@ -152,7 +152,7 @@ None of the error detail fields mentioned above are guaranteed to have values se
 To keep the API performant for all customers, rate limiting is applied to ensure that a single customer cannot overwhelm the system.  Rate limiting is done **by customer** - all requests for a customer are grouped together. 
 
 ### Types of Rate Limiting
-The following types of rate limits are enforced:
+The following limits are enforced:
 
 * [Request rate limiting](#limiting-request-rate) - too many requests in a given time period
 * [Concurrent request limiting](#limiting-concurrent-rate) - too many requests at the same time
@@ -191,7 +191,7 @@ If your request rate exceeds the limit during a given period, any further reques
 ### Concurrent Request Limiting
 Too many requests at the same time will result in rate limiting.  
 
-Concurrent request limiting is only applied to all API endpoints. 
+Concurrent request limiting is applied to all API endpoints. 
 
 If your concurrent request rate exceeds the limit, any further concurrent requests will return error responses (see [Error Responses](#errors), above) until some of your other requests complete.  The status code will be `429` (`Too Many Requests`):
 
