@@ -72,13 +72,13 @@ results=countryId,networkId
 ```
 
 ##### Dimension/Endpoint Compatibility Reference
-Endpoint       | `countryId`/`countryName` | `networkId`/`networkName` | `time` | `platformId`/`platformName` | `probeTypeId`/`probeTypeName` | `browserFamilyId`/`browserFamilyName` | `browserVersionId`/`browserVersionName` | `osId`/`osName` | `refererUri` |  `applicationId`/`applicationName`
----            | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---:
-`radar.json`   | ✓ | ✓ | ✓ | ✓ | ✓ | | | | | | 
-`session.json` | ✓ | ✓ | ✓ |  | | | | | | 
-`plt.json`     | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
-`openmix.json` | ✓ | ✓ | ✓ | ✓ | | | | | | ✓
-`sonar.json`   |  |  | ✓ | ✓ | | | | | | 
+Endpoint       | `marketId`/`marketName` | `countryId`/`countryName` | `regionId`/`regionName` | `stateId`/`stateName` | `networkId`/`networkName` | `time` | `platformId`/`platformName` | `probeTypeId`/`probeTypeName` | `browserFamilyId`/`browserFamilyName` | `browserVersionId`/`browserVersionName` | `osId`/`osName` | `refererUri` |  `applicationId`/`applicationName`
+---            | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---:
+`radar.json`   | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | | | | | 
+`session.json` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | | | | | | 
+`plt.json`     | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
+`openmix.json` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | | | | | ✓
+`sonar.json`   |  |  |  |  |  | ✓ | ✓ | | | | | | 
 
 #### Options
 …and `[options]` (optional) is a bracket enclosed semicolon delimited list of properties for a given grouping.  `[options]` can be any combination of:
