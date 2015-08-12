@@ -147,14 +147,22 @@ The error response will also contain zero or more detailed error descriptions in
 
 None of the error detail fields mentioned above are guaranteed to have values set, so your application should account for this accordingly.
 
-<a name="ratelimiting"></a>
+<a name="rate-limiting"></a>
 # Rate Limiting
-In an effort to keep the API usable and performant for all users, rate limiting is applied to ensure that no single user can overwhelm the system.  In practice, this means you can only request some resources a certain number of times before the server responds with a `503` error.
+To keep the API performant for all customers, rate limiting is applied to ensure that a single customer cannot overwhelm the system.  Rate limiting is done **by customer** - all requests for a customer are grouped together. 
 
-### What Is Rate Limited?
-Rate limiting is only applied to certain endpoints.  Currently, some of the reporting endpoints (Radar, page load time, Openmix, and Sonar reporting queries) and the Openmix create/update application endpoint are rate limited.
+### Types of Rate Limiting
+The following types of rate limits are enforced:
 
-Rate limiting applies to the following endpoints:
+* [Request rate limiting](#limiting-request-rate) - too many requests in a given time period
+* [Concurrent request limiting](#limiting-concurrent-rate) - too many requests at the same time
+* [Result set size limiting](#limiting-result-size) - for reporting queries, a max response size is enforced
+
+<a name="limiting-request-rate"></a>
+### Request Rate Limiting
+Too many requests in a given time period will result in rate limiting.  
+
+Request rate limiting is only applied to certain endpoints.  Here is a non-exhaustive list of endpoints that are request rate limited:
 
 * `GET /v2/reporting/radar.json`
 * `GET /v2/reporting/pageload.json`
@@ -162,12 +170,7 @@ Rate limiting applies to the following endpoints:
 * `GET /v2/reporting/sonar.json`
 * `PUT|POST /v2/config/applications/dns.json`
 
-These endpoints represent particularly server intensive operations, so they're rate limited.  
-
-### Exceeding the Rate Limit
-If you exceed the rate limit during a particular period, any request to rate limited resources will return an error response (see [Error Responses](#errors), above) until the interval roles over.  The status code will be `503` (`Service Unavailable`).
-
-Example:
+If your request rate exceeds the limit during a given period, any further requests to rate limited resources will return error responses (see [Error Responses](#errors), above) until the period roles over.  The status code will be `503` (`Service Unavailable`):
 
 ```json
 {
@@ -178,7 +181,51 @@ Example:
       "userMessage": null,
       "errorCode": "APIERR_F91345",
       "field": null,
-      "moreInfo": "https://github.com/cedexis/webservices/wiki/v2-Overview#rate-limiting"
+      "moreInfo": "https://github.com/cedexis/webservices/wiki/v2-Overview#limiting-request-rate"
+    }
+  ]
+}
+```
+
+<a name="limiting-concurrent-rate"></a>
+### Concurrent Request Limiting
+Too many requests at the same time will result in rate limiting.  
+
+Concurrent request limiting is only applied to all API endpoints. 
+
+If your concurrent request rate exceeds the limit, any further concurrent requests will return error responses (see [Error Responses](#errors), above) until some of your other requests complete.  The status code will be `429` (`Too Many Requests`):
+
+```json
+{
+  "httpStatus": 429,
+  "errorDetails": [
+    {
+      "developerMessage": "Concurrent rate limit exceeded.  Please reduce your concurrent request rate and try again.",
+      "userMessage": null,
+      "errorCode": "APIERR_AE829A",
+      "field": null,
+      "moreInfo": "https://github.com/cedexis/webservices/wiki/v2-Overview#limiting-concurrent-rate"
+    }
+  ]
+}
+```
+
+<a name="limiting-result-size"></a>
+### Result Set Size Limiting
+For reporting queries, result sets that are too large will return errors.    
+
+If your reporting query result set size exceeds the limit, the query will not complete and your request will return an error response (see [Error Responses](#errors), above).  The status code will be `403` (`Forbidden`):
+
+```json
+{
+  "httpStatus": 403,
+  "errorDetails": [
+    {
+      "developerMessage": "Result set size is too large.  Please try a more specific query.",
+      "userMessage": null,
+      "errorCode": "APIERR_AB92C1",
+      "field": null,
+      "moreInfo": "https://github.com/cedexis/webservices/wiki/v2-Overview#limiting-result-size"
     }
   ]
 }

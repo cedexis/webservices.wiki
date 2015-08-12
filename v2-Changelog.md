@@ -1,3 +1,7 @@
+# `v2015.08.13`
+### Rate Limits
+Request rate limits, concurrent request limits, and result set size limits are now enforced.  See [v2 Overview](v2 Overview#rate-limiting).
+
 # `v2014.10.02`
 ### Strict Mode
 By default, the API will silently ignore any properties passed in that are unrecognized.  To cause the API to fail fast if you pass in an invalid property (helpful during development and debugging), pass `meta.strict=true` in the query string.  Example:
