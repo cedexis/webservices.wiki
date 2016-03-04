@@ -24,7 +24,7 @@ The following actions are available for Fusion Purge:
 
 ```
 curl -H 'Authorization: Bearer <token>' \
-	https://api.cedexis.com/api/v2/config/fusion/purge.json
+	https://api.cedexis.com/api/v2/actions/fusion/purge.json
 ```
 
 ```json
