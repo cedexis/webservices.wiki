@@ -12,7 +12,7 @@ There are a couple of steps to getting started with the API.
 ## Configure an OAuth 2.0 API client
 
 1. Log into the [Cedexis portal](https://portal.cedexis.com/)
-2. Navigate to *Admin -> Cedexis API (beta) -> [OAuth 2.0 configuration](https://portal.cedexis.com/oauth2/entry.html)*
+2. Navigate to *Admin -> Cedexis API -> [OAuth 2.0 configuration](https://portal.cedexis.com/oauth2/entry.html)*
 3. Add a new OAuth client by entering a short but descriptive client id in the `client_id` field and clicking `Add New Client`.
 4. When your new client is created, make note of both the `client_id` and `client_secret` as these are the credentials you'll use to access the API.
  
@@ -80,7 +80,7 @@ You did it!
 # Interactive docs
  
 1. Log into the [Cedexis portal](https://portal.cedexis.com/)
-2. Navigate to `Admin -> [Cedexis API (beta)](https://portal.cedexis.com/apiresources.html)`
+2. Navigate to `Admin -> [Cedexis API](https://portal.cedexis.com/apiresources.html)`
 3. Click on of the links in the Live Docs section to explore the API.
  
 You can use this list of endpoints to access the API from the command line.  For example, one of the endpoints listed is `/platforms`.  So why not try a command line API call to that endpoint?
