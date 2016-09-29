@@ -95,3 +95,93 @@ curl -H 'Authorization: Bearer <token>' \
   }
 }
 ```
+
+## Fusion Purge ACLs
+
+Fusion allows administrators to limit users ability to purge hostnames. Each user can be assigned multiple hostnames that he or she is allowed purge.
+
+The following actions are available for Fusion Purge ACLs:
+
+* [List Purge ACLs](#list_acls)
+* [Create a new Purge ACL](#create_acl)
+* [Output a Purge ACL](#get_acl)
+* [Update a Purge ACL](#update_acl)
+* [Delete a Purge ACL](#delete_acl)
+
+<a name="list_acls"></a>
+### List Purge ACLs
+
+```
+curl -H 'Authorization: Bearer <token>' \
+	https://api.cedexis.com/api/v2/actions/fusion/purge.json/acl
+```
+```json
+[{
+  "id":6,
+  "email":"me@yahoo.com",
+  "hosts":["www.portal.com"]
+}]
+```
+
+<a name="create_acl"></a>
+### Create a new Purge ACL
+
+```
+curl -H 'Authorization: Bearer <token>' -H \
+	'Content-type: application/json' \
+	-X POST \
+	-d '{"hosts":["www.home.com"], "email":"me@yahoo.com"}' \
+	https://api.cedexis.com/api/v2/actions/fusion/purge.json/acl
+```
+```json
+{
+  "id":6,
+  "email":"me@yahoo.com",
+  "hosts":["www.portal.com"]
+}
+```
+
+<a name="get_acl"></a>
+### Output a Purge ACL
+
+```
+curl -H 'Authorization: Bearer <token>' \
+	https://api.cedexis.com/api/v2/actions/fusion/purge.json/acl/6
+```
+```json
+{
+  "id":6,
+  "email":"me@yahoo.com",
+  "hosts":["www.portal.com"]
+}
+```
+
+<a name="update_acl"></a>
+### Update a Purge ACL
+
+```
+curl -H 'Authorization: Bearer <token>' -H \
+	'Content-type: application/json' \
+	-X PUT \
+	-d '{"hosts":["www.home.com"], "email":"me@yahoo.com"}' \
+	https://api.cedexis.com/api/v2/actions/fusion/purge.json/acl/6
+```
+```json
+{
+  "id":6,
+  "email":"me@yahoo.com",
+  "hosts":["www.home.com"]
+}
+```
+
+<a name="delete_acl"></a>
+### Delete a Purge ACL
+
+```
+curl -H 'Authorization: Bearer <token>' -H \
+	'Content-type: application/json' \
+	-X DELETE \
+	https://api.cedexis.com/api/v2/actions/fusion/purge.json/acl/7
+```
+```json
+```
