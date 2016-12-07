@@ -138,7 +138,7 @@ Endpoint       | `measurements` | `mean` | `std_dev` | `availability` | `percent
 ### A Note on `availability`
 In the V2 API, availability is not treated as a probe type (you may remember that the old probe type ID for availability was `3`), but as a fact, just like `measurements`, `mean`, or `percentile_50`.  This means you can get the availability score for a specific probe type (like Connect Time: `probeTypeIds=1`). 
 
-To calculate this availability, set `probeTypeIds` to: | `1` 
+To calculate this availability, set `probeTypeIds` to: `1` 
 
 For example, to calculate availability for a CDN platform, use `probeTypeIds=1`.
 
