@@ -138,15 +138,11 @@ Endpoint       | `measurements` | `mean` | `std_dev` | `availability` | `percent
 ### A Note on `availability`
 In the V2 API, availability is not treated as a probe type (you may remember that the old probe type ID for availability was `3`), but as a fact, just like `measurements`, `mean`, or `percentile_50`.  This means you can get the availability score for a specific probe type (like Connect Time: `probeTypeIds=1`). 
 
-Here's a convenient lookup table to help you determine which `probeTypeId` to use to calculate availability:
+To calculate this availability, set `probeTypeIds` to: | `1` 
 
-To calculate this availability: | HTTP | RTMP | SSL | Mobile HTTP | Mobile SSL
---- | --- | --- | --- | --- | ---
-Set `probeTypeIds` to: | `1` | `5` | `11` | `21` | `28`
+For example, to calculate availability for a CDN platform, use `probeTypeIds=1`.
 
-For example, to calculate SSL availability, use `probeTypeIds=11`.
-
-Given that availability is computed per probe type, it doesn't make sense to ask for availability grouped by multiple probe types (`probeTypeIds=1,5,11...&results=platformId,availability`).  Instead, ensure the `results` parameter includes either `probeTypeId` or `probeTypeName`, which will give an availability score per probe type: (`probeTypeIds=1,5,11...&results=platformId,probeTypeId,availability`).
+Given that availability is computed per probe type, it doesn't make sense to ask for availability grouped by multiple probe types.  Instead, ensure the `results` parameter includes either `probeTypeId` or `probeTypeName`, which will give an availability score per probe type: (`probeTypeIds=1&results=platformId,probeTypeId,availability`).
 
 ### The `timeRange` Parameter
 The `timeRange` parameter lets you specify a time range either relatively or absolutely.
