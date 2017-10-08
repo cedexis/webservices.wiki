@@ -1,5 +1,5 @@
 ## The reporting endpoints are used for querying reporting data for both ad hoc and on demand reports.
-## This document is under revision. Updated copy will be published soon. Apologies if there are some differences inaccuracies.  
+## **This document is under revision. Updated copy will be published soon. Apologies if there are some differences inaccuracies**.  
 
 ## Base URL
 The base URL for the reporting endpoints is:
