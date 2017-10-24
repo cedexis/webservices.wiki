@@ -109,7 +109,7 @@ results=countryId[limit:5;sort:measurements desc],networkId[limit:10;sort:measur
 * `mean`: simple mean
 * `std_dev`: standard deviation
 * `availability`: probe success rate (successes / (successes + fails + timeouts))
-* `percentile_10`, `percentile_25`, `percentile_50`, `percentile_75`, `percentile_95`: Nth percentile.  Percentile results are always ordered such that lower percentiles (`percentile_10` being lower than `percentile_95`) represent better/more preferable results.  e.g., it doesn't matter if you want to know the worst RTT (where a lower value is better) or the worst HTTP Throughput (where a higher value is better) - use `percentile_99` in both cases. 
+* `percentile_10`, `percentile_25`, `percentile_50`, `percentile_75`, `percentile_95`, `percentile_99`: Nth percentile.  Percentile results are always ordered such that lower percentiles (`percentile_10` being lower than `percentile_99`) represent better/more preferable results.  
 * `up`, `down`: up/down measurement counts (Sonar only)
 
 Example: lower quartile and median by country, then mean by network
@@ -123,7 +123,6 @@ results=countryId,percentile_25,percentile_50,networkId,mean
                                  2nd fact for dimension 1
 ```
 
-It's worth noting that, apart from measurement counts, no meaningful statistics can be retrieved without limiting the probe type IDs (by providing only a single value to `probeTypeIds`) or grouping by the probe type ID (include `probeTypeId` in the `results` parameter).  Simply put, it doesn't make sense to look at the 50th percentile for more than one probe type at a time, because each probe type is different from the next.
 
 ##### Fact/Endpoint Compatibility Reference
 
@@ -144,7 +143,6 @@ To calculate this availability, set `probeTypeIds` to: `1`
 
 For example, to calculate availability for a CDN platform, use `probeTypeIds=1`.
 
-Given that availability is computed per probe type, it doesn't make sense to ask for availability grouped by multiple probe types.  Instead, ensure the `results` parameter includes either `probeTypeId` or `probeTypeName`, which will give an availability score per probe type: (`probeTypeIds=1&results=platformId,probeTypeId,availability`).
 
 ### The `timeRange` Parameter
 The `timeRange` parameter lets you specify a time range either relatively or absolutely.
@@ -405,11 +403,11 @@ Reporting data is available in 3 time scales:
 
 Time Scale | Retention Period
 ---        | :---: 
-Minute     | 1 hour
-Hour       | 7 days
+Minute     | 24 hours
+Hour       | 30 days
 Day        | 2 months
 
-In other words, you can query the most recent hour of minute-scale data, the most recent 7 days of hour-scale data, and the most recent 2 months of day-scale data.
+In other words, you can query the last 24 hours of minute-scale data, the last 30 days of hour-scale data, and the last 2 months of day-scale data.
 
 The time scale used is a function of the `timeRange` specified.  Examples:
 
