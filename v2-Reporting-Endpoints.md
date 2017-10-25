@@ -404,10 +404,10 @@ Reporting data is available in 3 time scales:
 Time Scale | Retention Period
 ---        | :---: 
 Minute     | 24 hours
-Hour       | 30 days
-Day        | 2 months
+Hour       | 7 days
+Day        | 1 months
 
-In other words, you can query the last 24 hours of minute-scale data, the last 30 days of hour-scale data, and the last 2 months of day-scale data.
+In other words, you can query the last 24 hours of minute-scale data, the last 7 days of hour-scale data, and the last 1 month of day-scale data.
 
 The time scale used is a function of the `timeRange` specified.  Examples:
 
