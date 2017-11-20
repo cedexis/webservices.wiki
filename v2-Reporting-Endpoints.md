@@ -405,9 +405,9 @@ Time Scale | Retention Period
 ---        | :---: 
 Minute     | 24 hours
 Hour       | 7 days
-Day        | 1 months
+Day        | In the past we supported longer period of time through the API, but load is impacting the system and we are limiting the API queries to last 7 days to prevent impact to customers using the Cedexis Portal.
 
-In other words, you can query the last 24 hours of minute-scale data, the last 7 days of hour-scale data, and the last 1 month of day-scale data.
+In other words, you can query up to the last 24 hours of minute-scale data, and up to the last 7 days of hour-scale data.
 
 The time scale used is a function of the `timeRange` specified.  Examples:
 
@@ -415,7 +415,7 @@ The time scale used is a function of the `timeRange` specified.  Examples:
 * `timeRange=last_120_minutes` or `timeRange=last_2_hours` - hour-scale
 * `timeRange=last_24_hours` or `timeRange=last_1_days` - hour-scale
 * `timeRange=last_49_hours` - day-scale
-* `timeRange=last_30_days` - day-scale
+
 
 The above examples cover relative `timeRange`s, however you can also specify an absolute `timeRange` like `2013-10-12T12:10:00Z/2013-10-12T12:20:00Z`.  Specifying an absolute `timeRange` from 3 days past that only encompasses 10 minutes will use day-scale data, as the hour- and minute-scale data for that `timeRange` will have since expired. 
 
