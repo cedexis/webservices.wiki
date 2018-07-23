@@ -20,7 +20,7 @@ If you haven't done so already, the first step in getting API access is to sign 
 Creating an API client allows to you access the Cedexis API.  You'll create the client by logging into the Cedexis Portal and creating a client by providing a `client_id`.  Your client will be created, along with a `client_secret` that only you know.  You'll use those values later when requesting an access token from the API.
 
 1. Log into the [Cedexis Portal](https://portal.cedexis.com/)
-1. Navigate to *My Account -> API -> [OAuth Configuration](https://portal.cedexis.com/oauth2/entry.html)*.  If you do not see this option in the navigation menu, it means your portal login Id has not been assigned the proper _role_ for API access. Contact your sales representative and request access to the portal API.  
+1. Navigate to *My Account -> API -> [OAuth Configuration](https://portal.cedexis.com/ui/api/oauth)*.  If you do not see this option in the navigation menu, it means your portal login Id has not been assigned the proper _role_ for API access. Contact your sales representative and request access to the portal API.  
 1. Add a new OAuth client by entering a short but descriptive client id in the `client_id` field and clicking *Add New Client*.
 1. When your new client is created, make note of both the `client_id` and `client_secret` as these are the credentials you'll use to access the API
 
