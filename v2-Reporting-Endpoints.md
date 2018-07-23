@@ -7,10 +7,6 @@ The base URL for the reporting endpoints is:
 
 ### `https://api.cedexis.com/api/v2/reporting`
 
-## Live Docs
-Full method level documentation for the reporting endpoints can be found in the Live Docs.
-
-### [Live Docs](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting)
 
 <a name="adhoc"></a>
 # Reporting Endpoints
