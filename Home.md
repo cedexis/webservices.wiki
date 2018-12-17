@@ -13,6 +13,3 @@ This wiki guides you through everything there is to know about using the Cedexis
 * [[Changelog|v2 Changelog]] - Changes to the API and migration instructions
 * [[Samples|v2 Samples]] - Sample code to get started with
 * [[Contribute Clients or Examples]] - contribute clients, samples, and docs
-
-# Questions?
-We're happy to help - just email us at [test@cedexis.com](mailto:test@cedexis.com).  We look forward to hearing from you!
