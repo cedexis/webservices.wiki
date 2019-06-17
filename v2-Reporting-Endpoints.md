@@ -56,7 +56,7 @@ It's helpful to think of each grouping as similar to SQL's `GROUP BY`.  For exam
 * `networkId`/`networkName`: a network ID or name from `/v2/reporting/networks.json`
 * `time`: the time of the measurement (ISO8601 format)
 * `applicationId`/`applicationName`: an Openmix application ID or name from `/v2/reporting/applications/dns.json`
-* `probeTypeId`/`probeTypeName`: a probe type ID or name from `/v2/reporting/probetypes.json`
+* `probeTypeId`/`probeTypeName`: a probe type ID or name from `/v2/reporting/probetypes.json`. Note: probetype dimension is mandatory in radar queries and only one value per query is permitted. 
 * `platformId`/`platformName`: a platform ID or name from `/v2/reporting/platforms.json`
 * `browserFamilyId`/`browserFamilyName`: a browser family ID or name from `/v2/reporting/useragents.json`
 * `browserVersionId`/`browserVersionName`: a browser version ID or name from `/v2/reporting/useragents.json`
