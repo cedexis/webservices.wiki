@@ -12,11 +12,11 @@ The base URL for the reporting endpoints is:
 # Reporting Endpoints
 Use the following URLs to query Radar, page load time (PLT), Openmix, and Sonar data:
 
-* [`/v2/reporting/radar.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/radar)
-* [`/v2/reporting/session.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/session)
-* [`/v2/reporting/plt.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/plt)
-* [`/v2/reporting/openmix.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/openmix)
-* [`/v2/reporting/sonar.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/sonar)
+* [`/v2/reporting/radar.json`](https://portal.cedexis.com/ui/api/swagger/reporting)
+* [`/v2/reporting/session.json`](https://portal.cedexis.com/ui/api/swagger/reporting)
+* [`/v2/reporting/plt.json`](https://portal.cedexis.com/ui/api/swagger/reporting)
+* [`/v2/reporting/openmix.json`](https://portal.cedexis.com/ui/api/swagger/reporting)
+* [`/v2/reporting/sonar.json`](https://portal.cedexis.com/ui/api/swagger/reporting)
 
 These endpoints all accept several parameters, all of which are documented in the Live Docs.  However, this guide gives special attention to the `results` parameter.  Additionally, the format of the response is detailed below as well. 
 
@@ -99,7 +99,7 @@ results=countryId[limit:5;sort:measurements desc],networkId[limit:10;sort:measur
 ```
 
 #### Facts
-…and `factN` (optional) is one or more of (from [`/v2/reporting/statistics.json`](https://portal.cedexis.com/publicapiui/entry.html?areaPath=reporting#!/statistics)):
+…and `factN` (optional) is one or more of (from [`/v2/reporting/statistics.json`](https://portal.cedexis.com/ui/api/swagger/reporting)):
 
 * `measurements`: measurement count (includes all successes, fails, and timeouts)
 * `mean`: simple mean
